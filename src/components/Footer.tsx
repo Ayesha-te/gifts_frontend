@@ -5,7 +5,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="mt-24 bg-plum text-ivory/80">
+    <footer className="bg-plum text-ivory/80">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <Logo light />

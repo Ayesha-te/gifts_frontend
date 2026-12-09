@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GiftArt from "@/components/GiftArt";
+import Photo from "@/components/Photo";
 import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
-import { categories, cities, formatPrice, gifts, occasions } from "@/lib/data";
+import { categories, cities, formatPrice, gifts, occasions, photo } from "@/lib/data";
 import { absoluteUrl, site, whatsappLink } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${gift.name} – ${formatPrice(gift.price)} | Gift Delivery Dubai`,
     description: `${gift.short} ${gift.sameDay ? "Same-day delivery in Dubai & Sharjah." : "Delivered across the UAE."} Order ${gift.name} from Hadiya.`,
     alternates: { canonical: `/gifts/${gift.slug}` },
-    openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}` },
+    openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}`, images: [{ url: photo(gift.image) + "?auto=compress&w=1200" }] },
   };
 }
 
@@ -46,7 +46,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           description: gift.description,
           sku: gift.slug,
           category: category.name,
-          image: absoluteUrl("/opengraph-image"),
+          image: [photo(gift.image), photo(gift.image2)],
           brand: { "@type": "Brand", name: site.legalName },
           offers: {
             "@type": "Offer",
@@ -66,8 +66,18 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
         ]}
       />
       <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="overflow-hidden rounded-[2.5rem] shadow-xl shadow-plum/10 lg:sticky lg:top-32 lg:self-start">
-          <GiftArt kind={gift.art} palette={gift.palette} title={gift.name} className="w-full" />
+        <div className="grid grid-cols-[1fr_5.5rem] gap-3 sm:grid-cols-[1fr_7rem] lg:sticky lg:top-44 lg:self-start">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-cream">
+            <Photo id={gift.image} alt={gift.name} priority sizes="(min-width: 1024px) 42vw, 80vw" />
+          </div>
+          <div className="flex flex-col gap-3">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-2 ring-gold ring-offset-2 ring-offset-ivory">
+              <Photo id={gift.image} alt="" sizes="112px" />
+            </div>
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+              <Photo id={gift.image2} alt={`${gift.name} detail`} sizes="112px" />
+            </div>
+          </div>
         </div>
         <div>
           <Link href={`/gifts?category=${category.slug}`} className="eyebrow hover:text-plum">

@@ -1,16 +1,28 @@
-export default function Logo({ light = false }: { light?: boolean }) {
+/** Hadiya wordmark: an arch monogram (a nod to Arabic architecture) holding a ribbon star, with the name set in a spaced serif. */
+export function LogoMark({ className = "h-11 w-11", light = false }: { className?: string; light?: boolean }) {
+  const ink = light ? "#FBF7F2" : "#3A2436";
   return (
-    <span className={`flex items-center gap-3 ${light ? "text-ivory" : "text-plum"}`}>
-      <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="none" stroke="#B8935A" strokeWidth="1" />
-        <rect x="11" y="18" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M10 14.5h20v3.5H10z" fill="none" stroke="currentColor" strokeWidth="1.4" />
-        <path d="M20 14.5V31" stroke="#B8935A" strokeWidth="1.4" />
-        <path d="M20 14.5c-3-5-8-4.5-6.5-1.5S20 14.5 20 14.5zm0 0c3-5 8-4.5 6.5-1.5S20 14.5 20 14.5z" fill="#B8935A" />
-      </svg>
-      <span className="flex flex-col leading-none">
-        <span className="font-serif text-[1.7rem] font-medium tracking-[0.06em]">Hadiya</span>
-        <span className="mt-1 text-[0.58rem] uppercase tracking-[0.4em] opacity-70">Gifts · UAE</span>
+    <svg viewBox="0 0 48 56" className={className} aria-hidden="true">
+      <path d="M4 54V22C4 11 13 3 24 3s20 8 20 19v32" fill="none" stroke="#B8935A" strokeWidth="1.3" />
+      <path d="M9 54V23c0-8.5 6.7-15 15-15s15 6.5 15 15v31" fill="none" stroke={ink} strokeWidth="0.8" opacity="0.55" />
+      <path d="M17 44V24M31 44V24M17 34h14" stroke={ink} strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M24 13.5l1.4 3.1 3.1 1.4-3.1 1.4-1.4 3.1-1.4-3.1-3.1-1.4 3.1-1.4z" fill="#B8935A" />
+      <path d="M4 54h40" stroke="#B8935A" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
+export default function Logo({ light = false, center = false }: { light?: boolean; center?: boolean }) {
+  return (
+    <span className={`flex items-center gap-3 ${light ? "text-ivory" : "text-plum"} ${center ? "flex-col gap-1.5" : ""}`}>
+      <LogoMark light={light} className={center ? "h-10 w-9" : "h-11 w-10"} />
+      <span className={`flex flex-col leading-none ${center ? "items-center" : ""}`}>
+        <span className="font-serif text-[1.65rem] font-medium tracking-[0.32em] uppercase">Hadiya</span>
+        <span className="mt-1.5 flex items-center gap-2 text-[0.56rem] tracking-[0.42em] uppercase opacity-70">
+          <span className="h-px w-4 bg-gold" />
+          Gift House · Dubai
+          <span className="h-px w-4 bg-gold" />
+        </span>
       </span>
     </span>
   );

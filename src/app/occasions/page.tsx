@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import GiftArt from "@/components/GiftArt";
+import Photo from "@/components/Photo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { occasions } from "@/lib/data";
 
@@ -22,7 +22,7 @@ export default function OccasionsPage() {
       <div className="mt-14 grid gap-8 md:grid-cols-2">
         {occasions.map((o) => (
           <Link key={o.slug} href={`/occasions/${o.slug}`} className="group card-lift grid overflow-hidden rounded-[2rem] bg-white/70 sm:grid-cols-2">
-            <GiftArt kind={o.art} palette={o.palette} title={`${o.name} gifts`} className="aspect-square w-full" />
+            <div className="relative aspect-square"><Photo id={o.image} alt={`${o.name} gifts`} sizes="(min-width: 768px) 25vw, 50vw" className="transition duration-700 group-hover:scale-105" /></div>
             <div className="flex flex-col justify-center p-8">
               <h2 className="font-serif text-3xl text-plum">{o.name}</h2>
               <p className="mt-3 line-clamp-4 text-sm leading-relaxed text-muted">{o.intro}</p>

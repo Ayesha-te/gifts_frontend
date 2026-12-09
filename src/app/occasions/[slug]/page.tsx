@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import GiftArt from "@/components/GiftArt";
+import Photo from "@/components/Photo";
 import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { giftsFor, occasions, type OccasionSlug } from "@/lib/data";
@@ -33,7 +33,7 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <section style={{ backgroundColor: o.palette.bg }}>
+      <section style={{ backgroundColor: o.tint }}>
         <div className="container-x grid items-center gap-10 py-12 md:grid-cols-[1.3fr_1fr] md:py-16">
           <div>
             <Breadcrumbs items={[{ name: "Occasions", href: "/occasions" }, { name: o.name, href: `/occasions/${o.slug}` }]} />
@@ -48,8 +48,8 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
               Get a personal recommendation
             </a>
           </div>
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-[2.5rem] shadow-xl shadow-plum/10">
-            <GiftArt kind={o.art} palette={o.palette} title={`${o.name} gift`} className="w-full" />
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden arch shadow-xl shadow-plum/10">
+            <Photo id={o.image} alt={`${o.name} gift`} priority sizes="(min-width: 768px) 30vw, 90vw" />
           </div>
         </div>
       </section>

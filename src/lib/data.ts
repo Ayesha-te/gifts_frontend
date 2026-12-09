@@ -1,5 +1,3 @@
-export type ArtKind = "box" | "bouquet" | "cake" | "hamper" | "candle" | "jewel" | "balloon" | "teddy";
-
 export type Palette = { bg: string; main: string; accent: string; ribbon: string };
 
 export type Gift = {
@@ -11,8 +9,8 @@ export type Gift = {
   short: string;
   description: string;
   includes: string[];
-  art: ArtKind;
-  palette: Palette;
+  image: number;
+  image2: number;
   badge?: string;
   sameDay?: boolean;
 };
@@ -30,13 +28,13 @@ export const palettes = {
   sky: { bg: "#E2E9F0", main: "#AFC4D8", accent: "#7F9CB8", ribbon: "#F4EEE4" },
 } satisfies Record<string, Palette>;
 
-export const categories: { slug: CategorySlug; name: string; blurb: string }[] = [
-  { slug: "flowers", name: "Flowers", blurb: "Hand-tied bouquets and boxed blooms" },
-  { slug: "hampers", name: "Hampers", blurb: "Curated boxes of treats and keepsakes" },
-  { slug: "cakes", name: "Cakes", blurb: "Freshly baked celebration cakes" },
-  { slug: "personalised", name: "Personalised", blurb: "Names, initials and handwritten notes" },
-  { slug: "luxury", name: "Luxury", blurb: "Fine fragrance, gold and statement gifts" },
-  { slug: "kids", name: "For Little Ones", blurb: "Soft toys, balloons and baby boxes" },
+export const categories: { slug: CategorySlug; name: string; blurb: string; image: number }[] = [
+  { slug: "flowers", name: "Flowers", blurb: "Hand-tied bouquets and boxed blooms", image: 36656677 },
+  { slug: "hampers", name: "Hampers", blurb: "Curated boxes of treats and keepsakes", image: 12080065 },
+  { slug: "cakes", name: "Cakes", blurb: "Freshly baked celebration cakes", image: 7810980 },
+  { slug: "personalised", name: "Personalised", blurb: "Names, initials and handwritten notes", image: 34444063 },
+  { slug: "luxury", name: "Luxury", blurb: "Fine fragrance, gold and statement gifts", image: 1961792 },
+  { slug: "kids", name: "For Little Ones", blurb: "Soft toys, balloons and baby boxes", image: 1264919 },
 ];
 
 export const gifts: Gift[] = [
@@ -50,8 +48,8 @@ export const gifts: Gift[] = [
     description:
       "Soft blush garden roses, white lisianthus and eucalyptus arranged by hand in a round velvet hat box. A birthday favourite that lasts for days and keeps its box for years.",
     includes: ["25–30 fresh stems", "Velvet keepsake hat box", "Handwritten message card"],
-    art: "bouquet",
-    palette: palettes.blush,
+    image: 1447367,
+    image2: 36656677,
     badge: "Bestseller",
     sameDay: true,
   },
@@ -65,8 +63,8 @@ export const gifts: Gift[] = [
     description:
       "Our signature hamper: Medjool dates filled with nuts, Belgian pralines, a hand-poured oud and amber candle and a posy of ivory roses, packed in a gold-trimmed linen box.",
     includes: ["500 g filled Medjool dates", "16 Belgian pralines", "Oud & amber candle", "Mini rose posy"],
-    art: "hamper",
-    palette: palettes.sand,
+    image: 34972174,
+    image2: 12080065,
     badge: "Signature",
     sameDay: true,
   },
@@ -80,8 +78,8 @@ export const gifts: Gift[] = [
     description:
       "Three layers of pistachio sponge with rose-water cream, finished with crushed pistachio and dried rose petals. Serves 10–12 and arrives with candles and a cake topper of your choice.",
     includes: ["1.5 kg cake, serves 10–12", "Candles and custom topper", "Chilled same-day delivery"],
-    art: "cake",
-    palette: palettes.sage,
+    image: 9319090,
+    image2: 7810980,
     sameDay: true,
   },
   {
@@ -94,8 +92,8 @@ export const gifts: Gift[] = [
     description:
       "A delicate name necklace crafted in 18k gold-plated sterling silver, written in English or Arabic calligraphy. Presented in a suede box with a ribbon and a card in your words.",
     includes: ["18k gold-plated sterling silver", "English or Arabic script", "Suede gift box"],
-    art: "jewel",
-    palette: palettes.ivory,
+    image: 4735892,
+    image2: 34444063,
     badge: "Personalised",
   },
   {
@@ -108,8 +106,8 @@ export const gifts: Gift[] = [
     description:
       "An evening-inspired gift for someone unforgettable: a 50 ml oud eau de parfum, a brass bakhoor burner with premium bakhoor, and a dozen deep red roses in a plum lacquered box.",
     includes: ["50 ml oud eau de parfum", "Brass bakhoor burner", "Premium bakhoor", "12 red roses"],
-    art: "box",
-    palette: palettes.plum,
+    image: 16239693,
+    image2: 35449223,
     badge: "Luxury",
   },
   {
@@ -122,8 +120,8 @@ export const gifts: Gift[] = [
     description:
       "A gentle welcome for a new baby: an organic cotton swaddle and hat, a hand-knitted bunny, a wooden keepsake frame and a chocolate box for the tired, happy parents.",
     includes: ["Organic cotton swaddle & hat", "Hand-knitted bunny", "Keepsake frame", "Chocolates for parents"],
-    art: "teddy",
-    palette: palettes.sky,
+    image: 7738663,
+    image2: 1264919,
     sameDay: true,
   },
   {
@@ -136,8 +134,8 @@ export const gifts: Gift[] = [
     description:
       "Three hand-poured soy candles inspired by the Emirates: Arabian jasmine, saffron & rose, and white musk. Each burns for around 35 hours and comes in a reusable ceramic vessel.",
     includes: ["3 × 180 g soy candles", "Reusable ceramic vessels", "Linen gift wrap"],
-    art: "candle",
-    palette: palettes.ivory,
+    image: 7004676,
+    image2: 5816995,
   },
   {
     slug: "birthday-balloon-bundle",
@@ -149,8 +147,8 @@ export const gifts: Gift[] = [
     description:
       "A cloud of pastel helium balloons with a large clear bubble balloon printed with their name and age. Delivered inflated and ready to make an entrance.",
     includes: ["7 latex balloons", "Personalised bubble balloon", "Weighted ribbon base"],
-    art: "balloon",
-    palette: palettes.rose,
+    image: 4684169,
+    image2: 3905885,
     sameDay: true,
   },
   {
@@ -163,8 +161,8 @@ export const gifts: Gift[] = [
     description:
       "A warm gift for Ramadan and Eid: premium Khalas dates, Arabic coffee with cardamom, fresh maamoul and a small brass lantern, packed in a sage linen box.",
     includes: ["Khalas dates", "Arabic coffee with cardamom", "Fresh maamoul", "Brass lantern"],
-    art: "hamper",
-    palette: palettes.sage,
+    image: 20488301,
+    image2: 7249766,
     badge: "Seasonal",
   },
   {
@@ -177,8 +175,8 @@ export const gifts: Gift[] = [
     description:
       "Real roses, preserved to last up to a year without water, arranged in a heart-shaped box. Choose blush, red or ivory and add initials on the lid.",
     includes: ["Preserved real roses", "Heart-shaped box", "Optional initials on lid"],
-    art: "box",
-    palette: palettes.rose,
+    image: 10772718,
+    image2: 1233442,
   },
   {
     slug: "monogram-leather-set",
@@ -190,8 +188,8 @@ export const gifts: Gift[] = [
     description:
       "A refined set for a new chapter: an A5 leather notebook, a card holder and a brass pen, each embossed with initials in gold foil. Perfect for graduations and new jobs.",
     includes: ["A5 leather notebook", "Leather card holder", "Brass pen", "Gold-foil monogram"],
-    art: "box",
-    palette: palettes.sand,
+    image: 749344,
+    image2: 5872188,
   },
   {
     slug: "thank-you-sweet-box",
@@ -203,8 +201,8 @@ export const gifts: Gift[] = [
     description:
       "A small box with a big thank you: a dozen French macarons, pistachio chocolate bark and a mini bouquet of seasonal flowers. Lovely for teachers, hosts and friends.",
     includes: ["12 French macarons", "Pistachio chocolate bark", "Mini seasonal bouquet"],
-    art: "hamper",
-    palette: palettes.blush,
+    image: 7440175,
+    image2: 15779773,
     sameDay: true,
   },
 ];
@@ -214,8 +212,8 @@ export const occasions: {
   name: string;
   title: string;
   intro: string;
-  palette: Palette;
-  art: ArtKind;
+  tint: string;
+  image: number;
 }[] = [
   {
     slug: "birthday",
@@ -223,8 +221,8 @@ export const occasions: {
     title: "Birthday Gifts Delivered in Dubai & the UAE",
     intro:
       "From blush bloom boxes to pistachio rose cakes and balloons with their name on it, our birthday gifts are chosen to make the day feel personal. Order by 4 pm for same-day delivery in Dubai and Sharjah.",
-    palette: palettes.blush,
-    art: "cake",
+    tint: palettes.blush.bg,
+    image: 15211704,
   },
   {
     slug: "anniversary",
@@ -232,8 +230,8 @@ export const occasions: {
     title: "Anniversary Gifts for Her & Him in the UAE",
     intro:
       "Celebrate your story with forever roses, name necklaces in gold and our Midnight Oud box. Every anniversary gift is wrapped by hand and delivered with your own words.",
-    palette: palettes.rose,
-    art: "jewel",
+    tint: palettes.rose.bg,
+    image: 1233442,
   },
   {
     slug: "eid-ramadan",
@@ -241,8 +239,8 @@ export const occasions: {
     title: "Eid & Ramadan Gift Hampers in Dubai",
     intro:
       "Share the spirit of the season with hampers of premium dates, Arabic coffee, maamoul and oud. Ideal for family, neighbours and corporate gifting across the Emirates.",
-    palette: palettes.sage,
-    art: "hamper",
+    tint: palettes.sage.bg,
+    image: 7469433,
   },
   {
     slug: "new-baby",
@@ -250,8 +248,8 @@ export const occasions: {
     title: "New Baby Gifts & Hospital Delivery in Dubai",
     intro:
       "Welcome the newest arrival with soft organic cotton, hand-knitted toys and a little something for the parents. We deliver to homes and hospitals across Dubai, Sharjah and Abu Dhabi.",
-    palette: palettes.sky,
-    art: "teddy",
+    tint: palettes.sky.bg,
+    image: 7738663,
   },
   {
     slug: "thank-you",
@@ -259,8 +257,8 @@ export const occasions: {
     title: "Thank You Gifts Delivered Across the UAE",
     intro:
       "For teachers, hosts, colleagues and friends who went the extra mile. Sweet boxes, candles and flowers that say thank you beautifully.",
-    palette: palettes.ivory,
-    art: "candle",
+    tint: palettes.ivory.bg,
+    image: 239325,
   },
   {
     slug: "graduation",
@@ -268,8 +266,8 @@ export const occasions: {
     title: "Graduation Gifts in Dubai & Sharjah",
     intro:
       "Mark the milestone with monogrammed leather sets, name necklaces and celebration cakes. Delivered to campuses, homes and offices across the UAE.",
-    palette: palettes.sand,
-    art: "box",
+    tint: palettes.sand.bg,
+    image: 5872188,
   },
 ];
 
@@ -405,3 +403,13 @@ export function giftsFor(filter: { category?: CategorySlug; occasion?: OccasionS
 }
 
 export const formatPrice = (n: number) => `AED ${n.toLocaleString("en-US")}`;
+
+/** Pexels photo (free for commercial use, https://www.pexels.com/license/). */
+export const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`;
+
+export const imagery = {
+  hero: 30399676,
+  heroAlt: 7249255,
+  story: 6765742,
+  gallery: [29873585, 34972176, 5410146, 4273364, 5740551, 3905884],
+};

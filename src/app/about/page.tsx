@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import GiftArt from "@/components/GiftArt";
+import Photo from "@/components/Photo";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { palettes } from "@/lib/data";
+import { gifts, imagery } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Our Story | A Dubai Gift Boutique Made With Love",
@@ -42,10 +42,10 @@ export default function AboutPage() {
           <Link href="/gifts" className="btn btn-primary mt-10">Explore the collection</Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="overflow-hidden rounded-[2rem]"><GiftArt kind="bouquet" palette={palettes.rose} className="w-full" title="Rose bouquet" /></div>
-          <div className="mt-12 overflow-hidden rounded-[2rem]"><GiftArt kind="candle" palette={palettes.ivory} className="w-full" title="Candles" /></div>
-          <div className="-mt-12 overflow-hidden rounded-[2rem]"><GiftArt kind="hamper" palette={palettes.sage} className="w-full" title="Hamper" /></div>
-          <div className="overflow-hidden rounded-[2rem]"><GiftArt kind="box" palette={palettes.plum} className="w-full" title="Luxury gift box" /></div>
+          <div className="relative aspect-[3/4] overflow-hidden arch"><Photo id={imagery.story} alt="Wrapping gifts at the Hadiya studio" sizes="25vw" priority /></div>
+          <div className="relative mt-12 aspect-[3/4] overflow-hidden arch"><Photo id={gifts[0].image} alt="Rose bouquet" sizes="25vw" /></div>
+          <div className="relative -mt-12 aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={gifts[6].image} alt="Scented candles" sizes="25vw" /></div>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={imagery.heroAlt} alt="Woman holding a gift" sizes="25vw" /></div>
         </div>
       </div>
       <section className="mt-28 grid gap-6 md:grid-cols-3">
