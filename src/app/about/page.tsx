@@ -7,7 +7,7 @@ import { gifts, imagery } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Our Story | A Dubai Gift Boutique Made With Love",
   description:
-    "Hadiya is a small Dubai gift boutique founded by a woman who loves giving. Discover how every gift is chosen, wrapped by hand and delivered across the UAE.",
+    "A small Dubai gift boutique founded by a woman who loves giving. Discover how every gift is chosen, wrapped by hand and delivered across the UAE.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,23 +29,23 @@ export default function AboutPage() {
           </h1>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
             <p>
-              Hadiya, <span lang="ar" className="font-arabic text-gold">هدية</span>, means “gift”. It started with one
+              It started with one
               woman in Dubai who was always the friend with the perfect present: the birthday box that arrived at
               exactly the right moment, the Eid hamper the whole family talked about.
             </p>
             <p>
               Friends began asking her to send gifts on their behalf, then friends of friends, across Dubai, Sharjah
-              and Abu Dhabi. Hadiya grew from that kitchen table into a small boutique, but the promise stayed the
+              and Abu Dhabi. It grew from that kitchen table into a small boutique, but the promise stayed the
               same: every gift is treated as if it were going to someone we love.
             </p>
           </div>
           <Link href="/gifts" className="btn btn-primary mt-10">Explore the collection</Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[3/4] overflow-hidden arch"><Photo id={imagery.story} alt="Wrapping gifts at the Hadiya studio" sizes="25vw" priority /></div>
+          <div className="relative aspect-[3/4] overflow-hidden arch"><Photo id={imagery.story} alt="Wrapping gifts at our Dubai studio" sizes="25vw" priority /></div>
           <div className="relative mt-12 aspect-[3/4] overflow-hidden arch"><Photo id={gifts[0].image} alt="Rose bouquet" sizes="25vw" /></div>
           <div className="relative -mt-12 aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={gifts[6].image} alt="Scented candles" sizes="25vw" /></div>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={imagery.heroAlt} alt="Woman holding a gift" sizes="25vw" /></div>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={gifts[1].image} alt="Gift box with a gold ribbon" sizes="25vw" /></div>
         </div>
       </div>
       <section className="mt-28 grid gap-6 md:grid-cols-3">

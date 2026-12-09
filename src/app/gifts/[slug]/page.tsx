@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!gift) return {};
   return {
     title: `${gift.name} – ${formatPrice(gift.price)} | Gift Delivery Dubai`,
-    description: `${gift.short} ${gift.sameDay ? "Same-day delivery in Dubai & Sharjah." : "Delivered across the UAE."} Order ${gift.name} from Hadiya.`,
+    description: `${gift.short} ${gift.sameDay ? "Same-day delivery in Dubai & Sharjah." : "Delivered across the UAE."} Order online with a handwritten card.`,
     alternates: { canonical: `/gifts/${gift.slug}` },
     openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}`, images: [{ url: photo(gift.image) + "?auto=compress&w=1200" }] },
   };
@@ -34,7 +34,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
 
   const category = categories.find((c) => c.slug === gift.category)!;
   const related = gifts.filter((g) => g.slug !== gift.slug && g.occasions.some((o) => gift.occasions.includes(o))).slice(0, 4);
-  const message = `Hello Hadiya! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).\n\nRecipient name:\nArea / city:\nDelivery date:\nCard message:`;
+  const message = `Hello! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).\n\nRecipient name:\nArea / city:\nDelivery date:\nCard message:`;
 
   return (
     <div className="container-x py-12 md:py-16">
@@ -105,7 +105,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
               <WhatsAppIcon /> Order on WhatsApp
             </a>
             <a
-              href={whatsappLink(`Hello Hadiya! Can I personalise the "${gift.name}"?`)}
+              href={whatsappLink(`Hello! Can I personalise the "${gift.name}"?`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost flex-1"

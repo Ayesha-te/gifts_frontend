@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     title: `${speed} Gift Delivery in ${c.name} | Birthday Gifts, Flowers & Hampers`,
     description: `Send birthday gifts, flowers, cakes and hampers in ${c.name}. ${
       c.sameDay ? `Same-day delivery when you order by ${c.cutoff}.` : "Next-day delivery."
-    } ${c.fee}. Hand-wrapped by Hadiya.`,
+    } ${c.fee}. Hand-wrapped in Dubai.`,
     alternates: { canonical: `/delivery/${c.slug}` },
     openGraph: { title: `Gift delivery in ${c.name}`, url: `/delivery/${c.slug}` },
   };
@@ -75,7 +75,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{c.intro}</p>
           <a
-            href={whatsappLink(`Hello Hadiya! I'd like to send a gift in ${c.name}.`)}
+            href={whatsappLink(`Hello! I'd like to send a gift in ${c.name}.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary mt-8"

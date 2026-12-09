@@ -14,10 +14,10 @@ export default function Footer() {
             delivery to every Emirate.
           </p>
           <p lang="ar" className="mt-4 font-arabic text-xl text-gold-light">
-            هدية من القلب
+            من القلب
           </p>
           <div className="mt-6 space-y-1 text-sm">
-            <a className="block hover:text-white" href={whatsappLink("Hello Hadiya!")} target="_blank" rel="noopener noreferrer">
+            <a className="block hover:text-white" href={whatsappLink("Hello!")} target="_blank" rel="noopener noreferrer">
               WhatsApp {site.phoneDisplay}
             </a>
             <a className="block hover:text-white" href={`mailto:${site.email}`}>

@@ -409,7 +409,7 @@ export const photo = (id: number) => `https://images.pexels.com/photos/${id}/pex
 
 export const imagery = {
   hero: 30399676,
-  heroAlt: 7249255,
+  heroAlt: 34972176,
   story: 6765742,
   gallery: [29873585, 34972176, 5410146, 4273364, 5740551, 3905884],
 };

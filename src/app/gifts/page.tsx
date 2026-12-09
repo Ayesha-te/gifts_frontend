@@ -21,7 +21,7 @@ export default function GiftsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: "Hadiya gifts",
+          name: "Gift collection",
           itemListElement: gifts.map((g, i) => ({
             "@type": "ListItem",
             position: i + 1,

@@ -52,7 +52,7 @@ export default function Home() {
               <Photo id={imagery.hero} alt="Pink roses and a gift box with a gold bow" priority sizes="(min-width: 1024px) 45vw, 85vw" />
             </div>
             <div className="absolute bottom-[8%] left-0 aspect-[3/4] w-[40%] overflow-hidden arch border-[6px] border-ivory shadow-xl">
-              <Photo id={imagery.heroAlt} alt="Woman holding a wrapped gift" sizes="(min-width: 1024px) 20vw, 40vw" />
+              <Photo id={imagery.heroAlt} alt="Gold gift box tied with a pink ribbon" sizes="(min-width: 1024px) 20vw, 40vw" />
             </div>
             <div className="absolute top-[12%] left-[4%] hidden rounded-2xl bg-white/95 px-5 py-4 shadow-xl backdrop-blur sm:block">
               <p className="text-[0.62rem] tracking-[0.22em] text-gold uppercase">Order by 4 pm</p>
@@ -141,7 +141,7 @@ export default function Home() {
             <div className="mt-10 flex flex-wrap gap-4">
               <Link href="/occasions/eid-ramadan" className="btn bg-ivory text-plum hover:bg-white">Shop Eid gifts</Link>
               <a
-                href={whatsappLink("Hello Hadiya! I'd like to ask about corporate Eid hampers.")}
+                href={whatsappLink("Hello! I'd like to ask about corporate Eid hampers.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn border border-ivory/30 text-ivory hover:bg-ivory/10"
@@ -195,7 +195,7 @@ export default function Home() {
           </h2>
           <div className="mt-7 space-y-5 text-lg leading-relaxed text-muted">
             <p>
-              Hadiya, meaning “gift” in Arabic, began with one Dubai woman who was always the friend with the perfect
+              It began with one Dubai woman who was always the friend with the perfect
               present. Soon friends, then friends of friends, asked her to send gifts on their behalf.
             </p>
             <p>
@@ -252,13 +252,13 @@ export default function Home() {
       {/* GALLERY */}
       <section className="py-24">
         <div className="container-x text-center">
-          <p className="eyebrow">@hadiya.gifts</p>
+          <p className="eyebrow">From our studio</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl">Moments we’ve wrapped</h2>
         </div>
         <div className="mt-12 grid grid-cols-3 gap-2 px-2 md:grid-cols-6">
-          {imagery.gallery.map((id, i) => (
+          {imagery.gallery.filter((id) => id !== imagery.heroAlt).map((id, i) => (
             <div key={id} className="group relative aspect-square overflow-hidden rounded-xl">
-              <Photo id={id} alt={`Hadiya gift moment ${i + 1}`} sizes="(min-width: 768px) 16vw, 33vw" className="transition duration-700 group-hover:scale-110" />
+              <Photo id={id} alt={`Gift moment ${i + 1}`} sizes="(min-width: 768px) 16vw, 33vw" className="transition duration-700 group-hover:scale-110" />
             </div>
           ))}
         </div>
@@ -286,7 +286,7 @@ export default function Home() {
               Tell us about them. We’ll curate something they’ll never forget.
             </h2>
             <a
-              href={whatsappLink("Hello Hadiya! Can you help me choose a gift? It's for…")}
+              href={whatsappLink("Hello! Can you help me choose a gift? It's for…")}
               target="_blank"
               rel="noopener noreferrer"
               className="btn mt-10 bg-ivory text-plum hover:bg-white"

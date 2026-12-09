@@ -39,7 +39,7 @@ export default function GiftCard({ gift, priority = false }: { gift: Gift; prior
           )}
         </div>
         <a
-          href={whatsappLink(`Hello Hadiya! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).`)}
+          href={whatsappLink(`Hello! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).`)}
           target="_blank"
           rel="noopener noreferrer"
           className="absolute inset-x-3 bottom-3 z-20 flex translate-y-2 items-center justify-center gap-2 rounded-full bg-white/95 py-3 text-xs font-medium tracking-[0.14em] text-plum uppercase opacity-0 shadow-lg backdrop-blur transition duration-500 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-plum hover:text-ivory focus:translate-y-0 focus:opacity-100"

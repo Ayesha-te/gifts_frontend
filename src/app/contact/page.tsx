@@ -4,15 +4,15 @@ import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Hadiya | Order Gifts on WhatsApp in Dubai",
+  title: "Contact Us | Order Gifts on WhatsApp in Dubai",
   description:
-    "Order a gift or ask for a personal recommendation. Message Hadiya on WhatsApp, call or email. Open every day for gift delivery across Dubai, Sharjah and the UAE.",
+    "Order a gift or ask for a personal recommendation. Message us on WhatsApp, call or email. Open every day for gift delivery across Dubai, Sharjah and the UAE.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const cards = [
-    { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink("Hello Hadiya!"), note: "Fastest – we reply in minutes" },
+    { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink("Hello!"), note: "Fastest – we reply in minutes" },
     { label: "Call", value: site.phoneDisplay, href: `tel:+${site.whatsapp}`, note: site.hours },
     { label: "Email", value: site.email, href: `mailto:${site.email}`, note: "Corporate & bulk gifting" },
   ];
@@ -26,7 +26,7 @@ export default function ContactPage() {
           Tell us who the gift is for, your budget and the delivery date. We’ll suggest a few ideas and take care of
           everything else.
         </p>
-        <a href={whatsappLink("Hello Hadiya! I need help with a gift.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+        <a href={whatsappLink("Hello! I need help with a gift.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
           <WhatsAppIcon /> Start a WhatsApp chat
         </a>
       </header>

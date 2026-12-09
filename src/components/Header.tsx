@@ -83,7 +83,7 @@ export default function Header() {
               {site.phoneDisplay}
             </a>
             <a
-              href={whatsappLink("Hello Hadiya! I'd like help choosing a gift.")}
+              href={whatsappLink("Hello! I'd like help choosing a gift.")}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Order on WhatsApp"

@@ -21,8 +21,8 @@ const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["4
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Hadiya | Birthday Gifts & Same-Day Gift Delivery in Dubai, Sharjah & UAE",
-    template: "%s | Hadiya Gifts UAE",
+    default: "Luxury Birthday Gifts & Same-Day Gift Delivery in Dubai, Sharjah & UAE",
+    template: "%s | Gift Delivery UAE",
   },
   description: site.description,
   keywords: [
@@ -42,12 +42,12 @@ export const metadata: Metadata = {
     locale: "en_AE",
     url: "/",
     siteName: site.legalName,
-    title: "Hadiya | Thoughtful Gifts Delivered Across the UAE",
+    title: "Luxury Gifts Delivered Across Dubai, Sharjah & the UAE",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hadiya | Thoughtful Gifts Delivered Across the UAE",
+    title: "Luxury Gifts Delivered Across Dubai, Sharjah & the UAE",
     description: site.description,
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
@@ -63,7 +63,6 @@ const orgSchema = {
   "@type": "Store",
   "@id": absoluteUrl("/#store"),
   name: site.legalName,
-  alternateName: "هدية",
   url: site.url,
   description: site.description,
   telephone: site.phoneDisplay,

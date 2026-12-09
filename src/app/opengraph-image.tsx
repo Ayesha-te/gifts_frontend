@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Hadiya – Thoughtful gifts delivered across Dubai, Sharjah and the UAE";
+export const alt = "Thoughtful gifts delivered across Dubai, Sharjah and the UAE";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 26, letterSpacing: 8, color: "#B8935A", textTransform: "uppercase" }}>
           Dubai · Sharjah · All UAE
         </div>
-        <div style={{ fontSize: 120, marginTop: 20 }}>Hadiya</div>
+        <div style={{ fontSize: 120, marginTop: 20 }}>Luxury Gifts</div>
         <div style={{ fontSize: 48, marginTop: 10, fontStyle: "italic", color: "#C9877A" }}>
           Thoughtful gifts, beautifully delivered
         </div>

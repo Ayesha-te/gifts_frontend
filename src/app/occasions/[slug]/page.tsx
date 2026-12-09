@@ -40,7 +40,7 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
             <h1 className="display mt-8 text-5xl sm:text-6xl">{o.title}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">{o.intro}</p>
             <a
-              href={whatsappLink(`Hello Hadiya! I'm looking for a ${o.name.toLowerCase()} gift.`)}
+              href={whatsappLink(`Hello! I'm looking for a ${o.name.toLowerCase()} gift.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary mt-8"
