@@ -9,14 +9,14 @@ export type Gift = {
   short: string;
   description: string;
   includes: string[];
-  image: number;
-  image2: number;
+  image: number | string;
+  image2: number | string;
   badge?: string;
   sameDay?: boolean;
 };
 
-export type CategorySlug = "flowers" | "hampers" | "cakes" | "personalised" | "luxury" | "kids";
-export type OccasionSlug = "birthday" | "anniversary" | "eid-ramadan" | "new-baby" | "thank-you" | "graduation";
+export type CategorySlug = "apparel" | "drinkware" | "accessories" | "home";
+export type OccasionSlug = "christmas" | "birthday" | "love-wedding" | "eid-ramadan" | "family" | "new-year";
 
 export const palettes = {
   blush: { bg: "#F6E4DD", main: "#E8B4A6", accent: "#C9877A", ribbon: "#B8935A" },
@@ -28,183 +28,37 @@ export const palettes = {
   sky: { bg: "#E2E9F0", main: "#AFC4D8", accent: "#7F9CB8", ribbon: "#F4EEE4" },
 } satisfies Record<string, Palette>;
 
-export const categories: { slug: CategorySlug; name: string; blurb: string; image: number }[] = [
-  { slug: "flowers", name: "Flowers", blurb: "Hand-tied bouquets and boxed blooms", image: 36656677 },
-  { slug: "hampers", name: "Hampers", blurb: "Curated boxes of treats and keepsakes", image: 12080065 },
-  { slug: "cakes", name: "Cakes", blurb: "Freshly baked celebration cakes", image: 7810980 },
-  { slug: "personalised", name: "Personalised", blurb: "Names, initials and handwritten notes", image: 34444063 },
-  { slug: "luxury", name: "Luxury", blurb: "Fine fragrance, gold and statement gifts", image: 1961792 },
-  { slug: "kids", name: "For Little Ones", blurb: "Soft toys, balloons and baby boxes", image: 1264919 },
+export const categories: { slug: CategorySlug; name: string; blurb: string; image: string }[] = [
+  { slug: "apparel", name: "Apparel", blurb: "T-shirts, polos and caps", image: "/products/tshirts_v_neck-1.jpg" },
+  { slug: "drinkware", name: "Mugs & Coasters", blurb: "For tea and coffee lovers", image: "/products/mugs-1.jpg" },
+  { slug: "accessories", name: "Keychains", blurb: "Small keepsakes", image: "/products/keychains-1.jpg" },
+  { slug: "home", name: "Name Plates", blurb: "For doors and desks", image: "/products/name_plates-1.jpg" },
 ];
 
+export function product(id: string, name: string, category: CategorySlug, short: string, price = 0): Gift {
+  return {
+    slug: id,
+    name,
+    price,
+    category,
+    occasions: ["christmas", "birthday", "love-wedding", "eid-ramadan", "family", "new-year"],
+    short,
+    description: `${short} Choose the colour, design and font, add a name, or upload your own print, and see a preview before you order.`,
+    includes: ["Choice of colours", "Choice of designs and fonts", "Upload your own print"],
+    image: `/products/${id}-1.jpg`,
+    image2: `/products/${id}-2.jpg`,
+  };
+}
+
+// Shown when the backend cannot be reached. Live names and prices come from lib/catalog.ts.
 export const gifts: Gift[] = [
-  {
-    slug: "blush-birthday-bloom-box",
-    name: "Blush Birthday Bloom Box",
-    price: 345,
-    category: "flowers",
-    occasions: ["birthday", "thank-you", "anniversary"],
-    short: "Garden roses and lisianthus in a keepsake hat box.",
-    description:
-      "Soft blush garden roses, white lisianthus and eucalyptus arranged by hand in a round velvet hat box. A birthday favourite that lasts for days and keeps its box for years.",
-    includes: ["25–30 fresh stems", "Velvet keepsake hat box", "Handwritten message card"],
-    image: 1447367,
-    image2: 36656677,
-    badge: "Bestseller",
-    sameDay: true,
-  },
-  {
-    slug: "golden-celebration-hamper",
-    name: "Golden Celebration Hamper",
-    price: 590,
-    category: "hampers",
-    occasions: ["birthday", "eid-ramadan", "thank-you"],
-    short: "Premium dates, chocolates, oud candle and roses.",
-    description:
-      "Our signature hamper: Medjool dates filled with nuts, Belgian pralines, a hand-poured oud and amber candle and a posy of ivory roses, packed in a gold-trimmed linen box.",
-    includes: ["500 g filled Medjool dates", "16 Belgian pralines", "Oud & amber candle", "Mini rose posy"],
-    image: 34972174,
-    image2: 12080065,
-    badge: "Signature",
-    sameDay: true,
-  },
-  {
-    slug: "pistachio-rose-cake",
-    name: "Pistachio & Rose Cake",
-    price: 260,
-    category: "cakes",
-    occasions: ["birthday", "anniversary", "graduation"],
-    short: "Pistachio sponge, rose cream and dried petals.",
-    description:
-      "Three layers of pistachio sponge with rose-water cream, finished with crushed pistachio and dried rose petals. Serves 10–12 and arrives with candles and a cake topper of your choice.",
-    includes: ["1.5 kg cake, serves 10–12", "Candles and custom topper", "Chilled same-day delivery"],
-    image: 9319090,
-    image2: 7810980,
-    sameDay: true,
-  },
-  {
-    slug: "her-name-in-gold-necklace",
-    name: "Her Name in Gold",
-    price: 790,
-    category: "personalised",
-    occasions: ["birthday", "anniversary", "graduation"],
-    short: "18k gold-plated name necklace in English or Arabic.",
-    description:
-      "A delicate name necklace crafted in 18k gold-plated sterling silver, written in English or Arabic calligraphy. Presented in a suede box with a ribbon and a card in your words.",
-    includes: ["18k gold-plated sterling silver", "English or Arabic script", "Suede gift box"],
-    image: 4735892,
-    image2: 34444063,
-    badge: "Personalised",
-  },
-  {
-    slug: "midnight-oud-luxury-box",
-    name: "Midnight Oud Luxury Box",
-    price: 1250,
-    category: "luxury",
-    occasions: ["anniversary", "eid-ramadan", "birthday"],
-    short: "Oud perfume, bakhoor burner and red roses.",
-    description:
-      "An evening-inspired gift for someone unforgettable: a 50 ml oud eau de parfum, a brass bakhoor burner with premium bakhoor, and a dozen deep red roses in a plum lacquered box.",
-    includes: ["50 ml oud eau de parfum", "Brass bakhoor burner", "Premium bakhoor", "12 red roses"],
-    image: 16239693,
-    image2: 35449223,
-    badge: "Luxury",
-  },
-  {
-    slug: "welcome-little-one-box",
-    name: "Welcome Little One Box",
-    price: 420,
-    category: "kids",
-    occasions: ["new-baby"],
-    short: "Organic cotton set, soft bunny and a keepsake frame.",
-    description:
-      "A gentle welcome for a new baby: an organic cotton swaddle and hat, a hand-knitted bunny, a wooden keepsake frame and a chocolate box for the tired, happy parents.",
-    includes: ["Organic cotton swaddle & hat", "Hand-knitted bunny", "Keepsake frame", "Chocolates for parents"],
-    image: 7738663,
-    image2: 1264919,
-    sameDay: true,
-  },
-  {
-    slug: "scented-candle-trio",
-    name: "Scented Candle Trio",
-    price: 225,
-    category: "luxury",
-    occasions: ["thank-you", "birthday"],
-    short: "Jasmine, saffron and white musk soy candles.",
-    description:
-      "Three hand-poured soy candles inspired by the Emirates: Arabian jasmine, saffron & rose, and white musk. Each burns for around 35 hours and comes in a reusable ceramic vessel.",
-    includes: ["3 × 180 g soy candles", "Reusable ceramic vessels", "Linen gift wrap"],
-    image: 7004676,
-    image2: 5816995,
-  },
-  {
-    slug: "birthday-balloon-bundle",
-    name: "Birthday Balloon Bundle",
-    price: 185,
-    category: "kids",
-    occasions: ["birthday", "graduation"],
-    short: "Helium balloon bouquet with a personalised bubble.",
-    description:
-      "A cloud of pastel helium balloons with a large clear bubble balloon printed with their name and age. Delivered inflated and ready to make an entrance.",
-    includes: ["7 latex balloons", "Personalised bubble balloon", "Weighted ribbon base"],
-    image: 4684169,
-    image2: 3905885,
-    sameDay: true,
-  },
-  {
-    slug: "ramadan-kareem-hamper",
-    name: "Ramadan Kareem Hamper",
-    price: 450,
-    category: "hampers",
-    occasions: ["eid-ramadan", "thank-you"],
-    short: "Dates, Arabic coffee, maamoul and a brass lantern.",
-    description:
-      "A warm gift for Ramadan and Eid: premium Khalas dates, Arabic coffee with cardamom, fresh maamoul and a small brass lantern, packed in a sage linen box.",
-    includes: ["Khalas dates", "Arabic coffee with cardamom", "Fresh maamoul", "Brass lantern"],
-    image: 20488301,
-    image2: 7249766,
-    badge: "Seasonal",
-  },
-  {
-    slug: "forever-roses-heart",
-    name: "Forever Roses Heart",
-    price: 680,
-    category: "flowers",
-    occasions: ["anniversary", "birthday"],
-    short: "Preserved roses in a heart box that last a year.",
-    description:
-      "Real roses, preserved to last up to a year without water, arranged in a heart-shaped box. Choose blush, red or ivory and add initials on the lid.",
-    includes: ["Preserved real roses", "Heart-shaped box", "Optional initials on lid"],
-    image: 10772718,
-    image2: 1233442,
-  },
-  {
-    slug: "monogram-leather-set",
-    name: "Monogram Leather Set",
-    price: 520,
-    category: "personalised",
-    occasions: ["graduation", "thank-you", "birthday"],
-    short: "Leather notebook, card holder and pen, monogrammed.",
-    description:
-      "A refined set for a new chapter: an A5 leather notebook, a card holder and a brass pen, each embossed with initials in gold foil. Perfect for graduations and new jobs.",
-    includes: ["A5 leather notebook", "Leather card holder", "Brass pen", "Gold-foil monogram"],
-    image: 749344,
-    image2: 5872188,
-  },
-  {
-    slug: "thank-you-sweet-box",
-    name: "Thank You Sweet Box",
-    price: 165,
-    category: "hampers",
-    occasions: ["thank-you", "birthday"],
-    short: "Macarons, chocolate bark and a mini bouquet.",
-    description:
-      "A small box with a big thank you: a dozen French macarons, pistachio chocolate bark and a mini bouquet of seasonal flowers. Lovely for teachers, hosts and friends.",
-    includes: ["12 French macarons", "Pistachio chocolate bark", "Mini seasonal bouquet"],
-    image: 7440175,
-    image2: 15779773,
-    sameDay: true,
-  },
+  product("tshirts_v_neck", "V-neck T-shirt", "apparel", "Your print and name on a soft V-neck tee."),
+  product("tshirts_polo", "Polo Shirt", "apparel", "A smart polo with a small chest design."),
+  product("mugs", "Custom Mug", "drinkware", "A mug with their name in the font you choose."),
+  product("keychains", "Custom Keychain", "accessories", "A small keepsake with a name or message."),
+  product("name_plates", "Name Plate", "home", "A name plate for the door or desk."),
+  product("caps", "Custom Cap", "apparel", "A cap with your design and name."),
+  product("tea_coasters", "Tea Coaster", "drinkware", "A coaster made personal with a name."),
 ];
 
 export const occasions: {
@@ -213,61 +67,56 @@ export const occasions: {
   title: string;
   intro: string;
   tint: string;
-  image: number;
+  image: string;
 }[] = [
   {
+    slug: "christmas",
+    name: "Christmas",
+    title: "Personalised Christmas Gifts in the UAE",
+    intro:
+      "Make Christmas gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
+    tint: "#E3E8DE",
+    image: "/products/tea_coasters-1.jpg",
+  },  {
     slug: "birthday",
     name: "Birthday",
-    title: "Birthday Gifts Delivered in Dubai & the UAE",
+    title: "Personalised Birthday Gifts in the UAE",
     intro:
-      "From blush bloom boxes to pistachio rose cakes and balloons with their name on it, our birthday gifts are chosen to make the day feel personal. Order by 4 pm for same-day delivery in Dubai and Sharjah.",
-    tint: palettes.blush.bg,
-    image: 15211704,
-  },
-  {
-    slug: "anniversary",
-    name: "Anniversary",
-    title: "Anniversary Gifts for Her & Him in the UAE",
+      "Make birthday gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
+    tint: "#F6E4DD",
+    image: "/products/tshirts_v_neck-1.jpg",
+  },  {
+    slug: "love-wedding",
+    name: "Love & Wedding",
+    title: "Personalised Wedding and Anniversary Gifts in the UAE",
     intro:
-      "Celebrate your story with forever roses, name necklaces in gold and our Midnight Oud box. Every anniversary gift is wrapped by hand and delivered with your own words.",
-    tint: palettes.rose.bg,
-    image: 1233442,
-  },
-  {
+      "Make Wedding and Anniversary gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
+    tint: "#F7E1E4",
+    image: "/products/keychains-1.jpg",
+  },  {
     slug: "eid-ramadan",
     name: "Eid & Ramadan",
-    title: "Eid & Ramadan Gift Hampers in Dubai",
+    title: "Personalised Eid and Ramadan Gifts in the UAE",
     intro:
-      "Share the spirit of the season with hampers of premium dates, Arabic coffee, maamoul and oud. Ideal for family, neighbours and corporate gifting across the Emirates.",
-    tint: palettes.sage.bg,
-    image: 7469433,
-  },
-  {
-    slug: "new-baby",
-    name: "New Baby",
-    title: "New Baby Gifts & Hospital Delivery in Dubai",
+      "Make Eid and Ramadan gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
+    tint: "#F1E7D8",
+    image: "/products/mugs-1.jpg",
+  },  {
+    slug: "family",
+    name: "Family",
+    title: "Personalised Family Gifts in the UAE",
     intro:
-      "Welcome the newest arrival with soft organic cotton, hand-knitted toys and a little something for the parents. We deliver to homes and hospitals across Dubai, Sharjah and Abu Dhabi.",
-    tint: palettes.sky.bg,
-    image: 7738663,
-  },
-  {
-    slug: "thank-you",
-    name: "Thank You",
-    title: "Thank You Gifts Delivered Across the UAE",
+      "Make family gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
+    tint: "#F4EEE4",
+    image: "/products/name_plates-1.jpg",
+  },  {
+    slug: "new-year",
+    name: "New Year",
+    title: "Personalised New Year Gifts in the UAE",
     intro:
-      "For teachers, hosts, colleagues and friends who went the extra mile. Sweet boxes, candles and flowers that say thank you beautifully.",
-    tint: palettes.ivory.bg,
-    image: 239325,
-  },
-  {
-    slug: "graduation",
-    name: "Graduation",
-    title: "Graduation Gifts in Dubai & Sharjah",
-    intro:
-      "Mark the milestone with monogrammed leather sets, name necklaces and celebration cakes. Delivered to campuses, homes and offices across the UAE.",
-    tint: palettes.sand.bg,
-    image: 5872188,
+      "Make New Year gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
+    tint: "#E2E9F0",
+    image: "/products/caps-1.jpg",
   },
 ];
 
@@ -292,7 +141,7 @@ export const cities: City[] = [
     fee: "Free over AED 250",
     areas: ["Downtown Dubai", "Dubai Marina", "JBR", "Palm Jumeirah", "Jumeirah", "Business Bay", "Al Barsha", "Arabian Ranches", "Mirdif", "Deira", "JLT", "Dubai Hills"],
     intro:
-      "Our home city. We hand-deliver birthday gifts, flowers, cakes and hampers to every community in Dubai, from Downtown and the Marina to Mirdif and Arabian Ranches, with same-day delivery when you order by 4 pm.",
+      "Our home city. We hand-deliver personalised gifts to every community in Dubai, from Downtown and the Marina to Mirdif and Arabian Ranches, with same-day delivery when you order by 4 pm.",
   },
   {
     slug: "sharjah",
@@ -303,7 +152,7 @@ export const cities: City[] = [
     fee: "Free over AED 300",
     areas: ["Al Majaz", "Al Nahda", "Al Khan", "Muwaileh", "University City", "Al Taawun", "Aljada", "Al Qasimia"],
     intro:
-      "Same-day gift delivery in Sharjah for birthdays, anniversaries and Eid. We deliver to Al Majaz, Al Nahda, Muwaileh, University City and beyond, beautifully wrapped and on time.",
+      "Same-day gift delivery in Sharjah for birthdays, Christmas and Eid. We deliver to Al Majaz, Al Nahda, Muwaileh, University City and beyond, beautifully wrapped and on time.",
   },
   {
     slug: "abu-dhabi",
@@ -314,7 +163,7 @@ export const cities: City[] = [
     fee: "AED 35, free over AED 450",
     areas: ["Al Reem Island", "Saadiyat Island", "Yas Island", "Khalifa City", "Al Raha", "Corniche", "Al Reef", "Mohammed Bin Zayed City"],
     intro:
-      "Send gifts to the capital with same-day delivery on orders placed by 1 pm. Flowers, hampers and personalised gifts delivered across Reem, Saadiyat, Yas and Khalifa City.",
+      "Send gifts to the capital with same-day delivery on orders placed by 1 pm. Personalised gifts delivered across Reem, Saadiyat, Yas and Khalifa City.",
   },
   {
     slug: "ajman",
@@ -325,7 +174,7 @@ export const cities: City[] = [
     fee: "AED 25, free over AED 300",
     areas: ["Al Nuaimiya", "Al Rashidiya", "Al Jurf", "Ajman Corniche", "Al Rawda", "Emirates City"],
     intro:
-      "Birthday gifts, cakes and flowers delivered in Ajman the same day when you order by 2 pm. We cover Al Nuaimiya, Al Rashidiya, Al Jurf and the Corniche.",
+      "Personalised gifts delivered in Ajman the same day when you order by 2 pm. We cover Al Nuaimiya, Al Rashidiya, Al Jurf and the Corniche.",
   },
   {
     slug: "ras-al-khaimah",
@@ -347,7 +196,7 @@ export const cities: City[] = [
     fee: "AED 40, free over AED 500",
     areas: ["Al Salamah", "Al Raas", "UAQ Marina", "Al Humrah"],
     intro:
-      "Thoughtful gifts delivered next day in Umm Al Quwain, from fresh flowers and hampers to personalised keepsakes, all wrapped by hand in Dubai.",
+      "Thoughtful gifts delivered next day in Umm Al Quwain, from printed mugs to personalised keepsakes, all packed in Dubai.",
   },
   {
     slug: "fujairah",
@@ -358,7 +207,7 @@ export const cities: City[] = [
     fee: "AED 55, free over AED 600",
     areas: ["Fujairah City", "Dibba", "Al Faseel", "Merashid"],
     intro:
-      "Next-day delivery of birthday gifts, hampers and keepsakes to Fujairah City, Dibba and the east coast. Order on WhatsApp and we will plan the perfect arrival.",
+      "Next-day delivery of personalised gifts and keepsakes to Fujairah City, Dibba and the east coast. Order on WhatsApp and we will plan the perfect arrival.",
   },
   {
     slug: "al-ain",
@@ -369,7 +218,7 @@ export const cities: City[] = [
     fee: "AED 50, free over AED 500",
     areas: ["Al Jimi", "Al Muwaiji", "Al Towayya", "Zakher", "Al Hili"],
     intro:
-      "Gift delivery to the Garden City, next day across Al Jimi, Al Muwaiji, Al Towayya and Zakher. Flowers, cakes and hampers chosen with care.",
+      "Gift delivery to the Garden City, next day across Al Jimi, Al Muwaiji, Al Towayya and Zakher. T-shirts, mugs and keepsakes made with care.",
   },
 ];
 
@@ -380,11 +229,11 @@ export const faqs = [
   },
   {
     q: "How do I place an order?",
-    a: "Tap “Order on WhatsApp” on any gift. Tell us the recipient’s name, area and your message, and we will confirm the details, delivery slot and payment link within minutes.",
+    a: "Design your item on the Customise page and place the order, or message us on WhatsApp. We will confirm the details, delivery date and payment.",
   },
   {
     q: "Can I add a personal message or photo?",
-    a: "Every gift includes a handwritten card at no extra cost. Personalised items can carry names, initials or dates in English or Arabic.",
+    a: "Yes. You can add a name or message, choose a font, or upload your own print.",
   },
   {
     q: "Which payment methods do you accept?",
@@ -402,10 +251,10 @@ export function giftsFor(filter: { category?: CategorySlug; occasion?: OccasionS
   );
 }
 
-export const formatPrice = (n: number) => `AED ${n.toLocaleString("en-US")}`;
+export const formatPrice = (n: number) => (n > 0 ? `AED ${n.toLocaleString("en-US")}` : "Price on request");
 
 /** Pexels photo (free for commercial use, https://www.pexels.com/license/). */
-export const photo = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`;
+export const photo = (id: number | string) => (typeof id === "string" ? id : `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`);
 
 export const imagery = {
   hero: 30399676,

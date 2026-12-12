@@ -3,18 +3,19 @@ import GiftCard from "@/components/GiftCard";
 import Photo from "@/components/Photo";
 import Faq from "@/components/Faq";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
-import { categories, cities, gifts, imagery, occasions } from "@/lib/data";
+import { categories, cities, imagery, occasions } from "@/lib/data";
+import { getGifts } from "@/lib/catalog";
 import { whatsappLink } from "@/lib/site";
 
 const perks = [
   ["Same-day delivery", "Dubai, Sharjah, Ajman & Abu Dhabi"],
-  ["Handwritten card", "Your words, written by hand"],
-  ["Signature wrapping", "Linen, silk ribbon & wax seal"],
+  ["Your design", "Upload your own print"],
+  ["Live preview", "See it before you order"],
   ["Pay your way", "Card, Apple Pay or cash"],
 ];
 
-export default function Home() {
-  const bestsellers = gifts.slice(0, 8);
+export default async function Home() {
+  const bestsellers = (await getGifts()).slice(0, 8);
   return (
     <>
       {/* HERO */}
@@ -28,31 +29,20 @@ export default function Home() {
               Make their day <em className="font-normal text-rosewood">unforgettable</em>
             </h1>
             <p className="mt-7 max-w-md text-lg leading-relaxed text-muted">
-              Luxury flowers, celebration cakes, hampers and personalised keepsakes, wrapped by hand in Dubai and
-              delivered the same day.
+              T-shirts, mugs, caps, keychains, name plates and coasters, personalised with your name, font and design.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/gifts" className="btn btn-primary">Shop the collection</Link>
-              <Link href="/occasions/birthday" className="btn btn-ghost">Birthday gifts</Link>
-            </div>
-            <div className="mt-12 flex items-center gap-4 text-sm text-muted">
-              <span className="flex -space-x-3">
-                {imagery.gallery.slice(2, 5).map((id) => (
-                  <span key={id} className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-ivory">
-                    <Photo id={id} alt="" sizes="40px" />
-                  </span>
-                ))}
-              </span>
-              Gifting across Dubai, Sharjah &amp; all Emirates
+              <Link href="/customise" className="btn btn-primary">Design your gift</Link>
+              <Link href="/occasions/christmas" className="btn btn-ghost">Christmas gifts</Link>
             </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
             <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden arch shadow-2xl shadow-plum/20">
-              <Photo id={imagery.hero} alt="Pink roses and a gift box with a gold bow" priority sizes="(min-width: 1024px) 45vw, 85vw" />
+              <Photo id="/products/tshirts_v_neck-1.jpg" alt="Personalised Christmas T-shirt" priority sizes="(min-width: 1024px) 45vw, 85vw" />
             </div>
             <div className="absolute bottom-[8%] left-0 aspect-[3/4] w-[40%] overflow-hidden arch border-[6px] border-ivory shadow-xl">
-              <Photo id={imagery.heroAlt} alt="Gold gift box tied with a pink ribbon" sizes="(min-width: 1024px) 20vw, 40vw" />
+              <Photo id="/products/mugs-1.jpg" alt="Personalised mug" sizes="(min-width: 1024px) 20vw, 40vw" />
             </div>
             <div className="absolute top-[12%] left-[4%] hidden rounded-2xl bg-white/95 px-5 py-4 shadow-xl backdrop-blur sm:block">
               <p className="text-[0.62rem] tracking-[0.22em] text-gold uppercase">Order by 4 pm</p>
@@ -63,7 +53,7 @@ export default function Home() {
                 <path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
               </defs>
               <text fontSize="9.5" letterSpacing="3.2" fill="currentColor">
-                <textPath href="#c">HANDWRAPPED · WITH LOVE · DUBAI ·</textPath>
+                <textPath href="#c">MADE FOR YOU · WITH LOVE · DUBAI ·</textPath>
               </text>
             </svg>
           </div>
@@ -89,7 +79,7 @@ export default function Home() {
           <p className="eyebrow">Shop by category</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl">Find the perfect gift</h2>
         </div>
-        <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-6">
+        <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
           {categories.map((c) => (
             <li key={c.slug}>
               <Link href={`/gifts?category=${c.slug}`} className="group flex flex-col items-center text-center">
@@ -108,8 +98,8 @@ export default function Home() {
       <section className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-plum/10 pb-8">
           <div>
-            <p className="eyebrow">Most loved this week</p>
-            <h2 className="display mt-4 text-4xl sm:text-5xl">Bestselling gifts</h2>
+            <p className="eyebrow">Made to order</p>
+            <h2 className="display mt-4 text-4xl sm:text-5xl">Our products</h2>
           </div>
           <Link href="/gifts" className="group flex items-center gap-2 text-sm tracking-[0.14em] text-plum uppercase">
             View all <span className="transition group-hover:translate-x-1">→</span>
@@ -119,37 +109,6 @@ export default function Home() {
           {bestsellers.map((g, i) => (
             <GiftCard key={g.slug} gift={g} priority={i < 4} />
           ))}
-        </div>
-      </section>
-
-      {/* EDITORIAL BANNER */}
-      <section className="container-x py-24">
-        <div className="grid overflow-hidden rounded-[2rem] bg-plum lg:grid-cols-2">
-          <div className="relative min-h-[22rem] lg:min-h-[34rem]">
-            <Photo id={occasions[2].image} alt="Dates and Arabic coffee for Ramadan and Eid" sizes="(min-width: 1024px) 50vw, 100vw" />
-          </div>
-          <div className="flex flex-col justify-center p-10 text-ivory sm:p-16">
-            <p className="eyebrow !text-gold-light">The Eid & Ramadan edit</p>
-            <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
-              Generous hampers for the season of <em className="text-gold-light">giving</em>
-            </h2>
-            <p className="mt-6 max-w-md leading-relaxed text-ivory/70">
-              Premium Khalas and Medjool dates, Arabic coffee, fresh maamoul and oud, packed in linen and gold for
-              family, neighbours and colleagues.
-            </p>
-            <p lang="ar" className="mt-6 font-arabic text-3xl text-gold-light">عيدكم مبارك</p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/occasions/eid-ramadan" className="btn bg-ivory text-plum hover:bg-white">Shop Eid gifts</Link>
-              <a
-                href={whatsappLink("Hello! I'd like to ask about corporate Eid hampers.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn border border-ivory/30 text-ivory hover:bg-ivory/10"
-              >
-                Corporate orders
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -174,48 +133,6 @@ export default function Home() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* STORY */}
-      <section className="container-x grid items-center gap-14 py-24 lg:grid-cols-2 lg:gap-24">
-        <div className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden arch">
-            <Photo id={imagery.story} alt="Preparing gift boxes by hand at the studio" sizes="(min-width: 1024px) 45vw, 100vw" />
-          </div>
-          <div className="absolute -right-4 -bottom-6 rounded-[1.5rem] bg-plum px-8 py-6 text-ivory shadow-xl sm:-right-10">
-            <p lang="ar" className="font-arabic text-3xl text-gold-light">تهادوا تحابوا</p>
-            <p className="mt-1 text-xs text-ivory/60">“Give gifts, and grow in love.”</p>
-          </div>
-        </div>
-        <div>
-          <p className="eyebrow">Our story</p>
-          <h2 className="display mt-5 text-4xl sm:text-5xl">
-            Born from a love of <em className="text-rosewood">giving</em>
-          </h2>
-          <div className="mt-7 space-y-5 text-lg leading-relaxed text-muted">
-            <p>
-              It began with one Dubai woman who was always the friend with the perfect
-              present. Soon friends, then friends of friends, asked her to send gifts on their behalf.
-            </p>
-            <p>
-              Today every order is still chosen, wrapped and checked by hand at our Dubai studio, as if it were going to
-              someone we love.
-            </p>
-          </div>
-          <div className="mt-10 grid grid-cols-3 gap-6 border-t border-plum/10 pt-8">
-            {[
-              ["7", "Emirates"],
-              ["4 pm", "Same-day cut-off"],
-              ["100%", "Hand-wrapped"],
-            ].map(([k, v]) => (
-              <div key={v}>
-                <p className="font-serif text-4xl text-plum">{k}</p>
-                <p className="mt-1 text-xs tracking-wide text-muted">{v}</p>
-              </div>
-            ))}
-          </div>
-          <Link href="/about" className="btn btn-ghost mt-10">Read our story</Link>
         </div>
       </section>
 
@@ -249,21 +166,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* GALLERY */}
-      <section className="py-24">
-        <div className="container-x text-center">
-          <p className="eyebrow">From our studio</p>
-          <h2 className="display mt-4 text-4xl sm:text-5xl">Moments we’ve wrapped</h2>
-        </div>
-        <div className="mt-12 grid grid-cols-3 gap-2 px-2 md:grid-cols-6">
-          {imagery.gallery.filter((id) => id !== imagery.heroAlt).map((id, i) => (
-            <div key={id} className="group relative aspect-square overflow-hidden rounded-xl">
-              <Photo id={id} alt={`Gift moment ${i + 1}`} sizes="(min-width: 768px) 16vw, 33vw" className="transition duration-700 group-hover:scale-110" />
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="container-x">
         <div className="text-center">
@@ -278,12 +180,11 @@ export default function Home() {
       {/* CTA */}
       <section className="container-x pt-24">
         <div className="relative overflow-hidden rounded-[2rem]">
-          <Photo id={imagery.gallery[0]} alt="" sizes="100vw" />
-          <div className="absolute inset-0 bg-plum/70" />
+          <div className="absolute inset-0 bg-plum" />
           <div className="relative px-8 py-20 text-center text-ivory sm:px-16">
             <p className="eyebrow !text-gold-light">Not sure what to choose?</p>
             <h2 className="mx-auto mt-5 max-w-2xl font-serif text-4xl leading-tight sm:text-5xl">
-              Tell us about them. We’ll curate something they’ll never forget.
+              Tell us about them. We’ll help you design something they’ll never forget.
             </h2>
             <a
               href={whatsappLink("Hello! Can you help me choose a gift? It's for…")}

@@ -4,7 +4,7 @@ export const site = {
   legalName: "Luxury Gifts Dubai",
   tagline: "Thoughtful gifts, beautifully delivered across the UAE",
   description:
-    "A Dubai gift boutique for birthday gifts, flowers, cakes, luxury hampers and personalised presents, with same-day delivery in Dubai, Sharjah, Abu Dhabi, Ajman and across the UAE.",
+    "Personalised T-shirts, mugs, caps, keychains, name plates and coasters with your name and design, delivered across the UAE.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://hadiya-gifts.vercel.app").replace(/\/$/, ""),
   // International format without "+" or spaces, used for wa.me links.
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "971500000000",

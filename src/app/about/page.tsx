@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Photo from "@/components/Photo";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { gifts, imagery } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Our Story | A Dubai Gift Boutique Made With Love",
   description:
-    "A small Dubai gift boutique founded by a woman who loves giving. Discover how every gift is chosen, wrapped by hand and delivered across the UAE.",
+    "A small Dubai gift boutique founded by a woman who loves giving. Personalised gifts made in Dubai and delivered across the UAE.",
   alternates: { canonical: "/about" },
 };
 
 const values = [
-  ["Chosen with care", "We test every flower, sweet and keepsake ourselves. If we wouldn’t give it to our own family, it isn’t in the shop."],
-  ["Wrapped by hand", "Linen, silk ribbon and a wax seal, finished at our studio in Dubai. Each card is handwritten, never printed."],
-  ["Local & thoughtful", "We work with UAE florists, bakers and makers, and keep packaging reusable and plastic-light."],
+  ["Made for you", "Every item is printed with the name, font and design you choose."],
+  ["Preview first", "See your design on the product before you order."],
+  ["Your artwork", "Upload your own print and leave us a note with what you would like."],
 ];
 
 export default function AboutPage() {
@@ -31,7 +30,7 @@ export default function AboutPage() {
             <p>
               It started with one
               woman in Dubai who was always the friend with the perfect present: the birthday box that arrived at
-              exactly the right moment, the Eid hamper the whole family talked about.
+              exactly the right moment, the Eid present the whole family talked about.
             </p>
             <p>
               Friends began asking her to send gifts on their behalf, then friends of friends, across Dubai, Sharjah
@@ -39,13 +38,13 @@ export default function AboutPage() {
               same: every gift is treated as if it were going to someone we love.
             </p>
           </div>
-          <Link href="/gifts" className="btn btn-primary mt-10">Explore the collection</Link>
+          <Link href="/customise" className="btn btn-primary mt-10">Design your gift</Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-[3/4] overflow-hidden arch"><Photo id={imagery.story} alt="Wrapping gifts at our Dubai studio" sizes="25vw" priority /></div>
-          <div className="relative mt-12 aspect-[3/4] overflow-hidden arch"><Photo id={gifts[0].image} alt="Rose bouquet" sizes="25vw" /></div>
-          <div className="relative -mt-12 aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={gifts[6].image} alt="Scented candles" sizes="25vw" /></div>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem]"><Photo id={gifts[1].image} alt="Gift box with a gold ribbon" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/tshirts_v_neck-1.jpg" alt="Custom T-shirt" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/mugs-1.jpg" alt="Custom mug" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/caps-1.jpg" alt="Custom cap" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/name_plates-1.jpg" alt="Name plate" sizes="25vw" /></div>
         </div>
       </div>
       <section className="mt-28 grid gap-6 md:grid-cols-3">

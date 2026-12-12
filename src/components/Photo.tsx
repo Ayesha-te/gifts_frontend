@@ -2,7 +2,7 @@ import Image from "next/image";
 import { photo } from "@/lib/data";
 
 type Props = {
-  id: number;
+  id: number | string;
   alt: string;
   sizes?: string;
   priority?: boolean;

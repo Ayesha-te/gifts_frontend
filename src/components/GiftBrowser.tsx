@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import GiftCard from "./GiftCard";
-import { categories, gifts, type CategorySlug } from "@/lib/data";
+import { categories, type CategorySlug, type Gift } from "@/lib/data";
 
 const sorts = {
   featured: "Featured",
@@ -12,19 +12,18 @@ const sorts = {
 } as const;
 type Sort = keyof typeof sorts;
 
-export default function GiftBrowser() {
+export default function GiftBrowser({ gifts }: { gifts: Gift[] }) {
   const params = useSearchParams();
   const router = useRouter();
   const category = (params.get("category") as CategorySlug | null) ?? null;
   const sort = ((params.get("sort") as Sort | null) ?? "featured") as Sort;
-  const sameDay = params.get("sameday") === "1";
 
   const list = useMemo(() => {
-    let l = gifts.filter((g) => (!category || g.category === category) && (!sameDay || g.sameDay));
+    let l = gifts.filter((g) => (!category || g.category === category));
     if (sort === "price-asc") l = [...l].sort((a, b) => a.price - b.price);
     if (sort === "price-desc") l = [...l].sort((a, b) => b.price - a.price);
     return l;
-  }, [category, sort, sameDay]);
+  }, [gifts, category, sort]);
 
   const set = (key: string, value: string | null) => {
     const next = new URLSearchParams(params.toString());
@@ -59,15 +58,6 @@ export default function GiftBrowser() {
           ))}
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm">
-          <label className="flex cursor-pointer items-center gap-2 text-plum">
-            <input
-              type="checkbox"
-              checked={sameDay}
-              onChange={(e) => set("sameday", e.target.checked ? "1" : null)}
-              className="h-4 w-4 accent-[#3a2436]"
-            />
-            Same-day only
-          </label>
           <label className="flex items-center gap-2 text-muted">
             Sort
             <select

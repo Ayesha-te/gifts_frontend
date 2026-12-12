@@ -5,9 +5,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { occasions } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Gifts by Occasion | Birthday, Anniversary, Eid & New Baby Gifts UAE",
+  title: "Gifts by Occasion | Christmas, Birthday, Wedding & Eid",
   description:
-    "Find the perfect gift for birthdays, anniversaries, Eid and Ramadan, new babies, graduations and thank yous, delivered across Dubai, Sharjah and the UAE.",
+    "Personalised gifts for Christmas, birthdays, weddings, Eid, family and New Year, delivered across the UAE.",
   alternates: { canonical: "/occasions" },
 };
 

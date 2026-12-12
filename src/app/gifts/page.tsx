@@ -4,17 +4,18 @@ import GiftBrowser from "@/components/GiftBrowser";
 import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
-import { gifts } from "@/lib/data";
+import { getGifts } from "@/lib/catalog";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Shop Gifts Online in Dubai | Flowers, Cakes, Hampers & Personalised Gifts",
+  title: "Personalised Gifts in Dubai | T-shirts, Mugs, Caps & Keychains",
   description:
-    "Browse birthday gifts, flower boxes, celebration cakes, luxury hampers and personalised presents with same-day delivery in Dubai and Sharjah and next-day across the UAE.",
+    "Custom T-shirts, polos, mugs, caps, keychains, name plates and coasters with your name and design, delivered across the UAE.",
   alternates: { canonical: "/gifts" },
 };
 
-export default function GiftsPage() {
+export default async function GiftsPage() {
+  const gifts = await getGifts();
   return (
     <div className="container-x py-12 md:py-16">
       <JsonLd
@@ -35,8 +36,7 @@ export default function GiftsPage() {
         <p className="eyebrow">The collection</p>
         <h1 className="display mt-4 text-5xl sm:text-6xl">Gifts for every heart</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
-          Hand-picked flowers, cakes, hampers and keepsakes, each wrapped in our signature linen and ribbon and
-          delivered across Dubai, Sharjah and the UAE.
+          T-shirts, mugs, caps, keychains, name plates and coasters, made with your name and design.
         </p>
       </header>
       <Suspense
@@ -48,7 +48,7 @@ export default function GiftsPage() {
           </div>
         }
       >
-        <GiftBrowser />
+        <GiftBrowser gifts={gifts} />
       </Suspense>
     </div>
   );

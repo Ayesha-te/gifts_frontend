@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import Photo from "@/components/Photo";
 import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { giftsFor, occasions, type OccasionSlug } from "@/lib/data";
+import { occasions, type OccasionSlug } from "@/lib/data";
+import { getGifts } from "@/lib/catalog";
 import { whatsappLink } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -29,7 +30,7 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const o = occasions.find((x) => x.slug === slug);
   if (!o) notFound();
-  const list = giftsFor({ occasion: o.slug as OccasionSlug });
+  const list = (await getGifts()).filter((g) => g.occasions.includes(o.slug as OccasionSlug));
 
   return (
     <>
@@ -39,11 +40,14 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
             <Breadcrumbs items={[{ name: "Occasions", href: "/occasions" }, { name: o.name, href: `/occasions/${o.slug}` }]} />
             <h1 className="display mt-8 text-5xl sm:text-6xl">{o.title}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">{o.intro}</p>
+            <Link href={`/customise?theme=${o.slug.replace("-", "_")}`} className="btn btn-primary mt-8 mr-3">
+              Design a {o.name} gift
+            </Link>
             <a
               href={whatsappLink(`Hello! I'm looking for a ${o.name.toLowerCase()} gift.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary mt-8"
+              className="btn btn-ghost mt-8"
             >
               Get a personal recommendation
             </a>

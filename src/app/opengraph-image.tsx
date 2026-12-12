@@ -28,7 +28,7 @@ export default function OpengraphImage() {
           Thoughtful gifts, beautifully delivered
         </div>
         <div style={{ fontSize: 28, marginTop: 40, color: "#7A6A70" }}>
-          Birthday gifts · Flowers · Cakes · Hampers · Same-day delivery
+          T-shirts · Mugs · Caps · Keychains · Name plates
         </div>
       </div>
     ),

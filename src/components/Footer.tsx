@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/65">
-            A Dubai gift boutique made with love. Every present is chosen, wrapped and sent by hand, with
+            A Dubai gift shop for personalised presents, made to order, with
             delivery to every Emirate.
           </p>
           <p lang="ar" className="mt-4 font-arabic text-xl text-gold-light">

@@ -96,9 +96,12 @@ export default function Customiser() {
           }
         }
         setData(c);
-        setProductId(c.products[0]?.id ?? "");
+        const query = new URLSearchParams(window.location.search);
+        const wanted = query.get("theme") ?? "christmas";
+        setTheme(wanted);
+        setProductId(c.products.find((p) => p.id === query.get("product"))?.id ?? c.products[0]?.id ?? "");
         setFontId(c.fonts[0]?.id ?? "");
-        setDesignId(c.designs.find((d) => d.theme === "christmas")?.id ?? "");
+        setDesignId(c.designs.find((d) => d.theme === wanted)?.id ?? "");
       })
       .catch(() => setError("The design studio is not available right now."));
   }, []);

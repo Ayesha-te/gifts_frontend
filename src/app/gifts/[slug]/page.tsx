@@ -7,9 +7,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { categories, cities, formatPrice, gifts, occasions, photo } from "@/lib/data";
+import { getGifts } from "@/lib/catalog";
 import { absoluteUrl, site, whatsappLink } from "@/lib/site";
-
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return gifts.map((g) => ({ slug: g.slug }));
@@ -17,23 +16,24 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const gift = gifts.find((g) => g.slug === slug);
+  const gift = (await getGifts()).find((g) => g.slug === slug);
   if (!gift) return {};
   return {
-    title: `${gift.name} – ${formatPrice(gift.price)} | Gift Delivery Dubai`,
-    description: `${gift.short} ${gift.sameDay ? "Same-day delivery in Dubai & Sharjah." : "Delivered across the UAE."} Order online with a handwritten card.`,
+    title: `${gift.name} – ${formatPrice(gift.price)} | Personalised Gifts Dubai`,
+    description: `${gift.short} ${"Delivered across the UAE."} Design it online.`,
     alternates: { canonical: `/gifts/${gift.slug}` },
-    openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}`, images: [{ url: photo(gift.image) + "?auto=compress&w=1200" }] },
+    openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}`, images: [{ url: photo(gift.image) }] },
   };
 }
 
 export default async function GiftPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const gift = gifts.find((g) => g.slug === slug);
+  const all = await getGifts();
+  const gift = all.find((g) => g.slug === slug);
   if (!gift) notFound();
 
   const category = categories.find((c) => c.slug === gift.category)!;
-  const related = gifts.filter((g) => g.slug !== gift.slug && g.occasions.some((o) => gift.occasions.includes(o))).slice(0, 4);
+  const related = all.filter((g) => g.slug !== gift.slug && g.occasions.some((o) => gift.occasions.includes(o))).slice(0, 4);
   const message = `Hello! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).\n\nRecipient name:\nArea / city:\nDelivery date:\nCard message:`;
 
   return (
@@ -48,7 +48,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           category: category.name,
           image: [photo(gift.image), photo(gift.image2)],
           brand: { "@type": "Brand", name: site.legalName },
-          offers: {
+          offers: gift.price > 0 ? {
             "@type": "Offer",
             url: absoluteUrl(`/gifts/${gift.slug}`),
             priceCurrency: "AED",
@@ -56,7 +56,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
             availability: "https://schema.org/InStock",
             areaServed: "AE",
             seller: { "@id": absoluteUrl("/#store") },
-          },
+          } : undefined,
         }}
       />
       <Breadcrumbs
@@ -85,11 +85,11 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           </Link>
           <h1 className="display mt-4 text-5xl">{gift.name}</h1>
           <p className="mt-5 font-serif text-3xl text-ink">{formatPrice(gift.price)}</p>
-          <p className="mt-1 text-xs text-muted">Price includes VAT, gift wrap and a handwritten card.</p>
+          <p className="mt-1 text-xs text-muted">We confirm the final price and delivery date before printing.</p>
           <p className="mt-8 text-lg leading-relaxed text-muted">{gift.description}</p>
 
           <div className="mt-8 rounded-[1.5rem] border border-plum/10 bg-white/60 p-6">
-            <h2 className="eyebrow">What’s inside</h2>
+            <h2 className="eyebrow">What you can choose</h2>
             <ul className="mt-4 space-y-2.5">
               {gift.includes.map((i) => (
                 <li key={i} className="flex items-start gap-3 text-ink/85">
@@ -101,23 +101,18 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           </div>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-primary flex-1">
+            <Link href={`/customise?product=${gift.slug}`} className="btn btn-primary flex-1">
+              Customise it
+            </Link>
+            <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost flex-1">
               <WhatsAppIcon /> Order on WhatsApp
-            </a>
-            <a
-              href={whatsappLink(`Hello! Can I personalise the "${gift.name}"?`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost flex-1"
-            >
-              Ask to personalise
             </a>
           </div>
 
           <dl className="mt-10 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
             {[
-              ["Delivery", gift.sameDay ? "Same day in Dubai & Sharjah" : "1–2 days across the UAE"],
-              ["Wrapping", "Linen, ribbon & wax seal"],
+              ["Delivery", "Across the UAE"],
+              ["Made", "To your design"],
               ["Payment", "Card, Apple Pay or cash"],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-cream/70 p-4">

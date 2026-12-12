@@ -8,22 +8,20 @@ import { WhatsAppIcon } from "./WhatsAppFab";
 import { site, whatsappLink } from "@/lib/site";
 
 const nav = [
-  { href: "/gifts", label: "All Gifts" },
+  { href: "/gifts", label: "All Products" },
   { href: "/customise", label: "Customise" },
-  { href: "/occasions/birthday", label: "Birthday" },
-  { href: "/gifts?category=flowers", label: "Flowers" },
-  { href: "/gifts?category=hampers", label: "Hampers" },
-  { href: "/gifts?category=luxury", label: "Luxury" },
-  { href: "/gifts?category=personalised", label: "Personalised" },
+  { href: "/gifts?category=apparel", label: "Apparel" },
+  { href: "/gifts?category=drinkware", label: "Mugs & Coasters" },
+  { href: "/occasions/christmas", label: "Christmas" },
   { href: "/occasions", label: "Occasions" },
   { href: "/delivery", label: "Delivery" },
   { href: "/about", label: "Our Story" },
 ];
 
 const announcements = [
-  "Same-day delivery in Dubai & Sharjah · Order by 4 pm",
-  "Free handwritten card & signature wrapping on every gift",
-  "Free delivery in Dubai on orders over AED 250",
+  "Personalised gifts · Your name, your design",
+  "Preview your design before you order",
+  "Delivering across the UAE",
 ];
 
 export default function Header() {

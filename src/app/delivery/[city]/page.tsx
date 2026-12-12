@@ -6,7 +6,8 @@ import GiftCard from "@/components/GiftCard";
 import JsonLd from "@/components/JsonLd";
 import Faq from "@/components/Faq";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
-import { cities, gifts, occasions } from "@/lib/data";
+import { cities, occasions } from "@/lib/data";
+import { getGifts } from "@/lib/catalog";
 import { absoluteUrl, site, whatsappLink } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -21,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   if (!c) return {};
   const speed = c.sameDay ? "Same-Day" : "Next-Day";
   return {
-    title: `${speed} Gift Delivery in ${c.name} | Birthday Gifts, Flowers & Hampers`,
-    description: `Send birthday gifts, flowers, cakes and hampers in ${c.name}. ${
+    title: `${speed} Gift Delivery in ${c.name} | Personalised T-shirts, Mugs & More`,
+    description: `Send personalised gifts in ${c.name}. ${
       c.sameDay ? `Same-day delivery when you order by ${c.cutoff}.` : "Next-day delivery."
-    } ${c.fee}. Hand-wrapped in Dubai.`,
+    } ${c.fee}. Made in Dubai.`,
     alternates: { canonical: `/delivery/${c.slug}` },
     openGraph: { title: `Gift delivery in ${c.name}`, url: `/delivery/${c.slug}` },
   };
@@ -34,7 +35,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const c = cities.find((x) => x.slug === city);
   if (!c) notFound();
-  const picks = (c.sameDay ? gifts.filter((g) => g.sameDay) : gifts).slice(0, 4);
+  const picks = (await getGifts()).slice(0, 4);
 
   const cityFaqs = [
     {
@@ -45,7 +46,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
     },
     {
       q: `How much does delivery to ${c.name} cost?`,
-      a: `Delivery in ${c.name}: ${c.fee}. Every gift includes wrapping and a handwritten card.`,
+      a: `Delivery in ${c.name}: ${c.fee}. We confirm the delivery date before printing.`,
     },
     {
       q: `Which areas of ${c.name} do you cover?`,
