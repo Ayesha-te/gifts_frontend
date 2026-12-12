@@ -9,6 +9,7 @@ import { site, whatsappLink } from "@/lib/site";
 
 const nav = [
   { href: "/gifts", label: "All Gifts" },
+  { href: "/customise", label: "Customise" },
   { href: "/occasions/birthday", label: "Birthday" },
   { href: "/gifts?category=flowers", label: "Flowers" },
   { href: "/gifts?category=hampers", label: "Hampers" },
