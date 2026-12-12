@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { whatsappLink } from "@/lib/site";
 
-const API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(/\/$/, "");
+const API = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === "production"
+    ? "https://gift.stride-events.net"
+    : "http://localhost:4000")
+).replace(/\/$/, "");
 
 type Area = { x: number; y: number; w: number; h: number };
 type Product = { id: string; name: string; price: number; sizes: string[]; colors: string[]; area: Area; template: string | null; photo: string | null };

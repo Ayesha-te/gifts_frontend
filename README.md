@@ -29,6 +29,7 @@ Set these in Vercel → Project → Settings → Environment Variables (or edit 
 | Variable | Example |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.yourdomain.ae` |
+| `NEXT_PUBLIC_API_URL` | `https://gift.stride-events.net` (defaults to localhost in development) |
 | `NEXT_PUBLIC_WHATSAPP` | `9715XXXXXXXX` (no `+` or spaces) |
 | `NEXT_PUBLIC_PHONE_DISPLAY` | `+971 5X XXX XXXX` |
 | `NEXT_PUBLIC_EMAIL` | `hello@yourdomain.ae` |
@@ -44,4 +45,4 @@ npm run dev
 
 ## Deploy
 
-Import the GitHub repo on [vercel.com/new](https://vercel.com/new). Vercel detects Next.js automatically; no extra settings needed.
+Import the GitHub repo on [vercel.com/new](https://vercel.com/new). Vercel detects Next.js automatically. Set `NEXT_PUBLIC_API_URL` to the backend address when deploying.
