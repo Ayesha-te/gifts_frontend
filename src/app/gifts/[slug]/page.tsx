@@ -7,7 +7,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { categories, cities, formatPrice, gifts, occasions, photo } from "@/lib/data";
-import { getGifts } from "@/lib/catalog";
+import { getDesigns, getGifts } from "@/lib/catalog";
 import { absoluteUrl, site, whatsappLink } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -31,6 +31,8 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
   const all = await getGifts();
   const gift = all.find((g) => g.slug === slug);
   if (!gift) notFound();
+  const designs = await getDesigns(gift.slug);
+  const themes = [...new Set(designs.map((d) => d.theme))];
 
   const category = categories.find((c) => c.slug === gift.category)!;
   const related = all.filter((g) => g.slug !== gift.slug && g.occasions.some((o) => gift.occasions.includes(o))).slice(0, 4);
@@ -152,6 +154,25 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           </div>
         </div>
       </div>
+
+      {themes.length > 0 && (
+        <section className="mt-28">
+          <h2 className="display text-4xl">Ready designs</h2>
+          {themes.map((theme) => (
+            <div key={theme} className="mt-10">
+              <h3 className="eyebrow">{theme.replaceAll("_", " ")}</h3>
+              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {designs.filter((d) => d.theme === theme).map((d) => (
+                  <Link key={d.id} href={`/customise?product=${gift.slug}&theme=${theme}`} className="overflow-hidden rounded-2xl bg-cream">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={d.image} alt={`${gift.name}, ${theme.replaceAll("_", " ")} design ${d.number}`} loading="lazy" className="aspect-square w-full object-cover" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-28">
