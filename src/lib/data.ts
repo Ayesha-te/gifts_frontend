@@ -16,7 +16,7 @@ export type Gift = {
 };
 
 export type CategorySlug = "apparel" | "drinkware" | "accessories" | "home";
-export type OccasionSlug = "christmas" | "birthday" | "love-wedding" | "eid-ramadan" | "family" | "new-year";
+export type OccasionSlug = "new-year" | "birthday" | "love-wedding" | "eid-ramadan" | "family" | "new-year";
 
 export const palettes = {
   blush: { bg: "#F6E4DD", main: "#E8B4A6", accent: "#C9877A", ribbon: "#B8935A" },
@@ -41,7 +41,7 @@ export function product(id: string, name: string, category: CategorySlug, short:
     name,
     price,
     category,
-    occasions: ["christmas", "birthday", "love-wedding", "eid-ramadan", "family", "new-year"],
+    occasions: ["new-year", "birthday", "love-wedding", "eid-ramadan", "family"],
     short,
     description: `${short} Choose the colour, design and font, add a name, or upload your own print, and see a preview before you order.`,
     includes: ["Choice of colours", "Choice of designs and fonts", "Upload your own print"],
@@ -70,12 +70,12 @@ export const occasions: {
   image: string;
 }[] = [
   {
-    slug: "christmas",
-    name: "Christmas",
-    title: "Personalised Christmas Gifts in the UAE",
+    slug: "new-year",
+    name: "New Year",
+    title: "Personalised New Year Gifts in the UAE",
     intro:
-      "Make Christmas gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
-    tint: "#E3E8DE",
+      "Start 2027 with a personal gift: New Year prints on T-shirts, mugs, caps, keychains, name plates and coasters, with their name in the font and colour you choose.",
+    tint: "#E2E9F0",
     image: "/products/tea_coasters-1.jpg",
   },  {
     slug: "birthday",
@@ -109,14 +109,6 @@ export const occasions: {
       "Make family gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
     tint: "#F4EEE4",
     image: "/products/name_plates-1.jpg",
-  },  {
-    slug: "new-year",
-    name: "New Year",
-    title: "Personalised New Year Gifts in the UAE",
-    intro:
-      "Make New Year gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
-    tint: "#E2E9F0",
-    image: "/products/caps-1.jpg",
   },
 ];
 
@@ -152,7 +144,7 @@ export const cities: City[] = [
     fee: "Free over AED 300",
     areas: ["Al Majaz", "Al Nahda", "Al Khan", "Muwaileh", "University City", "Al Taawun", "Aljada", "Al Qasimia"],
     intro:
-      "Same-day gift delivery in Sharjah for birthdays, Christmas and Eid. We deliver to Al Majaz, Al Nahda, Muwaileh, University City and beyond, beautifully wrapped and on time.",
+      "Same-day gift delivery in Sharjah for birthdays, New Year and Eid. We deliver to Al Majaz, Al Nahda, Muwaileh, University City and beyond, beautifully wrapped and on time.",
   },
   {
     slug: "abu-dhabi",

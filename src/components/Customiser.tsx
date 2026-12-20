@@ -16,6 +16,10 @@ type Design = { id: string; theme: string; text: string; color: string; motif: s
 type Font = { id: string; family: string; file: string | null };
 type Catalog = { products: Product[]; designs: Design[]; fonts: Font[]; motifs: Record<string, string> };
 
+// Seasonal themes taken off the website (the backend also switches them off).
+const HIDDEN_THEMES = ["christmas"];
+const DEFAULT_THEME = "new_year";
+
 const svgUrl = (svg: string) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 const cache = new Map<string, Promise<HTMLImageElement>>();
 function loadImage(src: string) {
@@ -66,7 +70,7 @@ export default function Customiser() {
   const [productId, setProductId] = useState("");
   const [color, setColor] = useState("");
   const [size, setSize] = useState("");
-  const [theme, setTheme] = useState("christmas");
+  const [theme, setTheme] = useState(DEFAULT_THEME);
   const [designId, setDesignId] = useState("");
   const [text, setText] = useState("Your Name");
   const [fontId, setFontId] = useState("");
@@ -95,16 +99,26 @@ export default function Customiser() {
             document.head.appendChild(link);
           }
         }
+        c.designs = c.designs.filter((d) => !HIDDEN_THEMES.includes(d.theme));
         setData(c);
         const query = new URLSearchParams(window.location.search);
-        const wanted = query.get("theme") ?? "christmas";
-        setTheme(wanted);
+        const asked = query.get("theme");
+        const wanted = c.designs.some((d) => d.theme === asked) ? asked! : DEFAULT_THEME;
         setProductId(c.products.find((p) => p.id === query.get("product"))?.id ?? c.products[0]?.id ?? "");
         setFontId(c.fonts[0]?.id ?? "");
-        setDesignId(c.designs.find((d) => d.theme === wanted)?.id ?? "");
+        chooseTheme(wanted, c.designs);
       })
       .catch(() => setError("The design studio is not available right now."));
   }, []);
+
+  // Switching theme also switches the print, so every product shows the chosen theme's design.
+  function chooseTheme(next: string, designs = data?.designs ?? []) {
+    const first = designs.find((d) => d.theme === next);
+    setTheme(next);
+    setUpload("");
+    setDesignId(first?.id ?? "");
+    if (first) { setText(first.text); setTextColor(first.color); }
+  }
 
   const product = data?.products.find((p) => p.id === productId);
   const design = data?.designs.find((d) => d.id === designId);
@@ -203,12 +217,12 @@ export default function Customiser() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Product colour">
-          {product?.colors.map((c) => (
+        {product && product.colors.length > 1 && <div className="flex flex-wrap gap-2" role="group" aria-label="Product colour">
+          {product.colors.map((c) => (
             <button type="button" key={c} aria-label={`Colour ${c}`} aria-pressed={c === shade} onClick={() => setColor(c)}
               style={{ background: c }} className={`h-9 w-9 rounded-full border border-plum/20 ${c === shade ? "ring-2 ring-gold ring-offset-2" : ""}`} />
           ))}
-        </div>
+        </div>}
 
         <div className="flex gap-3">
           <label className="flex-1 text-sm">Size
@@ -222,7 +236,7 @@ export default function Customiser() {
         </div>
 
         <label className="block text-sm">Theme
-          <select className={field} value={theme} onChange={(e) => setTheme(e.target.value)}>
+          <select className={field} value={theme} onChange={(e) => chooseTheme(e.target.value)}>
             {themes.map((t) => <option key={t} value={t}>{t.replaceAll("_", " ")}</option>)}
           </select>
         </label>

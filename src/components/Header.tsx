@@ -12,7 +12,7 @@ const nav = [
   { href: "/customise", label: "Customise" },
   { href: "/gifts?category=apparel", label: "Apparel" },
   { href: "/gifts?category=drinkware", label: "Mugs & Coasters" },
-  { href: "/occasions/christmas", label: "Christmas" },
+  { href: "/occasions/new-year", label: "New Year" },
   { href: "/occasions", label: "Occasions" },
   { href: "/delivery", label: "Delivery" },
   { href: "/about", label: "Our Story" },

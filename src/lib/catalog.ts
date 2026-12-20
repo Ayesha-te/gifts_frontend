@@ -26,6 +26,9 @@ export async function getGifts(): Promise<Gift[]> {
   }
 }
 
+// Seasonal themes taken off the website.
+export const HIDDEN_THEMES = ["christmas"];
+
 export type Design = { id: string; theme: string; number: number; image: string };
 
 // Ready-made product pictures imported in the admin panel.
@@ -35,7 +38,7 @@ export async function getDesigns(productId: string): Promise<Design[]> {
     if (!res.ok) return [];
     const { items = [] } = (await res.json()) as { items?: (Design & { product: string })[] };
     return items
-      .filter((i) => i.product === productId)
+      .filter((i) => i.product === productId && !HIDDEN_THEMES.includes(i.theme))
       .sort((a, b) => a.theme.localeCompare(b.theme) || a.number - b.number)
       .map((i) => ({ ...i, image: `${API}/files/${i.image}` }));
   } catch {

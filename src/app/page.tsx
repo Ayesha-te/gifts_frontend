@@ -33,13 +33,13 @@ export default async function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link href="/customise" className="btn btn-primary">Design your gift</Link>
-              <Link href="/occasions/christmas" className="btn btn-ghost">Christmas gifts</Link>
+              <Link href="/occasions/new-year" className="btn btn-ghost">New Year gifts</Link>
             </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
             <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden arch shadow-2xl shadow-plum/20">
-              <Photo id="/products/tshirts_v_neck-1.jpg" alt="Personalised Christmas T-shirt" priority sizes="(min-width: 1024px) 45vw, 85vw" />
+              <Photo id="/products/tshirts_v_neck-1.jpg" alt="Personalised New Year T-shirt" priority sizes="(min-width: 1024px) 45vw, 85vw" />
             </div>
             <div className="absolute bottom-[8%] left-0 aspect-[3/4] w-[40%] overflow-hidden arch border-[6px] border-ivory shadow-xl">
               <Photo id="/products/mugs-1.jpg" alt="Personalised mug" sizes="(min-width: 1024px) 20vw, 40vw" />
