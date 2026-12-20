@@ -68,7 +68,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
         ]}
       />
       <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <ProductGallery images={[gift.image, gift.image2]} name={gift.name} />
+        <ProductGallery images={gift.images ?? [gift.image, gift.image2]} name={gift.name} />
         <div>
           <Link href={`/gifts?category=${category.slug}`} className="eyebrow hover:text-plum">
             {category.name}

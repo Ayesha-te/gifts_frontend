@@ -11,6 +11,8 @@ export type Gift = {
   includes: string[];
   image: number | string;
   image2: number | string;
+  /** All photos for the product page gallery. */
+  images?: (number | string)[];
   badge?: string;
   sameDay?: boolean;
 };
@@ -48,6 +50,7 @@ export function product(id: string, name: string, category: CategorySlug, short:
     includes: ["Choice of colours", "Choice of designs and fonts", "Upload your own print"],
     image: `/products/${id}-1.jpg`,
     image2: `/products/${id}-2.jpg`,
+    images: Array.from({ length: 8 }, (_, i) => `/products/${id}-${i + 1}.jpg`),
   };
 }
 
