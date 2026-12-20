@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Photo from "@/components/Photo";
+import ProductGallery from "@/components/ProductGallery";
 import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -68,19 +68,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
         ]}
       />
       <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div className="grid grid-cols-[1fr_5.5rem] gap-3 sm:grid-cols-[1fr_7rem] lg:sticky lg:top-44 lg:self-start">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-cream">
-            <Photo id={gift.image} alt={gift.name} priority sizes="(min-width: 1024px) 42vw, 80vw" />
-          </div>
-          <div className="flex flex-col gap-3">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-2 ring-gold ring-offset-2 ring-offset-ivory">
-              <Photo id={gift.image} alt="" sizes="112px" />
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
-              <Photo id={gift.image2} alt={`${gift.name} detail`} sizes="112px" />
-            </div>
-          </div>
-        </div>
+        <ProductGallery images={[gift.image, gift.image2]} name={gift.name} />
         <div>
           <Link href={`/gifts?category=${category.slug}`} className="eyebrow hover:text-plum">
             {category.name}

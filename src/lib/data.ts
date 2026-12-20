@@ -15,7 +15,7 @@ export type Gift = {
   sameDay?: boolean;
 };
 
-export type CategorySlug = "apparel" | "drinkware" | "accessories" | "home";
+export type CategorySlug = "apparel" | "drinkware" | "accessories" | "home" | "bags-diaries";
 export type OccasionSlug = "new-year" | "birthday" | "love-wedding" | "eid-ramadan" | "family" | "new-year";
 
 export const palettes = {
@@ -33,6 +33,7 @@ export const categories: { slug: CategorySlug; name: string; blurb: string; imag
   { slug: "drinkware", name: "Mugs & Coasters", blurb: "For tea and coffee lovers", image: "/products/mugs-1.jpg" },
   { slug: "accessories", name: "Keychains", blurb: "Small keepsakes", image: "/products/keychains-1.jpg" },
   { slug: "home", name: "Name Plates", blurb: "For doors and desks", image: "/products/name_plates-1.jpg" },
+  { slug: "bags-diaries", name: "Bags & Diaries", blurb: "Cute totes and diaries", image: "/products/tote_bags-1.jpg" },
 ];
 
 export function product(id: string, name: string, category: CategorySlug, short: string, price = 0): Gift {
@@ -59,6 +60,9 @@ export const gifts: Gift[] = [
   product("name_plates", "Name Plate", "home", "A name plate for the door or desk."),
   product("caps", "Custom Cap", "apparel", "A cap with your design and name."),
   product("tea_coasters", "Tea Coaster", "drinkware", "A coaster made personal with a name."),
+  product("hoodies", "Custom Hoodie", "apparel", "A cosy hoodie with a cute print and their name on the back."),
+  product("tote_bags", "Cute Tote Bag", "bags-diaries", "A cotton tote bag with a cute design and name."),
+  product("diaries", "Personalised Diary", "bags-diaries", "A hardcover diary with a cute cover and their name."),
 ];
 
 export const occasions: {

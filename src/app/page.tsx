@@ -79,7 +79,7 @@ export default async function Home() {
           <p className="eyebrow">Shop by category</p>
           <h2 className="display mt-4 text-4xl sm:text-5xl">Find the perfect gift</h2>
         </div>
-        <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-5">
           {categories.map((c) => (
             <li key={c.slug}>
               <Link href={`/gifts?category=${c.slug}`} className="group flex flex-col items-center text-center">
