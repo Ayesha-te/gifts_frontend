@@ -4,18 +4,18 @@ import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Order Gifts on WhatsApp in Dubai",
+  title: "Contact Us | Order Gifts on WhatsApp in Pakistan",
   description:
-    "Order a gift or ask for a personal recommendation. Message us on WhatsApp, call or email. Open every day for gift delivery across Dubai, Sharjah and the UAE.",
+    "Order a gift or ask for a personal recommendation. Message us on WhatsApp or call. Open every day for gift delivery across Pakistan.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   const cards = [
-    { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink("Hello!"), note: "Fastest – we reply in minutes" },
+    { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink("Hello!"), note: "The quickest way to reach us" },
     { label: "Call", value: site.phoneDisplay, href: `tel:+${site.whatsapp}`, note: site.hours },
     { label: "Email", value: site.email, href: `mailto:${site.email}`, note: "Corporate & bulk gifting" },
-  ];
+  ].filter((c) => c.value);
   return (
     <div className="container-x py-12 md:py-16">
       <Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} />
@@ -30,7 +30,7 @@ export default function ContactPage() {
           <WhatsAppIcon /> Start a WhatsApp chat
         </a>
       </header>
-      <div className="mx-auto mt-16 grid max-w-5xl gap-6 md:grid-cols-3">
+      <div className="mx-auto mt-16 grid max-w-5xl justify-center gap-6 md:grid-cols-[repeat(auto-fit,minmax(16rem,20rem))]">
         {cards.map((c) => (
           <a
             key={c.label}
@@ -45,7 +45,7 @@ export default function ContactPage() {
           </a>
         ))}
       </div>
-      <p className="mt-16 text-center text-sm text-muted">Studio in {site.address.locality}, United Arab Emirates · Delivery to all seven Emirates</p>
+      <p className="mt-16 text-center text-sm text-muted">Delivery across Pakistan</p>
     </div>
   );
 }

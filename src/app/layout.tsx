@@ -21,33 +21,33 @@ const amiri = Amiri({ variable: "--font-amiri", subsets: ["arabic"], weight: ["4
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Luxury Birthday Gifts & Same-Day Gift Delivery in Dubai, Sharjah & UAE",
-    template: "%s | Gift Delivery UAE",
+    default: "NaamCraft | Personalised Gifts Online in Pakistan",
+    template: "%s | NaamCraft",
   },
   description: site.description,
   keywords: [
-    "birthday gifts Dubai",
-    "gift delivery Dubai",
-    "gift delivery Sharjah",
-    "same day gift delivery UAE",
-    "custom T-shirts Dubai",
-    "personalised mugs UAE",
-    "personalised gifts UAE",
-    "gifts for her Dubai",
+    "customised gifts Pakistan",
+    "gift delivery Lahore",
+    "gift delivery Karachi",
+    "name mugs Pakistan",
+    "custom T-shirts Pakistan",
+    "personalised mugs Pakistan",
+    "personalised gifts Pakistan",
+    "birthday gifts Pakistan",
   ],
   applicationName: site.legalName,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_AE",
+    locale: "en_PK",
     url: "/",
     siteName: site.legalName,
-    title: "Luxury Gifts Delivered Across Dubai, Sharjah & the UAE",
+    title: "NaamCraft | Personalised Gifts Across Pakistan",
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Luxury Gifts Delivered Across Dubai, Sharjah & the UAE",
+    title: "NaamCraft | Personalised Gifts Across Pakistan",
     description: site.description,
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
@@ -66,15 +66,13 @@ const orgSchema = {
   url: site.url,
   description: site.description,
   telephone: site.phoneDisplay,
-  email: site.email,
+  ...(site.email && { email: site.email }),
   image: absoluteUrl("/opengraph-image"),
-  priceRange: "AED",
-  currenciesAccepted: "AED",
+  priceRange: "PKR",
+  currenciesAccepted: "PKR",
   address: {
     "@type": "PostalAddress",
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    addressCountry: site.address.country,
+    addressCountry: site.country,
   },
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -83,12 +81,11 @@ const orgSchema = {
     closes: "23:00",
   },
   areaServed: cities.map((c) => ({ "@type": "City", name: c.name })),
-  sameAs: [site.instagram],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-AE" className={`${cormorant.variable} ${jost.variable} ${amiri.variable}`}>
+    <html lang="en-PK" className={`${cormorant.variable} ${jost.variable} ${amiri.variable}`}>
       <body className="flex min-h-screen flex-col">
         <JsonLd data={orgSchema} />
         <Header />

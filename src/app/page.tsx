@@ -8,10 +8,10 @@ import { getGifts } from "@/lib/catalog";
 import { whatsappLink } from "@/lib/site";
 
 const perks = [
-  ["Same-day delivery", "Dubai, Sharjah, Ajman & Abu Dhabi"],
+  ["Nationwide delivery", "All major cities in Pakistan"],
   ["Your design", "Upload your own print"],
   ["Live preview", "See it before you order"],
-  ["Pay your way", "Card, Apple Pay or cash"],
+  ["Checked with you", "Confirmed on WhatsApp first"],
 ];
 
 export default async function Home() {
@@ -23,7 +23,7 @@ export default async function Home() {
         <div className="container-x grid items-center gap-12 py-12 lg:grid-cols-[1fr_1.1fr] lg:py-20">
           <div className="relative z-10 max-w-xl">
             <p className="eyebrow flex items-center gap-3">
-              <span className="h-px w-10 bg-gold" /> The gift house of Dubai
+              <span className="h-px w-10 bg-gold" /> Personalised gifts in Pakistan
             </p>
             <h1 className="display mt-7 text-[3.2rem] sm:text-7xl xl:text-[5.4rem]">
               Make their day <em className="font-normal text-rosewood">unforgettable</em>
@@ -45,15 +45,15 @@ export default async function Home() {
               <Photo id="/products/mugs-1.jpg" alt="Personalised mug" sizes="(min-width: 1024px) 20vw, 40vw" />
             </div>
             <div className="absolute top-[12%] left-[4%] hidden rounded-2xl bg-white/95 px-5 py-4 shadow-xl backdrop-blur sm:block">
-              <p className="text-[0.62rem] tracking-[0.22em] text-gold uppercase">Order by 4 pm</p>
-              <p className="mt-0.5 font-serif text-xl text-plum">Delivered today</p>
+              <p className="text-[0.62rem] tracking-[0.22em] text-gold uppercase">Made to order</p>
+              <p className="mt-0.5 font-serif text-xl text-plum">With their name</p>
             </div>
             <svg viewBox="0 0 100 100" className="absolute -top-4 right-[6%] h-24 w-24 animate-[spin_30s_linear_infinite] text-gold" aria-hidden="true">
               <defs>
                 <path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
               </defs>
               <text fontSize="9.5" letterSpacing="3.2" fill="currentColor">
-                <textPath href="#c">MADE FOR YOU · WITH LOVE · DUBAI ·</textPath>
+                <textPath href="#c">MADE FOR YOU · WITH LOVE · GIFTS ·</textPath>
               </text>
             </svg>
           </div>
@@ -141,23 +141,23 @@ export default async function Home() {
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:items-end">
             <div>
-              <p className="eyebrow !text-gold-light">Gift delivery UAE</p>
+              <p className="eyebrow !text-gold-light">Gift delivery Pakistan</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
-                From Dubai Marina to <em className="text-gold-light">Fujairah</em>
+                From Karachi to <em className="text-gold-light">Peshawar</em>
               </h2>
             </div>
             <p className="max-w-xl leading-relaxed text-ivory/65 lg:justify-self-end">
-              Our own couriers deliver across Dubai and Sharjah every day, with same-day service in Ajman and Abu Dhabi
-              and next-day delivery to every other Emirate.
+              We print your gift after you approve the design, then send it by courier. Delivery usually takes 3 to 7
+              working days, depending on your city.
             </p>
           </div>
           <ul className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-ivory/10 md:grid-cols-4">
             {cities.map((c) => (
               <li key={c.slug}>
                 <Link href={`/delivery/${c.slug}`} className="group flex h-full flex-col bg-plum p-6 transition hover:bg-[#45293f] sm:p-8">
-                  <span lang="ar" className="font-arabic text-lg text-gold-light">{c.arabic}</span>
+                  <span lang="ur" className="font-arabic text-lg text-gold-light">{c.urdu}</span>
                   <span className="mt-1 font-serif text-2xl">{c.name}</span>
-                  <span className="mt-3 text-xs text-ivory/55">{c.sameDay ? `Same day · by ${c.cutoff}` : "Next-day delivery"}</span>
+                  <span className="mt-3 text-xs text-ivory/55">{c.days} working days</span>
                   <span className="mt-5 text-xs tracking-[0.2em] text-gold-light uppercase opacity-0 transition group-hover:opacity-100">View →</span>
                 </Link>
               </li>

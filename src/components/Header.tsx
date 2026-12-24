@@ -22,7 +22,7 @@ const nav = [
 const announcements = [
   "Personalised gifts · Your name, your design",
   "Preview your design before you order",
-  "Delivering across the UAE",
+  "Delivering across Pakistan",
 ];
 
 export default function Header() {
@@ -72,7 +72,7 @@ export default function Header() {
                 <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />
                 <circle cx="12" cy="9.5" r="2.5" />
               </svg>
-              Delivering across all 7 Emirates
+              Delivering across Pakistan
             </p>
           </div>
           <Link href="/" aria-label={`${site.name} home`}>

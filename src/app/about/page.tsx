@@ -4,9 +4,9 @@ import Photo from "@/components/Photo";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Our Story | A Dubai Gift Boutique Made With Love",
+  title: "Our Story | Personalised Gifts Made in Pakistan",
   description:
-    "A small Dubai gift boutique founded by a woman who loves giving. Personalised gifts made in Dubai and delivered across the UAE.",
+    "NaamCraft makes personalised gifts with your name and design, printed to order and delivered across Pakistan.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,14 +28,12 @@ export default function AboutPage() {
           </h1>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
             <p>
-              It started with one
-              woman in Dubai who was always the friend with the perfect present: the birthday box that arrived at
-              exactly the right moment, the Eid present the whole family talked about.
+              Naam means name, and that is where every NaamCraft gift begins. A mug, a T-shirt or a diary becomes
+              something to keep when it carries the name of the person you love.
             </p>
             <p>
-              Friends began asking her to send gifts on their behalf, then friends of friends, across Dubai, Sharjah
-              and Abu Dhabi. It grew from that kitchen table into a small boutique, but the promise stayed the
-              same: every gift is treated as if it were going to someone we love.
+              You choose the product, the design, the font and the words, and see a preview before you order. We check
+              the details with you on WhatsApp, print your gift to order and send it anywhere in Pakistan.
             </p>
           </div>
           <Link href="/customise" className="btn btn-primary mt-10">Design your gift</Link>

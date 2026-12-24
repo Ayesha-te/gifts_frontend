@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const gift = (await getGifts()).find((g) => g.slug === slug);
   if (!gift) return {};
   return {
-    title: `${gift.name} – ${formatPrice(gift.price)} | Personalised Gifts Dubai`,
-    description: `${gift.short} ${"Delivered across the UAE."} Design it online.`,
+    title: `${gift.name} – ${formatPrice(gift.price)} | Personalised Gifts Pakistan`,
+    description: `${gift.short} ${"Delivered across Pakistan."} Design it online.`,
     alternates: { canonical: `/gifts/${gift.slug}` },
     openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}`, images: [{ url: photo(gift.image) }] },
   };
@@ -53,10 +53,10 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           offers: gift.price > 0 ? {
             "@type": "Offer",
             url: absoluteUrl(`/gifts/${gift.slug}`),
-            priceCurrency: "AED",
+            priceCurrency: "PKR",
             price: gift.price,
             availability: "https://schema.org/InStock",
-            areaServed: "AE",
+            areaServed: "PK",
             seller: { "@id": absoluteUrl("/#store") },
           } : undefined,
         }}
@@ -101,9 +101,9 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
 
           <dl className="mt-10 grid grid-cols-1 gap-4 text-sm sm:grid-cols-3">
             {[
-              ["Delivery", "Across the UAE"],
+              ["Delivery", "Across Pakistan"],
               ["Made", "To your design"],
-              ["Payment", "Card, Apple Pay or cash"],
+              ["Payment", "Agreed on WhatsApp"],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl bg-cream/70 p-4">
                 <dt className="text-[0.65rem] tracking-[0.2em] text-gold uppercase">{k}</dt>

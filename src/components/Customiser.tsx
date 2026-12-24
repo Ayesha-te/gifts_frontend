@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { whatsappLink } from "@/lib/site";
 
 const API = (
@@ -276,7 +277,12 @@ export default function Customiser() {
           <input className={field} placeholder="Delivery address" aria-label="Delivery address" value={customer.address} onChange={(e) => setCustomer({ ...customer, address: e.target.value })} />
         </fieldset>
 
-        <p className="font-serif text-2xl text-plum">{product?.price ? `AED ${product.price * qty}` : "Price confirmed on WhatsApp"}</p>
+        <p className="font-serif text-2xl text-plum">{product?.price ? `Rs ${(product.price * qty).toLocaleString("en-US")}` : "Price confirmed on WhatsApp"}</p>
+        <p className="text-xs text-muted">
+          By placing an order you agree to our <Link href="/terms" className="underline">Terms</Link>,{" "}
+          <Link href="/refund-policy" className="underline">Refund Policy</Link> and{" "}
+          <Link href="/privacy-policy" className="underline">Privacy Policy</Link>.
+        </p>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         {orderId ? (
           <p className="rounded-2xl bg-cream p-4">

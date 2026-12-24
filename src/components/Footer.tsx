@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { categories, cities, occasions } from "@/lib/data";
+import { policies } from "@/lib/policies";
 import { site, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
@@ -10,19 +11,21 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Logo light />
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-ivory/65">
-            A Dubai gift shop for personalised presents, made to order, with
-            delivery to every Emirate.
+            Personalised gifts with your name and design, made to order and
+            delivered across Pakistan.
           </p>
-          <p lang="ar" className="mt-4 font-arabic text-xl text-gold-light">
-            من القلب
+          <p lang="ur" dir="rtl" className="mt-4 w-fit font-arabic text-xl text-gold-light">
+            دل سے
           </p>
           <div className="mt-6 space-y-1 text-sm">
             <a className="block hover:text-white" href={whatsappLink("Hello!")} target="_blank" rel="noopener noreferrer">
               WhatsApp {site.phoneDisplay}
             </a>
-            <a className="block hover:text-white" href={`mailto:${site.email}`}>
-              {site.email}
-            </a>
+            {site.email && (
+              <a className="block hover:text-white" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            )}
             <p className="text-ivory/50">{site.hours}</p>
           </div>
         </div>
@@ -35,11 +38,15 @@ export default function Footer() {
       </div>
       <div className="border-t border-ivory/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-ivory/45 sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.legalName}. Made in Dubai.</p>
-          <div className="flex gap-6">
+          <p>© {new Date().getFullYear()} {site.legalName}. Made in Pakistan.</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link href="/about" className="hover:text-white">Our Story</Link>
             <Link href="/delivery" className="hover:text-white">Delivery</Link>
             <Link href="/contact" className="hover:text-white">Contact</Link>
+            <Link href="/faq" className="hover:text-white">FAQ</Link>
+            {policies.map((p) => (
+              <Link key={p.slug} href={`/${p.slug}`} className="hover:text-white">{p.title}</Link>
+            ))}
           </div>
         </div>
       </div>

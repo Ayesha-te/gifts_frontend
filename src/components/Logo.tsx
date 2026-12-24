@@ -1,4 +1,4 @@
-/** Logo: an arch (a nod to Emirati architecture) framing a ribbon-tied gift, with a descriptive serif wordmark. */
+/** Logo: an arch (a nod to Mughal architecture) framing a ribbon-tied gift, with a descriptive serif wordmark. */
 export function LogoMark({ className = "h-11 w-11", light = false }: { className?: string; light?: boolean }) {
   const ink = light ? "#FBF7F2" : "#3A2436";
   return (
@@ -20,10 +20,10 @@ export default function Logo({ light = false, center = false }: { light?: boolea
     <span className={`flex items-center gap-3 ${light ? "text-ivory" : "text-plum"} ${center ? "flex-col gap-1.5" : ""}`}>
       <LogoMark light={light} className={center ? "h-10 w-9" : "h-11 w-10"} />
       <span className={`flex flex-col leading-none ${center ? "items-center" : ""}`}>
-        <span className="font-serif text-[1.35rem] font-medium tracking-[0.26em] sm:text-[1.55rem] uppercase">Luxury Gifts</span>
+        <span className="font-serif text-[1.35rem] font-medium tracking-[0.18em] sm:text-[1.55rem] uppercase">NaamCraft</span>
         <span className="mt-1.5 flex items-center gap-2 text-[0.56rem] tracking-[0.42em] uppercase opacity-70">
           <span className="h-px w-4 bg-gold" />
-          Dubai · UAE
+          Gifts · Pakistan
           <span className="h-px w-4 bg-gold" />
         </span>
       </span>

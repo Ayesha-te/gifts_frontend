@@ -14,7 +14,6 @@ export type Gift = {
   /** All photos for the product page gallery. */
   images?: (number | string)[];
   badge?: string;
-  sameDay?: boolean;
 };
 
 export type CategorySlug = "apparel" | "drinkware" | "accessories" | "home" | "bags-diaries";
@@ -79,7 +78,7 @@ export const occasions: {
   {
     slug: "new-year",
     name: "New Year",
-    title: "Personalised New Year Gifts in the UAE",
+    title: "Personalised New Year Gifts in Pakistan",
     intro:
       "Start 2027 with a personal gift: New Year prints on T-shirts, mugs, caps, keychains, name plates and coasters, with their name in the font and colour you choose.",
     tint: "#E2E9F0",
@@ -87,7 +86,7 @@ export const occasions: {
   },  {
     slug: "birthday",
     name: "Birthday",
-    title: "Personalised Birthday Gifts in the UAE",
+    title: "Personalised Birthday Gifts in Pakistan",
     intro:
       "Make birthday gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
     tint: "#F6E4DD",
@@ -95,7 +94,7 @@ export const occasions: {
   },  {
     slug: "love-wedding",
     name: "Love & Wedding",
-    title: "Personalised Wedding and Anniversary Gifts in the UAE",
+    title: "Personalised Wedding and Anniversary Gifts in Pakistan",
     intro:
       "Make Wedding and Anniversary gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
     tint: "#F7E1E4",
@@ -103,7 +102,7 @@ export const occasions: {
   },  {
     slug: "eid-ramadan",
     name: "Eid & Ramadan",
-    title: "Personalised Eid and Ramadan Gifts in the UAE",
+    title: "Personalised Eid and Ramadan Gifts in Pakistan",
     intro:
       "Make Eid and Ramadan gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
     tint: "#F1E7D8",
@@ -111,7 +110,7 @@ export const occasions: {
   },  {
     slug: "family",
     name: "Family",
-    title: "Personalised Family Gifts in the UAE",
+    title: "Personalised Family Gifts in Pakistan",
     intro:
       "Make family gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
     tint: "#F4EEE4",
@@ -122,125 +121,100 @@ export const occasions: {
 export type City = {
   slug: string;
   name: string;
-  arabic: string;
-  sameDay: boolean;
-  cutoff: string;
-  fee: string;
+  urdu: string;
+  /** Estimated working days after the design is approved. */
+  days: string;
   areas: string[];
   intro: string;
 };
 
 export const cities: City[] = [
   {
-    slug: "dubai",
-    name: "Dubai",
-    arabic: "دبي",
-    sameDay: true,
-    cutoff: "4:00 pm",
-    fee: "Free over AED 250",
-    areas: ["Downtown Dubai", "Dubai Marina", "JBR", "Palm Jumeirah", "Jumeirah", "Business Bay", "Al Barsha", "Arabian Ranches", "Mirdif", "Deira", "JLT", "Dubai Hills"],
-    intro:
-      "Our home city. We hand-deliver personalised gifts to every community in Dubai, from Downtown and the Marina to Mirdif and Arabian Ranches, with same-day delivery when you order by 4 pm.",
+    slug: "lahore",
+    name: "Lahore",
+    urdu: "لاہور",
+    days: "3–5",
+    areas: ["Gulberg", "DHA", "Johar Town", "Model Town", "Bahria Town", "Wapda Town"],
+    intro: "Order personalised gifts for Lahore online. Add a name, pick a design or upload your own print, and we will send it to Gulberg, DHA, Johar Town and the rest of the city.",
   },
   {
-    slug: "sharjah",
-    name: "Sharjah",
-    arabic: "الشارقة",
-    sameDay: true,
-    cutoff: "3:00 pm",
-    fee: "Free over AED 300",
-    areas: ["Al Majaz", "Al Nahda", "Al Khan", "Muwaileh", "University City", "Al Taawun", "Aljada", "Al Qasimia"],
-    intro:
-      "Same-day gift delivery in Sharjah for birthdays, New Year and Eid. We deliver to Al Majaz, Al Nahda, Muwaileh, University City and beyond, beautifully wrapped and on time.",
+    slug: "karachi",
+    name: "Karachi",
+    urdu: "کراچی",
+    days: "3–5",
+    areas: ["Clifton", "DHA", "Gulshan-e-Iqbal", "North Nazimabad", "PECHS", "Malir"],
+    intro: "Order personalised gifts for Karachi online. Add a name, pick a design or upload your own print, and we will send it to Clifton, DHA, Gulshan-e-Iqbal and the rest of the city.",
   },
   {
-    slug: "abu-dhabi",
-    name: "Abu Dhabi",
-    arabic: "أبوظبي",
-    sameDay: true,
-    cutoff: "1:00 pm",
-    fee: "AED 35, free over AED 450",
-    areas: ["Al Reem Island", "Saadiyat Island", "Yas Island", "Khalifa City", "Al Raha", "Corniche", "Al Reef", "Mohammed Bin Zayed City"],
-    intro:
-      "Send gifts to the capital with same-day delivery on orders placed by 1 pm. Personalised gifts delivered across Reem, Saadiyat, Yas and Khalifa City.",
+    slug: "islamabad",
+    name: "Islamabad",
+    urdu: "اسلام آباد",
+    days: "3–5",
+    areas: ["F-6", "F-7", "F-10", "G-11", "E-11", "DHA"],
+    intro: "Order personalised gifts for Islamabad online. Add a name, pick a design or upload your own print, and we will send it to F-6, F-7, F-10 and the rest of the city.",
   },
   {
-    slug: "ajman",
-    name: "Ajman",
-    arabic: "عجمان",
-    sameDay: true,
-    cutoff: "2:00 pm",
-    fee: "AED 25, free over AED 300",
-    areas: ["Al Nuaimiya", "Al Rashidiya", "Al Jurf", "Ajman Corniche", "Al Rawda", "Emirates City"],
-    intro:
-      "Personalised gifts delivered in Ajman the same day when you order by 2 pm. We cover Al Nuaimiya, Al Rashidiya, Al Jurf and the Corniche.",
+    slug: "rawalpindi",
+    name: "Rawalpindi",
+    urdu: "راولپنڈی",
+    days: "3–5",
+    areas: ["Saddar", "Satellite Town", "Bahria Town", "Chaklala", "Westridge"],
+    intro: "Order personalised gifts for Rawalpindi online. Add a name, pick a design or upload your own print, and we will send it to Saddar, Satellite Town, Bahria Town and the rest of the city.",
   },
   {
-    slug: "ras-al-khaimah",
-    name: "Ras Al Khaimah",
-    arabic: "رأس الخيمة",
-    sameDay: false,
-    cutoff: "Next day",
-    fee: "AED 45, free over AED 500",
-    areas: ["Al Hamra", "Al Marjan Island", "Al Nakheel", "Mina Al Arab", "Khuzam"],
-    intro:
-      "Next-day gift delivery across Ras Al Khaimah, including Al Hamra, Al Marjan Island and Mina Al Arab. Perfect for planned birthdays, anniversaries and Eid gifting.",
+    slug: "faisalabad",
+    name: "Faisalabad",
+    urdu: "فیصل آباد",
+    days: "3–5",
+    areas: ["D Ground", "Madina Town", "Peoples Colony", "Canal Road", "Samanabad"],
+    intro: "Order personalised gifts for Faisalabad online. Add a name, pick a design or upload your own print, and we will send it to D Ground, Madina Town, Peoples Colony and the rest of the city.",
   },
   {
-    slug: "umm-al-quwain",
-    name: "Umm Al Quwain",
-    arabic: "أم القيوين",
-    sameDay: false,
-    cutoff: "Next day",
-    fee: "AED 40, free over AED 500",
-    areas: ["Al Salamah", "Al Raas", "UAQ Marina", "Al Humrah"],
-    intro:
-      "Thoughtful gifts delivered next day in Umm Al Quwain, from printed mugs to personalised keepsakes, all packed in Dubai.",
+    slug: "multan",
+    name: "Multan",
+    urdu: "ملتان",
+    days: "3–6",
+    areas: ["Multan Cantt", "Gulgasht Colony", "Bosan Road", "Shah Rukn-e-Alam"],
+    intro: "Order personalised gifts for Multan online. Add a name, pick a design or upload your own print, and we will send it to Multan Cantt, Gulgasht Colony, Bosan Road and the rest of the city.",
   },
   {
-    slug: "fujairah",
-    name: "Fujairah",
-    arabic: "الفجيرة",
-    sameDay: false,
-    cutoff: "Next day",
-    fee: "AED 55, free over AED 600",
-    areas: ["Fujairah City", "Dibba", "Al Faseel", "Merashid"],
-    intro:
-      "Next-day delivery of personalised gifts and keepsakes to Fujairah City, Dibba and the east coast. Order on WhatsApp and we will plan the perfect arrival.",
+    slug: "peshawar",
+    name: "Peshawar",
+    urdu: "پشاور",
+    days: "4–6",
+    areas: ["Hayatabad", "University Town", "Peshawar Saddar", "Warsak Road"],
+    intro: "Order personalised gifts for Peshawar online. Add a name, pick a design or upload your own print, and we will send it to Hayatabad, University Town, Peshawar Saddar and the rest of the city.",
   },
   {
-    slug: "al-ain",
-    name: "Al Ain",
-    arabic: "العين",
-    sameDay: false,
-    cutoff: "Next day",
-    fee: "AED 50, free over AED 500",
-    areas: ["Al Jimi", "Al Muwaiji", "Al Towayya", "Zakher", "Al Hili"],
-    intro:
-      "Gift delivery to the Garden City, next day across Al Jimi, Al Muwaiji, Al Towayya and Zakher. T-shirts, mugs and keepsakes made with care.",
+    slug: "quetta",
+    name: "Quetta",
+    urdu: "کوئٹہ",
+    days: "4–7",
+    areas: ["Quetta Cantt", "Jinnah Town", "Satellite Town", "Samungli Road"],
+    intro: "Order personalised gifts for Quetta online. Add a name, pick a design or upload your own print, and we will send it to Quetta Cantt, Jinnah Town, Satellite Town and the rest of the city.",
   },
 ];
 
 export const faqs = [
   {
-    q: "Do you offer same-day gift delivery in Dubai?",
-    a: "Yes. Order by 4 pm for same-day delivery anywhere in Dubai, by 3 pm for Sharjah, by 2 pm for Ajman and by 1 pm for Abu Dhabi. Other Emirates receive next-day delivery.",
+    q: "Do you deliver across Pakistan?",
+    a: "Yes. We send orders to Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Quetta and other cities. Delivery usually takes 3 to 7 working days after you approve the design.",
   },
   {
     q: "How do I place an order?",
-    a: "Design your item on the Customise page and place the order, or message us on WhatsApp. We will confirm the details, delivery date and payment.",
+    a: "Design your item on the Customise page and place the order, or message us on WhatsApp. We will confirm the design, price, delivery date and payment with you before printing.",
   },
   {
-    q: "Can I add a personal message or photo?",
-    a: "Yes. You can add a name or message, choose a font, or upload your own print.",
+    q: "Can I add a name, message or my own picture?",
+    a: "Yes. You can add a name or message in the font you like, choose a ready design, or upload your own print.",
   },
   {
-    q: "Which payment methods do you accept?",
-    a: "We send a secure payment link that accepts all major cards, Apple Pay and Google Pay. Cash on delivery is available in Dubai and Sharjah.",
+    q: "How do I pay?",
+    a: "We agree the payment method with you on WhatsApp when we confirm your order. We never ask for card details on this website.",
   },
   {
-    q: "Can you deliver a surprise without calling the recipient?",
-    a: "Of course. Let us know it is a surprise and our courier will coordinate with you, or with the building reception, rather than the recipient.",
+    q: "Can I return a personalised gift?",
+    a: "Personalised items are made only for you, so we cannot take them back for a change of mind. If your item arrives damaged, faulty or different from the approved design, we will replace or refund it.",
   },
 ];
 
@@ -250,7 +224,7 @@ export function giftsFor(filter: { category?: CategorySlug; occasion?: OccasionS
   );
 }
 
-export const formatPrice = (n: number) => (n > 0 ? `AED ${n.toLocaleString("en-US")}` : "Price on request");
+export const formatPrice = (n: number) => (n > 0 ? `Rs ${n.toLocaleString("en-US")}` : "Price on request");
 
 /** Pexels photo (free for commercial use, https://www.pexels.com/license/). */
 export const photo = (id: number | string) => (typeof id === "string" ? id : `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`);

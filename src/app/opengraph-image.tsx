@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Thoughtful gifts delivered across Dubai, Sharjah and the UAE";
+export const alt = "NaamCraft, personalised gifts delivered across Pakistan";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,11 +21,11 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ fontSize: 26, letterSpacing: 8, color: "#B8935A", textTransform: "uppercase" }}>
-          Dubai · Sharjah · All UAE
+          Delivered across Pakistan
         </div>
-        <div style={{ fontSize: 120, marginTop: 20 }}>Luxury Gifts</div>
+        <div style={{ fontSize: 120, marginTop: 20 }}>NaamCraft</div>
         <div style={{ fontSize: 48, marginTop: 10, fontStyle: "italic", color: "#C9877A" }}>
-          Thoughtful gifts, beautifully delivered
+          Personalised gifts with your name
         </div>
         <div style={{ fontSize: 28, marginTop: 40, color: "#7A6A70" }}>
           T-shirts · Mugs · Caps · Keychains · Name plates

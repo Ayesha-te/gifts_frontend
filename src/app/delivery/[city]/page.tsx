@@ -20,12 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const c = cities.find((x) => x.slug === city);
   if (!c) return {};
-  const speed = c.sameDay ? "Same-Day" : "Next-Day";
   return {
-    title: `${speed} Gift Delivery in ${c.name} | Personalised T-shirts, Mugs & More`,
-    description: `Send personalised gifts in ${c.name}. ${
-      c.sameDay ? `Same-day delivery when you order by ${c.cutoff}.` : "Next-day delivery."
-    } ${c.fee}. Made in Dubai.`,
+    title: `Gift Delivery in ${c.name} | Personalised T-shirts, Mugs & More`,
+    description: `Send personalised gifts in ${c.name}. Add a name or your own design. Delivery in ${c.days} working days after you approve the design.`,
     alternates: { canonical: `/delivery/${c.slug}` },
     openGraph: { title: `Gift delivery in ${c.name}`, url: `/delivery/${c.slug}` },
   };
@@ -40,13 +37,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const cityFaqs = [
     {
       q: `How fast is gift delivery in ${c.name}?`,
-      a: c.sameDay
-        ? `Orders confirmed by ${c.cutoff} are delivered the same day in ${c.name}. Later orders arrive the next morning.`
-        : `We deliver to ${c.name} the next day for orders confirmed by 6 pm, with a delivery window of your choice.`,
+      a: `Delivery to ${c.name} usually takes ${c.days} working days after you approve the design.`,
     },
     {
       q: `How much does delivery to ${c.name} cost?`,
-      a: `Delivery in ${c.name}: ${c.fee}. We confirm the delivery date before printing.`,
+      a: `The charge depends on your order. We confirm it on WhatsApp before you pay.`,
     },
     {
       q: `Which areas of ${c.name} do you cover?`,
@@ -63,16 +58,16 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           serviceType: "Gift delivery",
           name: `Gift delivery in ${c.name}`,
           provider: { "@id": absoluteUrl("/#store"), name: site.legalName },
-          areaServed: { "@type": "City", name: c.name, containedInPlace: { "@type": "Country", name: "United Arab Emirates" } },
+          areaServed: { "@type": "City", name: c.name, containedInPlace: { "@type": "Country", name: "Pakistan" } },
           url: absoluteUrl(`/delivery/${c.slug}`),
         }}
       />
       <Breadcrumbs items={[{ name: "Delivery", href: "/delivery" }, { name: c.name, href: `/delivery/${c.slug}` }]} />
       <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <header>
-          <p lang="ar" className="font-arabic text-2xl text-gold">{c.arabic}</p>
+          <p lang="ur" className="font-arabic text-2xl text-gold">{c.urdu}</p>
           <h1 className="display mt-3 text-5xl sm:text-6xl">
-            {c.sameDay ? "Same-day" : "Next-day"} gift delivery in {c.name}
+            Gift delivery in {c.name}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{c.intro}</p>
           <a
@@ -88,15 +83,15 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <dl className="space-y-5">
             <div>
               <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Delivery</dt>
-              <dd className="mt-1 font-serif text-2xl">{c.sameDay ? "Same day" : "Next day"}</dd>
+              <dd className="mt-1 font-serif text-2xl">{c.days} working days</dd>
             </div>
             <div>
-              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Order by</dt>
-              <dd className="mt-1 font-serif text-2xl">{c.cutoff}</dd>
+              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Printing</dt>
+              <dd className="mt-1 font-serif text-2xl">After you approve the design</dd>
             </div>
             <div>
-              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Fee</dt>
-              <dd className="mt-1 font-serif text-2xl">{c.fee}</dd>
+              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Delivery charge</dt>
+              <dd className="mt-1 font-serif text-2xl">Confirmed before you pay</dd>
             </div>
           </dl>
           <h2 className="mt-8 text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Areas we cover</h2>

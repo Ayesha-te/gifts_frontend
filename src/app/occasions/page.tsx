@@ -7,7 +7,7 @@ import { occasions } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Gifts by Occasion | New Year, Birthday, Wedding & Eid",
   description:
-    "Personalised gifts for New Year, birthdays, weddings, Eid and family, delivered across the UAE.",
+    "Personalised gifts for New Year, birthdays, weddings, Eid and family, delivered across Pakistan.",
   alternates: { canonical: "/occasions" },
 };
 

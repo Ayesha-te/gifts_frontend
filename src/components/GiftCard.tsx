@@ -32,11 +32,6 @@ export default function GiftCard({ gift, priority = false }: { gift: Gift; prior
               {gift.badge}
             </span>
           )}
-          {gift.sameDay && (
-            <span className="rounded-full bg-plum/85 px-3 py-1 text-[0.6rem] font-medium tracking-[0.18em] text-ivory uppercase backdrop-blur">
-              Same day
-            </span>
-          )}
         </div>
         <a
           href={whatsappLink(`Hello! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).`)}

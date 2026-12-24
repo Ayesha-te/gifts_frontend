@@ -8,9 +8,9 @@ import { getGifts } from "@/lib/catalog";
 import { absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Personalised Gifts in Dubai | T-shirts, Mugs, Caps & Keychains",
+  title: "Personalised Gifts in Pakistan | T-shirts, Mugs, Caps & Keychains",
   description:
-    "Custom T-shirts, polos, mugs, caps, keychains, name plates and coasters with your name and design, delivered across the UAE.",
+    "Custom T-shirts, polos, mugs, caps, keychains, name plates and coasters with your name and design, delivered across Pakistan.",
   alternates: { canonical: "/gifts" },
 };
 
