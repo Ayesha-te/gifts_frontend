@@ -108,6 +108,8 @@ export default function Customiser() {
         setProductId(c.products.find((p) => p.id === query.get("product"))?.id ?? c.products[0]?.id ?? "");
         setFontId(c.fonts[0]?.id ?? "");
         chooseTheme(wanted, c.designs);
+        const name = query.get("name")?.slice(0, 30);
+        if (name) setText(name);
       })
       .catch(() => setError("The design studio is not available right now."));
   }, []);
@@ -200,14 +202,14 @@ export default function Customiser() {
 
   if (!data) return <p className="text-muted">{error || "Loading the design studio…"}</p>;
 
-  const field = "w-full rounded-xl border border-plum/15 bg-white px-4 py-2.5 text-plum";
-  const chip = (on: boolean) => `rounded-full border px-4 py-1.5 text-sm ${on ? "border-plum bg-plum text-ivory" : "border-plum/15 text-plum"}`;
+  const field = "w-full rounded-xl border border-ink/15 bg-white px-4 py-2.5 text-ink";
+  const chip = (on: boolean) => `rounded-full border px-4 py-1.5 text-sm ${on ? "border-ink bg-ink text-white" : "border-ink/15 text-ink"}`;
   const themes = [...new Set(data.designs.map((d) => d.theme))];
 
   return (
     <div className="grid gap-10 lg:grid-cols-2">
-      <div className="lg:sticky lg:top-44 lg:self-start">
-        <canvas ref={canvas} width={1000} height={1000} className="w-full rounded-3xl bg-cream" aria-label="Preview of your design" />
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <canvas ref={canvas} width={1000} height={1000} className="w-full rounded-3xl bg-mist" aria-label="Preview of your design" />
         <p className="mt-2 text-center text-xs text-muted">Preview only. Printed colours may differ slightly.</p>
       </div>
 
@@ -221,7 +223,7 @@ export default function Customiser() {
         {product && product.colors.length > 1 && <div className="flex flex-wrap gap-2" role="group" aria-label="Product colour">
           {product.colors.map((c) => (
             <button type="button" key={c} aria-label={`Colour ${c}`} aria-pressed={c === shade} onClick={() => setColor(c)}
-              style={{ background: c }} className={`h-9 w-9 rounded-full border border-plum/20 ${c === shade ? "ring-2 ring-gold ring-offset-2" : ""}`} />
+              style={{ background: c }} className={`h-9 w-9 rounded-full border border-ink/20 ${c === shade ? "ring-2 ring-rani ring-offset-2" : ""}`} />
           ))}
         </div>}
 
@@ -237,15 +239,22 @@ export default function Customiser() {
         </div>
 
         <label className="block text-sm">Theme
-          <select className={field} value={theme} onChange={(e) => chooseTheme(e.target.value)}>
+          <select className={`${field} capitalize`} value={theme} onChange={(e) => chooseTheme(e.target.value)}>
             {themes.map((t) => <option key={t} value={t}>{t.replaceAll("_", " ")}</option>)}
           </select>
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-start gap-2">
           <button type="button" className={chip(!designId && !upload)} onClick={() => { setDesignId(""); setUpload(""); }}>Text only</button>
           {data.designs.filter((d) => d.theme === theme).map((d) => (
-            <button type="button" key={d.id} className={chip(d.id === designId && !upload)}
-              onClick={() => { setDesignId(d.id); setUpload(""); setText(d.text); setTextColor(d.color); }}>{d.text || "Design"}</button>
+            <button type="button" key={d.id} aria-pressed={d.id === designId && !upload} title={d.text}
+              className={`w-24 rounded-2xl border-2 bg-white p-2 text-xs font-medium ${d.id === designId && !upload ? "border-rani" : "border-ink/10 hover:border-ink/40"}`}
+              onClick={() => { setDesignId(d.id); setUpload(""); setText(d.text); setTextColor(d.color); }}>
+              {(d.image || d.motif) && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={d.image ? `${API}/files/${d.image}` : svgUrl(data.motifs[d.motif!])} alt="" className="mx-auto h-14 w-14 object-contain" />
+              )}
+              <span className="mt-1 block truncate">{d.text || "Design"}</span>
+            </button>
           ))}
         </div>
 
@@ -277,7 +286,7 @@ export default function Customiser() {
           <input className={field} placeholder="Delivery address" aria-label="Delivery address" value={customer.address} onChange={(e) => setCustomer({ ...customer, address: e.target.value })} />
         </fieldset>
 
-        <p className="font-serif text-2xl text-plum">{product?.price ? `Rs ${(product.price * qty).toLocaleString("en-US")}` : "Price confirmed on WhatsApp"}</p>
+        <p className="heading text-2xl text-ink">{product?.price ? `Rs ${(product.price * qty).toLocaleString("en-US")}` : "Price confirmed on WhatsApp"}</p>
         <p className="text-xs text-muted">
           By placing an order you agree to our <Link href="/terms" className="underline">Terms</Link>,{" "}
           <Link href="/refund-policy" className="underline">Refund Policy</Link> and{" "}
@@ -285,7 +294,7 @@ export default function Customiser() {
         </p>
         {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
         {orderId ? (
-          <p className="rounded-2xl bg-cream p-4">
+          <p className="rounded-2xl bg-mist p-4">
             Order #{orderId} received.{" "}
             <a className="underline" target="_blank" rel="noopener noreferrer" href={whatsappLink(`Hello! I placed custom order #${orderId}.`)}>Confirm it on WhatsApp</a>
           </p>

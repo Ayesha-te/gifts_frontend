@@ -1,95 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #fbf7f2;
-  --color-cream: #f4ede3;
-  --color-blush: #f1d9d1;
-  --color-rosewood: #c9877a;
-  --color-gold: #b8935a;
-  --color-gold-light: #d9b77e;
-  --color-plum: #3a2436;
-  --color-ink: #2b2026;
-  --color-muted: #7a6a70;
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
-  --font-arabic: var(--font-amiri), "Amiri", serif;
+  --color-ink: #10312b;
+  --color-muted: #52665f;
+  --color-mist: #f1f5f3;
+  --color-rani: #d11561;
+  --color-rani-dark: #a90f4d;
+  --color-marigold: #ffbe2e;
+  --color-pink: #ffc9da;
+  --color-mint: #c3eadb;
+  --color-sky: #c9defb;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-baloo), var(--font-figtree), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+html { scroll-behavior: smooth; }
 body {
-  background: var(--color-ivory);
+  background: #fff;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-
-::selection {
-  background: var(--color-blush);
-  color: var(--color-plum);
-}
+::selection { background: var(--color-marigold); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-rani); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
 
 @utility container-x {
-  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
 }
-@utility eyebrow {
-  @apply text-[0.72rem] font-medium uppercase tracking-[0.28em] text-gold;
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
 }
 @utility display {
-  @apply font-serif font-medium leading-[1.05] tracking-tight text-plum;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+@utility eyebrow {
+  @apply text-sm font-semibold text-rani;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-medium tracking-wide transition duration-300;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold transition duration-200 active:scale-[0.98];
 }
 @utility btn-primary {
-  @apply bg-plum text-ivory hover:bg-ink hover:shadow-lg hover:shadow-plum/20;
+  @apply bg-rani text-white hover:bg-rani-dark;
 }
 @utility btn-ghost {
-  @apply border border-plum/20 text-plum hover:border-plum hover:bg-plum hover:text-ivory;
-}
-@utility btn-gold {
-  @apply bg-gold text-white hover:bg-[#a6824c] hover:shadow-lg hover:shadow-gold/30;
+  @apply border-2 border-ink/15 text-ink hover:border-ink;
 }
 @utility card-lift {
-  @apply transition duration-500 hover:-translate-y-1 hover:shadow-xl hover:shadow-plum/5;
-}
-
-.gold-rule {
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  height: 1px;
-}
-
-.grain {
-  background-image: radial-gradient(rgba(58, 36, 54, 0.05) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-12px) rotate(1deg); }
-}
-.animate-float {
-  animation: float 7s ease-in-out infinite;
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-float, .animate-marquee { animation: none; }
+  @apply transition duration-300 hover:-translate-y-1;
 }
 
 @keyframes fade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.animate-fade { animation: fade 0.6s ease both; }
+.animate-fade { animation: fade 0.35s ease both; }
 
-/* Arch frames, a nod to Mughal architecture */
-.arch { border-radius: 999px 999px 1.5rem 1.5rem; }
-.arch-full { border-radius: 999px 999px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

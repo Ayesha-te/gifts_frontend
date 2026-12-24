@@ -8,7 +8,7 @@ import Faq from "@/components/Faq";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { cities, occasions } from "@/lib/data";
 import { getGifts } from "@/lib/catalog";
-import { absoluteUrl, site, whatsappLink } from "@/lib/site";
+import { absoluteUrl, site, whatsappLink, ogImages } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
     title: `Gift Delivery in ${c.name} | Personalised T-shirts, Mugs & More`,
     description: `Send personalised gifts in ${c.name}. Add a name or your own design. Delivery in ${c.days} working days after you approve the design.`,
     alternates: { canonical: `/delivery/${c.slug}` },
-    openGraph: { title: `Gift delivery in ${c.name}`, url: `/delivery/${c.slug}` },
+    openGraph: { images: ogImages, title: `Gift delivery in ${c.name}`, url: `/delivery/${c.slug}` },
   };
 }
 
@@ -65,8 +65,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <Breadcrumbs items={[{ name: "Delivery", href: "/delivery" }, { name: c.name, href: `/delivery/${c.slug}` }]} />
       <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <header>
-          <p lang="ur" className="font-arabic text-2xl text-gold">{c.urdu}</p>
-          <h1 className="display mt-3 text-5xl sm:text-6xl">
+          <p lang="ur" className="heading text-2xl text-rani">{c.urdu}</p>
+          <h1 className="display mt-3 text-4xl sm:text-5xl">
             Gift delivery in {c.name}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{c.intro}</p>
@@ -79,25 +79,25 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             <WhatsAppIcon /> Send a gift in {c.name}
           </a>
         </header>
-        <aside className="self-start rounded-[2rem] bg-plum p-8 text-ivory">
+        <aside className="self-start rounded-[2rem] bg-ink p-8 text-white">
           <dl className="space-y-5">
             <div>
-              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Delivery</dt>
-              <dd className="mt-1 font-serif text-2xl">{c.days} working days</dd>
+              <dt className="text-xs text-marigold ">Delivery</dt>
+              <dd className="mt-1 heading text-2xl">{c.days} working days</dd>
             </div>
             <div>
-              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Printing</dt>
-              <dd className="mt-1 font-serif text-2xl">After you approve the design</dd>
+              <dt className="text-xs text-marigold ">Printing</dt>
+              <dd className="mt-1 heading text-2xl">After you approve the design</dd>
             </div>
             <div>
-              <dt className="text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Delivery charge</dt>
-              <dd className="mt-1 font-serif text-2xl">Confirmed before you pay</dd>
+              <dt className="text-xs text-marigold ">Delivery charge</dt>
+              <dd className="mt-1 heading text-2xl">Confirmed before you pay</dd>
             </div>
           </dl>
-          <h2 className="mt-8 text-[0.65rem] tracking-[0.2em] text-gold-light uppercase">Areas we cover</h2>
+          <h2 className="mt-8 text-xs text-marigold ">Areas we cover</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {c.areas.map((a) => (
-              <li key={a} className="rounded-full border border-ivory/20 px-3 py-1 text-xs text-ivory/80">{a}</li>
+              <li key={a} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/80">{a}</li>
             ))}
           </ul>
         </aside>
@@ -112,7 +112,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           {occasions.map((o) => (
-            <Link key={o.slug} href={`/occasions/${o.slug}`} className="rounded-full border border-plum/15 px-4 py-2 text-sm text-plum hover:border-plum">
+            <Link key={o.slug} href={`/occasions/${o.slug}`} className="rounded-full border border-ink/15 px-4 py-2 text-sm text-ink hover:border-ink">
               {o.name} gifts in {c.name}
             </Link>
           ))}
@@ -132,7 +132,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           .filter((x) => x.slug !== c.slug)
           .map((x, i, arr) => (
             <span key={x.slug}>
-              <Link href={`/delivery/${x.slug}`} className="text-plum underline decoration-gold/40 underline-offset-4">
+              <Link href={`/delivery/${x.slug}`} className="text-ink underline decoration-rani/40 underline-offset-4">
                 {x.name}
               </Link>
               {i < arr.length - 1 ? ", " : "."}

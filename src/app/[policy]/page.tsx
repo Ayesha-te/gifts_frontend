@@ -26,12 +26,12 @@ export default async function PolicyPage({ params }: Props) {
     <div className="container-x py-12 md:py-16">
       <Breadcrumbs items={[{ name: p.title, href: `/${p.slug}` }]} />
       <article className="mt-8 max-w-3xl">
-        <h1 className="display text-5xl sm:text-6xl">{p.title}</h1>
+        <h1 className="display text-4xl sm:text-5xl">{p.title}</h1>
         <p className="mt-4 text-sm text-muted">Last updated {policiesUpdated}</p>
         <p className="mt-6 text-lg leading-relaxed text-muted">{p.intro}</p>
         {p.sections.map((s) => (
           <section key={s.heading} className="mt-10">
-            <h2 className="font-serif text-2xl text-plum">{s.heading}</h2>
+            <h2 className="heading text-2xl text-ink">{s.heading}</h2>
             {s.body.map((t) => (
               <p key={t} className="mt-3 leading-relaxed text-muted">{t}</p>
             ))}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import GiftBrowser from "@/components/GiftBrowser";
+import CategoryChips from "@/components/CategoryChips";
 import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -32,24 +31,16 @@ export default async function GiftsPage() {
         }}
       />
       <Breadcrumbs items={[{ name: "Shop Gifts", href: "/gifts" }]} />
-      <header className="mt-8 mb-12 max-w-2xl">
-        <p className="eyebrow">The collection</p>
-        <h1 className="display mt-4 text-5xl sm:text-6xl">Gifts for every heart</h1>
+      <header className="mt-6 mb-8 max-w-2xl">
+        <h1 className="display text-4xl sm:text-5xl">Personalised gifts</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
-          T-shirts, mugs, caps, keychains, name plates and coasters, made with your name and design.
+          T-shirts, mugs, caps, keychains, name plates, totes and diaries, made with your name and design.
         </p>
       </header>
-      <Suspense
-        fallback={
-          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {gifts.map((g) => (
-              <GiftCard key={g.slug} gift={g} />
-            ))}
-          </div>
-        }
-      >
-        <GiftBrowser gifts={gifts} />
-      </Suspense>
+      <CategoryChips />
+      <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+        {gifts.map((g, i) => <GiftCard key={g.slug} gift={g} priority={i < 4} />)}
+      </div>
     </div>
   );
 }

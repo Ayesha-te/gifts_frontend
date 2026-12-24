@@ -25,3 +25,6 @@ export function whatsappLink(message: string) {
 export function absoluteUrl(path = "/") {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+/** Share image for pages that set their own openGraph block (which replaces the site-wide one). */
+export const ogImages = ["/opengraph-image.png"];

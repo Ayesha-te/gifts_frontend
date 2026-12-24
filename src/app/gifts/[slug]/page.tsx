@@ -8,6 +8,7 @@ import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { categories, cities, formatPrice, gifts, occasions, photo } from "@/lib/data";
 import { getDesigns, getGifts } from "@/lib/catalog";
+import { productSeo } from "@/lib/content";
 import { absoluteUrl, site, whatsappLink } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const gift = (await getGifts()).find((g) => g.slug === slug);
   if (!gift) return {};
   return {
-    title: `${gift.name} – ${formatPrice(gift.price)} | Personalised Gifts Pakistan`,
-    description: `${gift.short} ${"Delivered across Pakistan."} Design it online.`,
+    title: productSeo[gift.slug]?.title ?? `${gift.name} with Your Name or Design in Pakistan`,
+    description: `${gift.short} Design it online, preview it, and get it delivered across Pakistan.`,
     alternates: { canonical: `/gifts/${gift.slug}` },
     openGraph: { title: gift.name, description: gift.description, url: `/gifts/${gift.slug}`, images: [{ url: photo(gift.image) }] },
   };
@@ -40,7 +41,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
 
   return (
     <div className="container-x py-12 md:py-16">
-      <JsonLd
+      {gift.price > 0 && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "Product",
@@ -50,7 +51,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           category: category.name,
           image: [photo(gift.image), photo(gift.image2)],
           brand: { "@type": "Brand", name: site.legalName },
-          offers: gift.price > 0 ? {
+          offers: {
             "@type": "Offer",
             url: absoluteUrl(`/gifts/${gift.slug}`),
             priceCurrency: "PKR",
@@ -58,32 +59,32 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
             availability: "https://schema.org/InStock",
             areaServed: "PK",
             seller: { "@id": absoluteUrl("/#store") },
-          } : undefined,
+          },
         }}
-      />
+      />}
       <Breadcrumbs
         items={[
           { name: "Shop Gifts", href: "/gifts" },
           { name: gift.name, href: `/gifts/${gift.slug}` },
         ]}
       />
-      <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <ProductGallery images={gift.images ?? [gift.image, gift.image2]} name={gift.name} />
         <div>
-          <Link href={`/gifts?category=${category.slug}`} className="eyebrow hover:text-plum">
+          <Link href={`/category/${category.slug}`} className="eyebrow hover:text-ink">
             {category.name}
           </Link>
-          <h1 className="display mt-4 text-5xl">{gift.name}</h1>
-          <p className="mt-5 font-serif text-3xl text-ink">{formatPrice(gift.price)}</p>
+          <h1 className="display mt-4 text-5xl">{productSeo[gift.slug]?.heading ?? gift.name}</h1>
+          <p className="mt-5 heading text-3xl text-ink">{formatPrice(gift.price)}</p>
           <p className="mt-1 text-xs text-muted">We confirm the final price and delivery date before printing.</p>
-          <p className="mt-8 text-lg leading-relaxed text-muted">{gift.description}</p>
+          <p className="mt-8 text-lg leading-relaxed text-muted">{productSeo[gift.slug]?.text ?? gift.description}</p>
 
-          <div className="mt-8 rounded-[1.5rem] border border-plum/10 bg-white/60 p-6">
+          <div className="mt-8 rounded-[1.5rem] border border-ink/10 bg-white/60 p-6">
             <h2 className="eyebrow">What you can choose</h2>
             <ul className="mt-4 space-y-2.5">
               {gift.includes.map((i) => (
                 <li key={i} className="flex items-start gap-3 text-ink/85">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rani" />
                   {i}
                 </li>
               ))}
@@ -105,14 +106,14 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
               ["Made", "To your design"],
               ["Payment", "Agreed on WhatsApp"],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-cream/70 p-4">
-                <dt className="text-[0.65rem] tracking-[0.2em] text-gold uppercase">{k}</dt>
-                <dd className="mt-1 text-plum">{v}</dd>
+              <div key={k} className="rounded-2xl bg-mist/70 p-4">
+                <dt className="text-xs text-rani ">{k}</dt>
+                <dd className="mt-1 text-ink">{v}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-10 border-t border-plum/10 pt-8 text-sm text-muted">
+          <div className="mt-10 border-t border-ink/10 pt-8 text-sm text-muted">
             <p>
               Perfect for:{" "}
               {gift.occasions.map((o, i) => {
@@ -120,7 +121,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
                 return (
                   <span key={o}>
                     {i > 0 && ", "}
-                    <Link href={`/occasions/${o}`} className="text-plum underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+                    <Link href={`/occasions/${o}`} className="text-ink underline decoration-rani/40 underline-offset-4 hover:decoration-rani">
                       {occ.name}
                     </Link>
                   </span>
@@ -132,12 +133,12 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
               {cities.slice(0, 5).map((c, i) => (
                 <span key={c.slug}>
                   {i > 0 && ", "}
-                  <Link href={`/delivery/${c.slug}`} className="text-plum underline decoration-gold/40 underline-offset-4 hover:decoration-gold">
+                  <Link href={`/delivery/${c.slug}`} className="text-ink underline decoration-rani/40 underline-offset-4 hover:decoration-rani">
                     {c.name}
                   </Link>
                 </span>
               ))}{" "}
-              and <Link href="/delivery" className="text-plum underline decoration-gold/40 underline-offset-4">more</Link>.
+              and <Link href="/delivery" className="text-ink underline decoration-rani/40 underline-offset-4">more</Link>.
             </p>
           </div>
         </div>
@@ -151,7 +152,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
               <h3 className="eyebrow">{theme.replaceAll("_", " ")}</h3>
               <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
                 {designs.filter((d) => d.theme === theme).map((d) => (
-                  <Link key={d.id} href={`/customise?product=${gift.slug}&theme=${theme}`} className="overflow-hidden rounded-2xl bg-cream">
+                  <Link key={d.id} href={`/customise?product=${gift.slug}&theme=${theme}`} className="overflow-hidden rounded-2xl bg-mist">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={d.image} alt={`${gift.name}, ${theme.replaceAll("_", " ")} design ${d.number}`} loading="lazy" className="aspect-square w-full object-cover" />
                   </Link>
@@ -165,7 +166,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
       {related.length > 0 && (
         <section className="mt-28">
           <h2 className="display text-4xl">You may also love</h2>
-          <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 lg:grid-cols-4">
             {related.map((g) => (
               <GiftCard key={g.slug} gift={g} />
             ))}

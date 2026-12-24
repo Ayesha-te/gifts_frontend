@@ -1,5 +1,3 @@
-export type Palette = { bg: string; main: string; accent: string; ribbon: string };
-
 export type Gift = {
   slug: string;
   name: string;
@@ -13,32 +11,39 @@ export type Gift = {
   image2: number | string;
   /** All photos for the product page gallery. */
   images?: (number | string)[];
-  badge?: string;
+  /** Transparent cutouts [front, hover] shown on a flat tile. */
+  card?: [string, string];
+  tile?: string;
 };
 
 export type CategorySlug = "apparel" | "drinkware" | "accessories" | "home" | "bags-diaries";
-export type OccasionSlug = "new-year" | "birthday" | "love-wedding" | "eid-ramadan" | "family" | "new-year";
+export type OccasionSlug = "new-year" | "birthday" | "love-wedding" | "eid-ramadan" | "family";
 
-export const palettes = {
-  blush: { bg: "#F6E4DD", main: "#E8B4A6", accent: "#C9877A", ribbon: "#B8935A" },
-  ivory: { bg: "#F4EEE4", main: "#FBF7F0", accent: "#E3D5BF", ribbon: "#B8935A" },
-  plum: { bg: "#E9DDE6", main: "#5B3553", accent: "#7E4F74", ribbon: "#D9B77E" },
-  sage: { bg: "#E3E8DE", main: "#A9B8A0", accent: "#7F9474", ribbon: "#F2E6D3" },
-  rose: { bg: "#F7E1E4", main: "#D9798A", accent: "#B85468", ribbon: "#F3D9A4" },
-  sand: { bg: "#F1E7D8", main: "#D8BF98", accent: "#B89A6C", ribbon: "#5B3553" },
-  sky: { bg: "#E2E9F0", main: "#AFC4D8", accent: "#7F9CB8", ribbon: "#F4EEE4" },
-} satisfies Record<string, Palette>;
-
-export const categories: { slug: CategorySlug; name: string; blurb: string; image: string }[] = [
-  { slug: "apparel", name: "Apparel", blurb: "T-shirts, polos and caps", image: "/products/tshirts_v_neck-1.jpg" },
-  { slug: "drinkware", name: "Mugs & Coasters", blurb: "For tea and coffee lovers", image: "/products/mugs-1.jpg" },
-  { slug: "accessories", name: "Keychains", blurb: "Small keepsakes", image: "/products/keychains-1.jpg" },
-  { slug: "home", name: "Name Plates", blurb: "For doors and desks", image: "/products/name_plates-1.jpg" },
-  { slug: "bags-diaries", name: "Bags & Diaries", blurb: "Cute totes and diaries", image: "/products/tote_bags-1.jpg" },
+export const categories: { slug: CategorySlug; name: string; blurb: string; image: string; tile: string }[] = [
+  { slug: "apparel", name: "T-shirts, Hoodies & Caps", blurb: "Wear the name", image: "/cut/tshirts_v_neck-4.webp", tile: "#FFC9DA" },
+  { slug: "drinkware", name: "Mugs & Coasters", blurb: "For chai people", image: "/cut/mugs-5.webp", tile: "#C9DEFB" },
+  { slug: "accessories", name: "Keychains", blurb: "Small and personal", image: "/cut/keychains-6.webp", tile: "#C3EADB" },
+  { slug: "home", name: "Name Plates", blurb: "For doors and desks", image: "/cut/name_plates-7.webp", tile: "#FFDD8F" },
+  { slug: "bags-diaries", name: "Totes & Diaries", blurb: "For busy days", image: "/cut/tote_bags-4.webp", tile: "#D9D3F7" },
 ];
 
+const cards: Record<string, [string, string, string]> = {
+  tshirts_v_neck: ["4", "2", "#FFC9DA"],
+  tshirts_polo: ["3", "8", "#C9DEFB"],
+  mugs: ["5", "1", "#C3EADB"],
+  keychains: ["6", "3", "#FFDD8F"],
+  name_plates: ["7", "2", "#D9D3F7"],
+  caps: ["8", "4", "#FFDD8F"],
+  tea_coasters: ["2", "6", "#FFC9DA"],
+  hoodies: ["6", "3", "#D9D3F7"],
+  tote_bags: ["4", "8", "#C9DEFB"],
+  diaries: ["7", "6", "#C3EADB"],
+};
+
 export function product(id: string, name: string, category: CategorySlug, short: string, price = 0): Gift {
+  const c = cards[id];
   return {
+    ...(c && { card: [`/cut/${id}-${c[0]}.webp`, `/cut/${id}-${c[1]}.webp`] as [string, string], tile: c[2] }),
     slug: id,
     name,
     price,
@@ -46,7 +51,7 @@ export function product(id: string, name: string, category: CategorySlug, short:
     occasions: ["new-year", "birthday", "love-wedding", "eid-ramadan", "family"],
     short,
     description: `${short} Choose the colour, design and font, add a name, or upload your own print, and see a preview before you order.`,
-    includes: ["Choice of colours", "Choice of designs and fonts", "Upload your own print"],
+    includes: [id === "mugs" ? "Classic white mug" : "Choice of colours", "Choice of designs and fonts", "Upload your own print"],
     image: `/products/${id}-1.jpg`,
     image2: `/products/${id}-2.jpg`,
     images: Array.from({ length: 8 }, (_, i) => `/products/${id}-${i + 1}.jpg`),
@@ -79,42 +84,37 @@ export const occasions: {
     slug: "new-year",
     name: "New Year",
     title: "Personalised New Year Gifts in Pakistan",
-    intro:
-      "Start 2027 with a personal gift: New Year prints on T-shirts, mugs, caps, keychains, name plates and coasters, with their name in the font and colour you choose.",
-    tint: "#E2E9F0",
-    image: "/products/tea_coasters-1.jpg",
+    intro: "Start 2027 with something personal. Put a name on a diary for the year ahead, or choose a New Year print for a mug, T-shirt, cap or coaster.",
+    tint: "#C9DEFB",
+    image: "/cut/mugs-1.webp",
   },  {
     slug: "birthday",
     name: "Birthday",
     title: "Personalised Birthday Gifts in Pakistan",
-    intro:
-      "Make birthday gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
-    tint: "#F6E4DD",
-    image: "/products/tshirts_v_neck-1.jpg",
+    intro: "A birthday gift means more when it could only belong to them. Add a name, an age or a private joke to a T-shirt, hoodie, mug or tote.",
+    tint: "#FFC9DA",
+    image: "/cut/tshirts_v_neck-2.webp",
   },  {
     slug: "love-wedding",
     name: "Love & Wedding",
     title: "Personalised Wedding and Anniversary Gifts in Pakistan",
-    intro:
-      "Make Wedding and Anniversary gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
-    tint: "#F7E1E4",
-    image: "/products/keychains-1.jpg",
+    intro: "Print both names and the date on something they will keep. Matching mugs for the couple, a name plate for the new home, or keychains for the guests.",
+    tint: "#C3EADB",
+    image: "/cut/keychains-3.webp",
   },  {
     slug: "eid-ramadan",
     name: "Eid & Ramadan",
     title: "Personalised Eid and Ramadan Gifts in Pakistan",
-    intro:
-      "Make Eid and Ramadan gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
-    tint: "#F1E7D8",
-    image: "/products/mugs-1.jpg",
+    intro: "Eid gifts with moon and lantern designs and the name you choose. Mugs for the family, name plates for the home, and small keychains to go with the Eidi.",
+    tint: "#FFDD8F",
+    image: "/cut/mugs-eid.webp",
   },  {
     slug: "family",
     name: "Family",
     title: "Personalised Family Gifts in Pakistan",
-    intro:
-      "Make family gifts personal: add their name to a T-shirt, mug, cap, keychain, name plate or coaster, in the colour and font you choose.",
-    tint: "#F4EEE4",
-    image: "/products/name_plates-1.jpg",
+    intro: "For Ammi, Abbu, nani, dada and everyone in between. Put their name or your name for them on something they use every day.",
+    tint: "#D9D3F7",
+    image: "/cut/name_plates-2.webp",
   },
 ];
 
@@ -229,9 +229,3 @@ export const formatPrice = (n: number) => (n > 0 ? `Rs ${n.toLocaleString("en-US
 /** Pexels photo (free for commercial use, https://www.pexels.com/license/). */
 export const photo = (id: number | string) => (typeof id === "string" ? id : `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg`);
 
-export const imagery = {
-  hero: 30399676,
-  heroAlt: 34972176,
-  story: 6765742,
-  gallery: [29873585, 34972176, 5410146, 4273364, 5740551, 3905884],
-};

@@ -1,13 +1,12 @@
 import type { MetadataRoute } from "next";
-import { cities, gifts, occasions } from "@/lib/data";
+import { categories, cities, gifts, occasions } from "@/lib/data";
+import { guides } from "@/lib/content";
 import { policies } from "@/lib/policies";
 import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const page = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly" = "weekly") => ({
     url: absoluteUrl(path),
-    lastModified: now,
     changeFrequency,
     priority,
   });
@@ -15,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/", 1, "daily"),
     page("/gifts", 0.9, "daily"),
     page("/occasions", 0.8),
+    page("/guides", 0.6),
+    ...guides.map((g) => ({ ...page(`/guides/${g.slug}`, 0.6, "monthly"), lastModified: g.published })),
+    ...categories.map((c) => page(`/category/${c.slug}`, 0.9)),
     page("/delivery", 0.8),
     page("/about", 0.5, "monthly"),
     page("/contact", 0.5, "monthly"),

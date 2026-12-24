@@ -12,8 +12,8 @@ export default function FaqPage() {
   return (
     <div className="container-x py-12 md:py-16">
       <Breadcrumbs items={[{ name: "FAQ", href: "/faq" }]} />
-      <h1 className="display mt-8 mb-12 text-center text-5xl sm:text-6xl">Frequently asked questions</h1>
-      <Faq />
+      <h1 className="display mt-8 mb-12 text-center text-4xl sm:text-5xl">Frequently asked questions</h1>
+      <Faq schema />
     </div>
   );
 }

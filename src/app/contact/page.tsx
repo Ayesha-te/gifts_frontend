@@ -21,7 +21,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} />
       <header className="mx-auto mt-10 max-w-2xl text-center">
         <p className="eyebrow">Say hello</p>
-        <h1 className="display mt-4 text-5xl sm:text-6xl">We’d love to help you give</h1>
+        <h1 className="display mt-4 text-4xl sm:text-5xl">We’d love to help you give</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
           Tell us who the gift is for, your budget and the delivery date. We’ll suggest a few ideas and take care of
           everything else.
@@ -37,10 +37,10 @@ export default function ContactPage() {
             href={c.href}
             target={c.label === "WhatsApp" ? "_blank" : undefined}
             rel={c.label === "WhatsApp" ? "noopener noreferrer" : undefined}
-            className="card-lift rounded-[1.75rem] border border-plum/10 bg-white/70 p-8 text-center"
+            className="card-lift rounded-[1.75rem] border border-ink/10 bg-white/70 p-8 text-center"
           >
             <p className="eyebrow">{c.label}</p>
-            <p className="mt-4 font-serif text-2xl break-words text-plum">{c.value}</p>
+            <p className="mt-4 heading text-2xl break-words text-ink">{c.value}</p>
             <p className="mt-2 text-sm text-muted">{c.note}</p>
           </a>
         ))}

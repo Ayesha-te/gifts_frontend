@@ -1,200 +1,116 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import GiftCard from "@/components/GiftCard";
-import Photo from "@/components/Photo";
 import Faq from "@/components/Faq";
+import GiftCard from "@/components/GiftCard";
+import NameHero from "@/components/NameHero";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
-import { categories, cities, imagery, occasions } from "@/lib/data";
+import { categories, cities, occasions } from "@/lib/data";
 import { getGifts } from "@/lib/catalog";
-import { whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 
-const perks = [
-  ["Nationwide delivery", "All major cities in Pakistan"],
-  ["Your design", "Upload your own print"],
-  ["Live preview", "See it before you order"],
-  ["Checked with you", "Confirmed on WhatsApp first"],
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const steps = [
+  ["Design it", "Pick a product, add a name, choose a ready design or upload your own print. The preview updates as you go."],
+  ["Confirm on WhatsApp", "We check the spelling, size, price and delivery with you. Nothing is printed until you say yes."],
+  ["Get it delivered", "We print your gift and send it by courier. Most cities take 3 to 7 working days."],
 ];
 
 export default async function Home() {
-  const bestsellers = (await getGifts()).slice(0, 8);
+  const products = (await getGifts()).slice(0, 12);
   return (
     <>
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-cream/60">
-        <div className="container-x grid items-center gap-12 py-12 lg:grid-cols-[1fr_1.1fr] lg:py-20">
-          <div className="relative z-10 max-w-xl">
-            <p className="eyebrow flex items-center gap-3">
-              <span className="h-px w-10 bg-gold" /> Personalised gifts in Pakistan
-            </p>
-            <h1 className="display mt-7 text-[3.2rem] sm:text-7xl xl:text-[5.4rem]">
-              Make their day <em className="font-normal text-rosewood">unforgettable</em>
-            </h1>
-            <p className="mt-7 max-w-md text-lg leading-relaxed text-muted">
-              T-shirts, mugs, caps, keychains, name plates and coasters, personalised with your name, font and design.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/customise" className="btn btn-primary">Design your gift</Link>
-              <Link href="/occasions/new-year" className="btn btn-ghost">New Year gifts</Link>
-            </div>
-          </div>
+      <NameHero />
 
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden arch shadow-2xl shadow-plum/20">
-              <Photo id="/products/tshirts_v_neck-1.jpg" alt="Personalised New Year T-shirt" priority sizes="(min-width: 1024px) 45vw, 85vw" />
-            </div>
-            <div className="absolute bottom-[8%] left-0 aspect-[3/4] w-[40%] overflow-hidden arch border-[6px] border-ivory shadow-xl">
-              <Photo id="/products/mugs-1.jpg" alt="Personalised mug" sizes="(min-width: 1024px) 20vw, 40vw" />
-            </div>
-            <div className="absolute top-[12%] left-[4%] hidden rounded-2xl bg-white/95 px-5 py-4 shadow-xl backdrop-blur sm:block">
-              <p className="text-[0.62rem] tracking-[0.22em] text-gold uppercase">Made to order</p>
-              <p className="mt-0.5 font-serif text-xl text-plum">With their name</p>
-            </div>
-            <svg viewBox="0 0 100 100" className="absolute -top-4 right-[6%] h-24 w-24 animate-[spin_30s_linear_infinite] text-gold" aria-hidden="true">
-              <defs>
-                <path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" />
-              </defs>
-              <text fontSize="9.5" letterSpacing="3.2" fill="currentColor">
-                <textPath href="#c">MADE FOR YOU · WITH LOVE · GIFTS ·</textPath>
-              </text>
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      {/* PERKS */}
-      <section className="border-y border-plum/10 bg-ivory">
-        <ul className="container-x grid grid-cols-2 divide-plum/10 py-6 lg:grid-cols-4 lg:divide-x">
-          {perks.map(([t, d]) => (
-            <li key={t} className="flex flex-col items-center px-4 py-3 text-center">
-              <span className="text-gold">✦</span>
-              <p className="mt-2 font-serif text-lg text-plum">{t}</p>
-              <p className="text-xs text-muted">{d}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* CATEGORIES */}
-      <section className="container-x py-24">
-        <div className="text-center">
-          <p className="eyebrow">Shop by category</p>
-          <h2 className="display mt-4 text-4xl sm:text-5xl">Find the perfect gift</h2>
-        </div>
-        <ul className="mt-14 grid grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-5">
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/gifts?category=${c.slug}`} className="group flex flex-col items-center text-center">
-                <span className="relative aspect-square w-full overflow-hidden rounded-full ring-1 ring-plum/10 ring-offset-4 ring-offset-ivory transition duration-500 group-hover:ring-gold">
-                  <Photo id={c.image} alt={c.name} sizes="(min-width: 1024px) 14vw, 30vw" className="transition duration-700 group-hover:scale-110" />
+      <section className="container-x pt-20">
+        <h2 className="display text-4xl sm:text-5xl">What will you put a name on?</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {categories.map((c, i) => (
+            <li key={c.slug} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
+              <Link href={`/category/${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl p-5 sm:p-6" style={{ backgroundColor: c.tile }}>
+                <h3 className={`heading ${i === 0 ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>{c.name}</h3>
+                <p className="text-sm">{c.blurb}</p>
+                <span className={`relative mt-4 block flex-1 ${i === 0 ? "min-h-64 lg:min-h-80" : "min-h-36 sm:min-h-44"}`}>
+                  <Image src={c.image} alt={`Personalised ${c.name.toLowerCase()}`} fill sizes={i === 0 ? "(min-width: 1024px) 45vw, 90vw" : "(min-width: 1024px) 22vw, 45vw"} className="object-contain transition duration-300 group-hover:scale-105" />
                 </span>
-                <span className="mt-5 font-serif text-xl text-plum">{c.name}</span>
-                <span className="mt-1 hidden text-xs text-muted sm:block">{c.blurb}</span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      {/* BESTSELLERS */}
-      <section className="container-x">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-plum/10 pb-8">
-          <div>
-            <p className="eyebrow">Made to order</p>
-            <h2 className="display mt-4 text-4xl sm:text-5xl">Our products</h2>
-          </div>
-          <Link href="/gifts" className="group flex items-center gap-2 text-sm tracking-[0.14em] text-plum uppercase">
-            View all <span className="transition group-hover:translate-x-1">→</span>
-          </Link>
+      <section className="container-x pt-24">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="display text-4xl sm:text-5xl">All made to order</h2>
+          <Link href="/gifts" className="font-semibold text-rani underline-offset-4 hover:underline">See every product</Link>
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-6 lg:grid-cols-4">
-          {bestsellers.map((g, i) => (
-            <GiftCard key={g.slug} gift={g} priority={i < 4} />
-          ))}
+        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-5">
+          {products.map((g) => <GiftCard key={g.slug} gift={g} />)}
         </div>
       </section>
 
-      {/* OCCASIONS */}
-      <section className="bg-cream/60 py-24">
+      <section className="mt-24 bg-ink py-20 text-white">
         <div className="container-x">
-          <div className="text-center">
-            <p className="eyebrow">Shop by occasion</p>
-            <h2 className="display mt-4 text-4xl sm:text-5xl">
-              Every moment, <em className="text-rosewood">beautifully</em> marked
-            </h2>
-          </div>
-          <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-6">
-            {occasions.map((o) => (
-              <Link key={o.slug} href={`/occasions/${o.slug}`} className="group text-center">
-                <span className="relative block aspect-[3/4] overflow-hidden arch">
-                  <Photo id={o.image} alt={`${o.name} gifts`} sizes="(min-width: 1024px) 15vw, 45vw" className="transition duration-[1.2s] group-hover:scale-110" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-plum/40 to-transparent opacity-0 transition duration-500 group-hover:opacity-100" />
-                </span>
-                <span className="mt-4 block font-serif text-xl text-plum">{o.name}</span>
-                <span className="text-[0.65rem] tracking-[0.2em] text-gold uppercase">Explore →</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CITIES */}
-      <section className="bg-plum py-24 text-ivory">
-        <div className="container-x">
-          <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:items-end">
-            <div>
-              <p className="eyebrow !text-gold-light">Gift delivery Pakistan</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
-                From Karachi to <em className="text-gold-light">Peshawar</em>
-              </h2>
-            </div>
-            <p className="max-w-xl leading-relaxed text-ivory/65 lg:justify-self-end">
-              We print your gift after you approve the design, then send it by courier. Delivery usually takes 3 to 7
-              working days, depending on your city.
-            </p>
-          </div>
-          <ul className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-ivory/10 md:grid-cols-4">
-            {cities.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/delivery/${c.slug}`} className="group flex h-full flex-col bg-plum p-6 transition hover:bg-[#45293f] sm:p-8">
-                  <span lang="ur" className="font-arabic text-lg text-gold-light">{c.urdu}</span>
-                  <span className="mt-1 font-serif text-2xl">{c.name}</span>
-                  <span className="mt-3 text-xs text-ivory/55">{c.days} working days</span>
-                  <span className="mt-5 text-xs tracking-[0.2em] text-gold-light uppercase opacity-0 transition group-hover:opacity-100">View →</span>
-                </Link>
+          <h2 className="display text-4xl !text-white sm:text-5xl">You approve it before we print it</h2>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3">
+            {steps.map(([t, d], i) => (
+              <li key={t}>
+                <span className="display text-6xl !text-marigold" aria-hidden="true">{i + 1}</span>
+                <h3 className="heading mt-3 text-2xl">{t}</h3>
+                <p className="mt-2 max-w-sm text-white/80">{d}</p>
               </li>
             ))}
-          </ul>
+          </ol>
+          <Link href="/customise" className="btn btn-primary mt-12">Start designing</Link>
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="container-x">
-        <div className="text-center">
-          <p className="eyebrow">Questions</p>
-          <h2 className="display mt-4 text-4xl sm:text-5xl">Good to know</h2>
-        </div>
-        <div className="mt-12">
-          <Faq />
-        </div>
-      </section>
-
-      {/* CTA */}
       <section className="container-x pt-24">
-        <div className="relative overflow-hidden rounded-[2rem]">
-          <div className="absolute inset-0 bg-plum" />
-          <div className="relative px-8 py-20 text-center text-ivory sm:px-16">
-            <p className="eyebrow !text-gold-light">Not sure what to choose?</p>
-            <h2 className="mx-auto mt-5 max-w-2xl font-serif text-4xl leading-tight sm:text-5xl">
-              Tell us about them. We’ll help you design something they’ll never forget.
-            </h2>
-            <a
-              href={whatsappLink("Hello! Can you help me choose a gift? It's for…")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn mt-10 bg-ivory text-plum hover:bg-white"
-            >
-              <WhatsAppIcon /> Chat with a gift stylist
-            </a>
-          </div>
+        <h2 className="display text-4xl sm:text-5xl">Who are we celebrating?</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          {occasions.map((o, i) => (
+            <li key={o.slug} className={i === 0 ? "col-span-2 lg:col-span-1" : ""}>
+              <Link href={`/occasions/${o.slug}`} className="group flex h-full flex-col rounded-3xl p-5" style={{ backgroundColor: o.tint }}>
+                <span className="relative block h-40 sm:h-44">
+                  <Image src={o.image} alt={`${o.name} gift`} fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-contain transition duration-300 group-hover:scale-105" />
+                </span>
+                <h3 className="heading mt-5 text-xl">{o.name}</h3>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container-x grid gap-10 pt-24 lg:grid-cols-[1fr_1.3fr]">
+        <div>
+          <h2 className="display text-4xl sm:text-5xl">Delivered across Pakistan</h2>
+          <p className="mt-4 max-w-md text-lg text-muted">Sending to family in another city? We post it straight to them. Times are working days after you approve the design.</p>
+        </div>
+        <ul className="grid grid-cols-2 gap-3">
+          {cities.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/delivery/${c.slug}`} className="flex h-full flex-wrap items-baseline justify-between gap-x-3 rounded-2xl bg-mist px-5 py-4 transition hover:bg-mint">
+                <span className="heading text-lg">{c.name}</span>
+                <span className="text-sm text-muted">{c.days} days</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container-x grid gap-10 pt-24 lg:grid-cols-[1fr_1.3fr]">
+        <h2 className="display text-4xl sm:text-5xl">Before you order</h2>
+        <Faq />
+      </section>
+
+      <section className="container-x pt-24">
+        <div className="rounded-[2rem] bg-pink px-6 py-14 sm:px-14 sm:py-16">
+          <h2 className="display max-w-2xl text-4xl sm:text-5xl">Not sure what to get? Tell us about them.</h2>
+          <p className="mt-4 max-w-lg text-lg">Send us the name, the occasion and your budget. We’ll suggest a product and a design.</p>
+          <a href={whatsappLink("Hello! Can you help me choose a gift? It's for…")} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+            <WhatsAppIcon /> WhatsApp {site.phoneDisplay}
+          </a>
         </div>
       </section>
     </>

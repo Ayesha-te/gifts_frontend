@@ -23,8 +23,8 @@ export default function AboutPage() {
       <div className="mt-10 grid items-center gap-14 lg:grid-cols-2">
         <div>
           <p className="eyebrow">Our story</p>
-          <h1 className="display mt-4 text-5xl sm:text-6xl">
-            The joy is in the <em className="text-rosewood">giving.</em>
+          <h1 className="display mt-4 text-4xl sm:text-5xl">
+            The joy is in the <em className="text-rani">giving.</em>
           </h1>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
             <p>
@@ -47,9 +47,9 @@ export default function AboutPage() {
       </div>
       <section className="mt-28 grid gap-6 md:grid-cols-3">
         {values.map(([t, d]) => (
-          <div key={t} className="rounded-[1.75rem] border border-plum/10 bg-white/60 p-8">
-            <span className="text-2xl text-gold">✦</span>
-            <h2 className="mt-4 font-serif text-2xl text-plum">{t}</h2>
+          <div key={t} className="rounded-[1.75rem] border border-ink/10 bg-white/60 p-8">
+            <span className="text-2xl text-rani">✦</span>
+            <h2 className="mt-4 heading text-2xl text-ink">{t}</h2>
             <p className="mt-3 leading-relaxed text-muted">{d}</p>
           </div>
         ))}
