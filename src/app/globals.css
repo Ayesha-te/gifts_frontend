@@ -1,17 +1,16 @@
 @import "tailwindcss";
 
+/* Multan blue pottery: cobalt and turquoise on white. */
 @theme {
-  --color-ink: #10312b;
-  --color-muted: #52665f;
-  --color-mist: #f1f5f3;
-  --color-rani: #d11561;
-  --color-rani-dark: #a90f4d;
-  --color-marigold: #ffbe2e;
-  --color-pink: #ffc9da;
-  --color-mint: #c3eadb;
-  --color-sky: #c9defb;
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
-  --font-display: var(--font-baloo), var(--font-figtree), system-ui, sans-serif;
+  --color-ink: #0b1340;
+  --color-muted: #4d5678;
+  --color-ice: #e6edfb;
+  --color-cobalt: #1733c1;
+  --color-cobalt-dark: #0f2492;
+  --color-aqua: #3fd0d4;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-baloo), system-ui, sans-serif;
+  --font-print: var(--font-baloo), system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -21,8 +20,8 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--color-marigold); color: var(--color-ink); }
-:focus-visible { outline: 3px solid var(--color-rani); outline-offset: 3px; }
+::selection { background: var(--color-aqua); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 3px; }
 h1, h2, h3 { text-wrap: balance; }
 
 @utility container-x {
@@ -36,21 +35,28 @@ h1, h2, h3 { text-wrap: balance; }
 @utility display {
   font-family: var(--font-display);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   color: var(--color-ink);
 }
 @utility eyebrow {
-  @apply text-sm font-semibold text-rani;
+  @apply text-sm font-semibold text-cobalt;
 }
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-base font-semibold transition duration-200 active:scale-[0.98];
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-base font-semibold transition duration-200 active:scale-[0.98];
 }
 @utility btn-primary {
-  @apply bg-rani text-white hover:bg-rani-dark;
+  @apply bg-cobalt text-white hover:bg-cobalt-dark;
 }
 @utility btn-ghost {
   @apply border-2 border-ink/15 text-ink hover:border-ink;
+}
+/* Mughal arch, used to frame gifts. The shape is defined once in the layout. */
+@utility arch {
+  clip-path: url(#arch);
+}
+@utility tab-link {
+  @apply shrink-0 border-b-3 border-transparent px-1 pb-2.5 text-base font-semibold whitespace-nowrap text-muted transition hover:text-ink aria-[current=page]:border-cobalt aria-[current=page]:text-ink aria-pressed:border-cobalt aria-pressed:text-ink;
 }
 @utility card-lift {
   @apply transition duration-300 hover:-translate-y-1;

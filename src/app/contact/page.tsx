@@ -35,7 +35,7 @@ export default function ContactPage() {
             href={c.href}
             target={c.label === "WhatsApp" ? "_blank" : undefined}
             rel={c.label === "WhatsApp" ? "noopener noreferrer" : undefined}
-            className="card-lift rounded-[1.75rem] border border-ink/10 bg-white/70 p-8 text-center"
+            className="card-lift rounded-lg border border-ink/10 bg-white/70 p-8 text-center"
           >
             <p className="eyebrow">{c.label}</p>
             <p className="mt-4 heading text-2xl break-words text-ink">{c.value}</p>

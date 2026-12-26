@@ -101,12 +101,12 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           <p className="mt-1 text-xs text-muted">You approve the price and design before we print.</p>
           <p className="mt-8 text-lg leading-relaxed text-muted">{productSeo[gift.slug]?.text ?? gift.description}</p>
 
-          <div className="mt-8 rounded-[1.5rem] border border-ink/10 bg-white/60 p-6">
+          <div className="mt-8 rounded-lg border border-ink/10 bg-white/60 p-6">
             <h2 className="eyebrow">What you can choose</h2>
             <ul className="mt-4 space-y-2.5">
               {gift.includes.map((i) => (
                 <li key={i} className="flex items-start gap-3 text-ink/85">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rani" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" />
                   {i}
                 </li>
               ))}
@@ -128,8 +128,8 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
               ["Made", "To your design"],
               ["Payment", "Agreed on WhatsApp"],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl bg-mist/70 p-4">
-                <dt className="text-xs text-rani ">{k}</dt>
+              <div key={k} className="rounded-lg bg-ice/70 p-4">
+                <dt className="text-xs text-cobalt ">{k}</dt>
                 <dd className="mt-1 text-ink">{v}</dd>
               </div>
             ))}
@@ -143,7 +143,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
                 return (
                   <span key={o}>
                     {i > 0 && ", "}
-                    <Link href={`/occasions/${o}`} className="text-ink underline decoration-rani/40 underline-offset-4 hover:decoration-rani">
+                    <Link href={`/occasions/${o}`} className="text-ink underline decoration-cobalt/40 underline-offset-4 hover:decoration-cobalt">
                       {occ.name}
                     </Link>
                   </span>
@@ -155,12 +155,12 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
               {cities.slice(0, 5).map((c, i) => (
                 <span key={c.slug}>
                   {i > 0 && ", "}
-                  <Link href={`/delivery/${c.slug}`} className="text-ink underline decoration-rani/40 underline-offset-4 hover:decoration-rani">
+                  <Link href={`/delivery/${c.slug}`} className="text-ink underline decoration-cobalt/40 underline-offset-4 hover:decoration-cobalt">
                     {c.name}
                   </Link>
                 </span>
               ))}{" "}
-              and <Link href="/delivery" className="text-ink underline decoration-rani/40 underline-offset-4">more</Link>.
+              and <Link href="/delivery" className="text-ink underline decoration-cobalt/40 underline-offset-4">more</Link>.
             </p>
           </div>
         </div>

@@ -107,8 +107,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "scene-on-hai-tshirt",
@@ -125,8 +124,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "pyari-ammi-mug",
@@ -142,8 +140,7 @@
    "occasions": [
     "birthday",
     "eid"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "truck-art-name-plate",
@@ -160,8 +157,7 @@
    "occasions": [
     "wedding",
     "eid"
-   ],
-   "tile": "#C9DEFB"
+   ]
   },
   {
    "slug": "bhai-number-1-cap",
@@ -177,8 +173,7 @@
    "occasions": [
     "birthday",
     "eid"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "truck-art-dil-tote",
@@ -194,8 +189,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#D9D3F7"
+   ]
   },
   {
    "slug": "best-abbu-mug",
@@ -211,15 +205,14 @@
    "occasions": [
     "birthday",
     "eid"
-   ],
-   "tile": "#C9DEFB"
+   ]
   },
   {
    "slug": "eid-mubarak-mug",
    "product": "mugs",
    "blank": "mugs-blank",
    "print": "eid_mubarak",
-   "name": "Ayesha",
+   "name": "Ahmed",
    "title": "Eid Mubarak Name Mug",
    "blurb": "Crescent, lanterns and one for everyone at the table.",
    "who": [
@@ -231,8 +224,7 @@
    ],
    "occasions": [
     "eid"
-   ],
-   "tile": "#D9D3F7"
+   ]
   },
   {
    "slug": "nikah-mubarak-mug",
@@ -247,8 +239,7 @@
    ],
    "occasions": [
     "wedding"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "dil-se-keychain",
@@ -266,8 +257,7 @@
    "occasions": [
     "wedding",
     "birthday"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "happy-birthday-name-mug",
@@ -285,8 +275,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "biryani-tshirt",
@@ -303,8 +292,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "pappu-yaar-hoodie",
@@ -320,8 +308,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#C9DEFB"
+   ]
   },
   {
    "slug": "shaadi-squad-tshirt",
@@ -337,8 +324,7 @@
    ],
    "occasions": [
     "wedding"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "ladli-diary",
@@ -354,8 +340,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "ladla-mug",
@@ -372,8 +357,7 @@
    "occasions": [
     "birthday",
     "eid"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "howzat-cap",
@@ -390,8 +374,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "naya-saal-diary",
@@ -408,8 +391,7 @@
    ],
    "occasions": [
     "new-year"
-   ],
-   "tile": "#D9D3F7"
+   ]
   },
   {
    "slug": "naya-saal-mug",
@@ -427,8 +409,7 @@
    ],
    "occasions": [
     "new-year"
-   ],
-   "tile": "#C9DEFB"
+   ]
   },
   {
    "slug": "khush-aamdeed-name-plate",
@@ -445,8 +426,7 @@
    "occasions": [
     "wedding",
     "eid"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "future-doctor-tote",
@@ -462,8 +442,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "best-teacher-mug",
@@ -479,8 +458,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "chai-gupshup-coaster",
@@ -497,8 +475,7 @@
    "occasions": [
     "birthday",
     "eid"
-   ],
-   "tile": "#D9D3F7"
+   ]
   },
   {
    "slug": "maa-ki-dua-tote",
@@ -515,8 +492,7 @@
    "occasions": [
     "eid",
     "birthday"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "eidi-please-tote",
@@ -532,8 +508,7 @@
    ],
    "occasions": [
     "eid"
-   ],
-   "tile": "#C9DEFB"
+   ]
   },
   {
    "slug": "pakistan-polo",
@@ -548,8 +523,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#D9D3F7"
+   ]
   },
   {
    "slug": "truck-art-name-diary",
@@ -567,8 +541,7 @@
    "occasions": [
     "birthday",
     "new-year"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "truck-art-name-mug",
@@ -587,8 +560,7 @@
    "occasions": [
     "birthday",
     "wedding"
-   ],
-   "tile": "#D9D3F7"
+   ]
   },
   {
    "slug": "saalgirah-mubarak-coaster",
@@ -604,8 +576,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "shaadi-squad-tote",
@@ -622,8 +593,7 @@
    ],
    "occasions": [
     "wedding"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "nikah-mubarak-coaster",
@@ -638,8 +608,7 @@
    ],
    "occasions": [
     "wedding"
-   ],
-   "tile": "#C9DEFB"
+   ]
   },
   {
    "slug": "ladla-keychain",
@@ -656,8 +625,7 @@
    "occasions": [
     "birthday",
     "eid"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "scene-on-hai-hoodie",
@@ -674,8 +642,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFDD8F"
+   ]
   },
   {
    "slug": "pehle-chai-coaster",
@@ -692,8 +659,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#FFC9DA"
+   ]
   },
   {
    "slug": "cat-lover-tote",
@@ -710,8 +676,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#C3EADB"
+   ]
   },
   {
    "slug": "bear-name-keychain",
@@ -726,8 +691,7 @@
    ],
    "occasions": [
     "birthday"
-   ],
-   "tile": "#C9DEFB"
+   ]
   }
  ]
 }

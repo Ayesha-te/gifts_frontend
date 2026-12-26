@@ -212,18 +212,18 @@ export default function Customiser() {
 
   if (!data) return <p className="text-muted">{error || "Loading the design studio…"}</p>;
 
-  const field = "w-full rounded-xl border-2 border-ink/15 bg-white px-4 py-3";
-  const chip = (on: boolean) => `shrink-0 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap ${on ? "bg-ink text-white" : "bg-mist hover:bg-mint"}`;
+  const field = "w-full rounded-md border-2 border-ink/15 bg-white px-4 py-3";
+  const chip = (on: boolean) => `shrink-0 rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap ${on ? "bg-ink text-white" : "bg-ice hover:bg-ice"}`;
   const themes = [...new Set(data.designs.map((d) => d.theme))];
-  const tile = (on: boolean) => `rounded-2xl border-2 p-2 text-center text-xs font-semibold ${on ? "border-rani bg-pink/30" : "border-ink/10 bg-white hover:border-ink/40"}`;
+  const tile = (on: boolean) => `rounded-lg border-2 p-2 text-center text-xs font-semibold ${on ? "border-cobalt bg-ice/30" : "border-ink/10 bg-white hover:border-ink/40"}`;
   const row = "-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0";
   const step = "heading mb-3 text-xl";
   const thumb = (d: Design) => (d.art ? `/prints/${d.art}.webp` : `${API}/files/${d.image}`);
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-14">
-      <div className="sticky top-18 z-10 -mx-5 bg-white px-5 pb-3 sm:mx-0 sm:px-0 lg:top-24 lg:self-start">
-        <canvas ref={canvas} width={1000} height={1000} className="mx-auto w-full max-w-[15rem] rounded-3xl bg-marigold/60 sm:max-w-sm lg:max-w-none" aria-label="Preview of your design" />
+      <div className="sticky top-16 z-10 -mx-5 bg-white px-5 pb-3 sm:mx-0 sm:px-0 lg:top-24 lg:self-start">
+        <canvas ref={canvas} width={1000} height={1000} className="mx-auto w-full max-w-[15rem] rounded-lg bg-ice sm:max-w-sm lg:max-w-none" aria-label="Preview of your design" />
         <p className="mt-2 hidden text-center text-sm text-muted lg:block">Printed colours may look slightly different from your screen.</p>
       </div>
 
@@ -242,7 +242,7 @@ export default function Customiser() {
           {product && product.colors.length > 1 && (
             <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Product colour">
               {product.colors.map((c) => (
-                <button type="button" key={c} aria-label={`Colour ${c}`} aria-pressed={c === shade} onClick={() => setColor(c)} style={{ background: c }} className={`h-10 w-10 rounded-full border border-ink/20 ${c === shade ? "ring-3 ring-rani ring-offset-2" : ""}`} />
+                <button type="button" key={c} aria-label={`Colour ${c}`} aria-pressed={c === shade} onClick={() => setColor(c)} style={{ background: c }} className={`h-10 w-10 rounded-full border border-ink/20 ${c === shade ? "ring-3 ring-cobalt ring-offset-2" : ""}`} />
               ))}
             </div>
           )}
@@ -269,7 +269,7 @@ export default function Customiser() {
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button type="button" className={chip(!designId && !upload)} onClick={() => { setDesignId(""); setUpload(""); }}>Name only</button>
-            <label className={`${chip(!!upload)} cursor-pointer focus-within:outline-3 focus-within:outline-rani`}>
+            <label className={`${chip(!!upload)} cursor-pointer focus-within:outline-3 focus-within:outline-cobalt`}>
               {upload ? "Your picture added" : "Upload your own picture"}
               <input className="sr-only" type="file" accept="image/png,image/jpeg" onChange={(e) => pickFile(e.target.files?.[0])} />
             </label>
@@ -286,11 +286,11 @@ export default function Customiser() {
             </div>
           )}
           <details className="mt-3">
-            <summary className="cursor-pointer font-semibold text-rani">Adjust colour, size and position</summary>
+            <summary className="cursor-pointer font-semibold text-cobalt">Adjust colour, size and position</summary>
             <div className="mt-3 grid grid-cols-3 gap-4 text-sm">
               <label>Text colour<input type="color" className="mt-1 block h-10 w-full" value={ink} onChange={(e) => setTextColor(e.target.value)} /></label>
-              <label>Print size<input type="range" className="mt-3 w-full accent-rani" min={0.5} max={1.2} step={0.05} value={scale} onChange={(e) => setScale(Number(e.target.value))} /></label>
-              <label>Up or down<input type="range" className="mt-3 w-full accent-rani" min={-120} max={120} step={5} value={lift} onChange={(e) => setLift(Number(e.target.value))} /></label>
+              <label>Print size<input type="range" className="mt-3 w-full accent-cobalt" min={0.5} max={1.2} step={0.05} value={scale} onChange={(e) => setScale(Number(e.target.value))} /></label>
+              <label>Up or down<input type="range" className="mt-3 w-full accent-cobalt" min={-120} max={120} step={5} value={lift} onChange={(e) => setLift(Number(e.target.value))} /></label>
             </div>
           </details>
         </section>
@@ -307,7 +307,7 @@ export default function Customiser() {
           <p className="heading pt-2 text-2xl">{product?.price ? `Rs ${(product.price * qty).toLocaleString("en-US")}` : "We’ll send you the price on WhatsApp"}</p>
           {error && <p role="alert" className="font-semibold text-red-700">{error}</p>}
           {orderId ? (
-            <div className="rounded-2xl bg-mint p-5" role="status">
+            <div className="rounded-lg bg-ice p-5" role="status">
               <p className="heading text-xl">Shukriya! Order #{orderId} received.</p>
               <a className="btn btn-primary mt-3" target="_blank" rel="noopener noreferrer" href={whatsappLink(`Assalam o Alaikum! I placed order #${orderId}.`)}>Confirm on WhatsApp</a>
             </div>

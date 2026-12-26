@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function CustomisePage() {
   return (
-    <div className="container-x py-12">
-      <h1 className="display mb-8 text-5xl">Design your own gift</h1>
+    <div className="container-x py-8">
+      <h1 className="display mb-6 text-4xl sm:text-6xl">Design your own gift</h1>
       <Customiser />
     </div>
   );

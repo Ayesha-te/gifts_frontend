@@ -9,7 +9,7 @@ export default function ProductGallery({ images, name }: { images: (number | str
   const [active, setActive] = useState(0);
   return (
     <div className="lg:sticky lg:top-24 lg:self-start">
-      <div className="relative aspect-square overflow-hidden rounded-[1.75rem] bg-mist">
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-ice">
         <Photo key={String(list[active])} id={list[active]} alt={`${name}, design ${active + 1}`} priority sizes="(min-width: 1024px) 45vw, 90vw" className="animate-fade" />
         <span className="absolute right-4 bottom-4 rounded-full bg-white/85 px-3 py-1 text-xs text-ink">{active + 1} / {list.length}</span>
       </div>
@@ -21,8 +21,8 @@ export default function ProductGallery({ images, name }: { images: (number | str
             onClick={() => setActive(i)}
             aria-label={`Show design ${i + 1} of ${name}`}
             aria-pressed={i === active}
-            className={`relative aspect-square w-20 shrink-0 snap-start overflow-hidden rounded-xl transition sm:w-24 ${
-              i === active ? "ring-2 ring-rani ring-offset-2 ring-offset-white" : "opacity-70 hover:opacity-100"
+            className={`relative aspect-square w-20 shrink-0 snap-start overflow-hidden rounded-md transition sm:w-24 ${
+              i === active ? "ring-2 ring-cobalt ring-offset-2 ring-offset-white" : "opacity-70 hover:opacity-100"
             }`}
           >
             <Photo id={src} alt="" sizes="96px" />

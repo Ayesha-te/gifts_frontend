@@ -9,73 +9,68 @@ import { categories, occasions } from "@/lib/data";
 import { people } from "@/lib/shop";
 import { site, whatsappLink } from "@/lib/site";
 
-const menus = [
-  { label: "Who it’s for", links: people.map((p) => ({ href: `/for/${p.slug}`, label: p.name })) },
-  { label: "Occasion", links: occasions.map((o) => ({ href: `/occasions/${o.slug}`, label: o.name })) },
-  { label: "Product", links: categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name })) },
+const groups = [
+  { title: "Who it’s for", links: people.map((p) => ({ href: `/for/${p.slug}`, label: p.name })) },
+  { title: "Occasion", links: occasions.map((o) => ({ href: `/occasions/${o.slug}`, label: o.name })) },
+  { title: "Product", links: categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name })) },
 ];
+
+function Search({ id }: { id: string }) {
+  return (
+    <form action="/gifts" role="search" className="flex h-12 w-full overflow-hidden rounded-md border-2 border-cobalt bg-white focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-aqua">
+      <input id={id} name="q" type="search" aria-label="Search gifts" placeholder="Search chai, Eid, doctor, hoodie" className="min-w-0 flex-1 px-4 outline-none placeholder:text-muted" />
+      <button aria-label="Search" className="grid w-13 place-items-center bg-cobalt text-white hover:bg-cobalt-dark">
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      </button>
+    </form>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
-  const [menu, setMenu] = useState("");
   const pathname = usePathname();
-  useEffect(() => { setOpen(false); setMenu(""); }, [pathname]);
-  const top = "flex items-center gap-1.5 rounded-full px-4 py-2 font-medium transition hover:bg-mist";
+  useEffect(() => setOpen(false), [pathname]);
+  const on = (href: string) => (pathname === href ? "page" as const : undefined);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-white" onKeyDown={(e) => { if (e.key === "Escape") { setMenu(""); setOpen(false); } }}>
-      <div className="container-x flex h-18 items-center justify-between gap-4">
-        <Link href="/" aria-label={`${site.name} home`}><Logo /></Link>
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center">
-            <li><Link href="/gifts" className={top}>All gifts</Link></li>
-            {menus.map((m) => (
-              <li key={m.label} className="relative" onMouseEnter={() => setMenu(m.label)} onMouseLeave={() => setMenu("")}>
-                <button type="button" aria-expanded={menu === m.label} onClick={() => setMenu(m.label)} className={top}>
-                  {m.label}
-                  <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
-                </button>
-                {menu === m.label && (
-                  <div className="absolute top-full left-0 pt-2">
-                    <ul className="w-60 rounded-2xl border border-ink/10 bg-white p-2 shadow-xl shadow-ink/10">
-                      {m.links.map((l) => <li key={l.href}><Link href={l.href} className="block rounded-xl px-4 py-2.5 font-medium hover:bg-mist">{l.label}</Link></li>)}
-                    </ul>
-                  </div>
-                )}
-              </li>
-            ))}
-            <li><Link href="/customise" className={`${top} text-rani`}>Design your own</Link></li>
-          </ul>
-        </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/gifts" aria-label="Search gifts" className="grid h-11 w-11 place-items-center rounded-full bg-mist hover:bg-mint">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-          </Link>
-          <a href={whatsappLink("Assalam o Alaikum! I need help choosing a gift.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary hidden !px-5 !py-2.5 !text-sm sm:inline-flex">
-            <WhatsAppIcon className="h-4 w-4" /> {site.phoneDisplay}
-          </a>
-          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} className="grid h-11 w-11 place-items-center rounded-full bg-mist lg:hidden">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d={open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"} /></svg>
+    <>
+      <div className="bg-ink text-sm text-white">
+        <p className="container-x flex h-9 items-center justify-between gap-4 whitespace-nowrap">
+          <span>Delivery all over Pakistan</span>
+          <a href={whatsappLink("Assalam o Alaikum! I need help choosing a gift.")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-semibold hover:text-aqua"><WhatsAppIcon className="h-4 w-4" /> {site.phoneDisplay}</a>
+        </p>
+      </div>
+      <header className="sticky top-0 z-40 border-b border-ink/10 bg-white lg:border-0" onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
+        <div className="container-x flex h-16 items-center justify-between gap-8 lg:h-20">
+          <Link href="/" aria-label={`${site.name} home`}><Logo /></Link>
+          <div className="hidden max-w-xl flex-1 lg:block"><Search id="search-top" /></div>
+          <Link href="/customise" className="btn btn-primary hidden !py-3 lg:inline-flex">Design your own</Link>
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="browse" className="flex h-11 items-center gap-2 rounded-md bg-ice px-4 font-semibold lg:hidden">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true"><path d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h10"} /></svg>
+            {open ? "Close" : "Browse"}
           </button>
         </div>
-      </div>
-      {open && (
-        <nav id="mobile-nav" aria-label="Main" className="container-x max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-ink/10 py-5 lg:hidden">
-          <div className="grid grid-cols-2 gap-2">
-            <Link href="/gifts" className="btn btn-primary !px-3">All gifts</Link>
-            <Link href="/customise" className="btn btn-ghost !px-3">Design your own</Link>
-          </div>
-          {menus.map((m) => (
-            <div key={m.label} className="mt-6">
-              <h2 className="heading text-lg">{m.label}</h2>
-              <ul className="mt-2 grid grid-cols-2 gap-2">
-                {m.links.map((l) => <li key={l.href}><Link href={l.href} className="flex h-full items-center rounded-xl bg-mist px-4 py-3 font-medium">{l.label}</Link></li>)}
-              </ul>
-            </div>
-          ))}
-          <p className="mt-6"><Link href="/delivery" className="font-medium underline underline-offset-4">Delivery</Link> <Link href="/contact" className="ml-5 font-medium underline underline-offset-4">Contact</Link> <Link href="/faq" className="ml-5 font-medium underline underline-offset-4">Questions</Link></p>
-        </nav>
-      )}
-    </header>
+        {open && (
+          <nav id="browse" aria-label="Browse gifts" className="container-x max-h-[calc(100dvh-8rem)] overflow-y-auto border-t border-ink/10 pt-4 pb-8 lg:hidden">
+            <Search id="search-menu" />
+            {groups.map((g) => (
+              <div key={g.title} className="mt-6">
+                <h2 className="heading text-lg">{g.title}</h2>
+                <ul className="mt-1 grid grid-cols-2 gap-x-6">
+                  {g.links.map((l) => <li key={l.href} className="border-b border-ink/10"><Link href={l.href} className="block py-3 font-medium">{l.label}</Link></li>)}
+                </ul>
+              </div>
+            ))}
+            <p className="mt-6 flex gap-6 font-medium underline underline-offset-4"><Link href="/delivery">Delivery</Link><Link href="/contact">Contact</Link><Link href="/faq">Questions</Link></p>
+          </nav>
+        )}
+      </header>
+      <nav aria-label="Main" className="hidden border-b border-ink/10 lg:block">
+        <ul className="container-x flex items-center justify-between gap-4 pt-1">
+          <li><Link href="/gifts" aria-current={on("/gifts")} className="tab-link block">All gifts</Link></li>
+          {[...groups[0].links, ...groups[1].links].map((l) => <li key={l.href}><Link href={l.href} aria-current={on(l.href)} className="tab-link block !text-[0.95rem]">{l.label.replace("Weddings & Anniversaries", "Weddings")}</Link></li>)}
+        </ul>
+      </nav>
+    </>
   );
 }

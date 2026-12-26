@@ -20,12 +20,12 @@ export default function OccasionsPage() {
       </header>
       <div className="mt-10 grid gap-4 md:grid-cols-2">
         {occasions.map((o) => (
-          <Link key={o.slug} href={`/occasions/${o.slug}`} className={`group grid grid-cols-[1.4fr_1fr] items-center gap-4 rounded-3xl p-6 sm:p-8`} style={{ backgroundColor: o.tint }}>
+          <Link key={o.slug} href={`/occasions/${o.slug}`} className={`group grid grid-cols-[1.4fr_1fr] items-center gap-4 rounded-lg bg-ice p-6 sm:p-8`}>
             <div>
               <h2 className="heading text-2xl sm:text-3xl">{o.name}</h2>
               <p className="mt-2 max-w-md">{o.intro}</p>
             </div>
-            <span className="relative block aspect-square overflow-hidden rounded-2xl"><Image src={o.image} alt={`${o.name} gift`} fill sizes="(min-width: 768px) 20vw, 40vw" className="rounded-2xl object-cover transition duration-300 group-hover:scale-105" /></span>
+            <span className="relative block aspect-square overflow-hidden rounded-lg"><Image src={o.image} alt={`${o.name} gift`} fill sizes="(min-width: 768px) 20vw, 40vw" className="rounded-lg object-cover transition duration-300 group-hover:scale-105" /></span>
           </Link>
         ))}
       </div>

@@ -12,12 +12,13 @@ export type ReadyGift = {
   blurb: string;
   who: string[];
   occasions: string[];
-  tile: string;
 };
 
 export type Shape = { ratio: number; box: number[] };
 export const shapes = data.products as Record<string, Shape>;
 export const readyGifts = data.gifts as ReadyGift[];
+/** Same picture without a background, for cards and arches. */
+export const shopCut = (slug: string) => `/shop/cut/${slug}.webp`;
 export const shopImage = (g: ReadyGift) => `/shop/${g.slug}.webp`;
 
 export const people = [

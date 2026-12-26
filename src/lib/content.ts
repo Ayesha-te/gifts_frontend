@@ -70,7 +70,7 @@ export const guides: Guide[] = [
       { heading: "Pick a font that can be read", body: ["Handwriting fonts look warm with short names. For a longer message or a job title, choose a plain, bold font. Type the real name in the design studio, because some letters look very different from one font to another."] },
       { heading: "Choose strong colours", body: ["Dark or bright text shows up on white products. Pale yellow and light grey can almost disappear. On a coloured T-shirt, check that the text is much lighter or much darker than the fabric."] },
       { heading: "Upload a good picture", body: ["Send the original photo rather than a screenshot or a picture that has been forwarded many times. A PNG with a transparent background is best for a logo. Only use artwork that you own or have permission to print."] },
-      { heading: "Check the spelling twice", body: ["Many names have more than one spelling: Ayesha or Aisha, Mohammad or Muhammad. Ask someone in the family if you are not sure. We will show you the details again on WhatsApp before we print."], links: [{ href: "/customise", label: "Open the design studio" }] },
+      { heading: "Check the spelling twice", body: ["Many names have more than one spelling: Fatima or Aisha, Mohammad or Muhammad. Ask someone in the family if you are not sure. We will show you the details again on WhatsApp before we print."], links: [{ href: "/customise", label: "Open the design studio" }] },
     ],
   },
   {

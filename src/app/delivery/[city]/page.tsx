@@ -65,7 +65,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       <Breadcrumbs items={[{ name: "Delivery", href: "/delivery" }, { name: c.name, href: `/delivery/${c.slug}` }]} />
       <div className="mt-8 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <header>
-          <p lang="ur" className="heading text-2xl text-rani">{c.urdu}</p>
+          <p lang="ur" className="heading text-2xl text-cobalt">{c.urdu}</p>
           <h1 className="display mt-3 text-4xl sm:text-5xl">
             Gift delivery in {c.name}
           </h1>
@@ -79,22 +79,22 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             <WhatsAppIcon /> Send a gift in {c.name}
           </a>
         </header>
-        <aside className="self-start rounded-[2rem] bg-ink p-8 text-white">
+        <aside className="self-start rounded-lg bg-ink p-8 text-white">
           <dl className="space-y-5">
             <div>
-              <dt className="text-xs text-marigold ">Delivery</dt>
+              <dt className="text-xs text-aqua ">Delivery</dt>
               <dd className="mt-1 heading text-2xl">{c.days} working days</dd>
             </div>
             <div>
-              <dt className="text-xs text-marigold ">Printing</dt>
+              <dt className="text-xs text-aqua ">Printing</dt>
               <dd className="mt-1 heading text-2xl">After you approve the design</dd>
             </div>
             <div>
-              <dt className="text-xs text-marigold ">Delivery charge</dt>
+              <dt className="text-xs text-aqua ">Delivery charge</dt>
               <dd className="mt-1 heading text-2xl">Confirmed before you pay</dd>
             </div>
           </dl>
-          <h2 className="mt-8 text-xs text-marigold ">Areas we cover</h2>
+          <h2 className="mt-8 text-xs text-aqua ">Areas we cover</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {c.areas.map((a) => (
               <li key={a} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/80">{a}</li>
@@ -132,7 +132,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           .filter((x) => x.slug !== c.slug)
           .map((x, i, arr) => (
             <span key={x.slug}>
-              <Link href={`/delivery/${x.slug}`} className="text-ink underline decoration-rani/40 underline-offset-4">
+              <Link href={`/delivery/${x.slug}`} className="text-ink underline decoration-cobalt/40 underline-offset-4">
                 {x.name}
               </Link>
               {i < arr.length - 1 ? ", " : "."}

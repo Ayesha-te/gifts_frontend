@@ -39,12 +39,12 @@ export default async function GuidePage({ params }: Props) {
         }}
       />
       <Breadcrumbs items={[{ name: "Gift ideas", href: "/guides" }, { name: g.title, href: `/guides/${g.slug}` }]} />
-      <header className="mt-6 grid items-center gap-8 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[1.5fr_1fr]" style={{ backgroundColor: g.tile }}>
+      <header className="mt-6 grid items-center gap-8 rounded-lg p-6 sm:p-10 md:grid-cols-[1.5fr_1fr]" style={{ backgroundColor: g.tile }}>
         <div>
           <h1 className="display text-4xl sm:text-5xl">{g.title}</h1>
           <p className="mt-4 max-w-xl text-lg">{g.description}</p>
         </div>
-        <span className="relative block aspect-square"><Image src={g.image} alt="" fill priority sizes="(min-width: 768px) 30vw, 90vw" className="rounded-3xl object-cover" /></span>
+        <span className="relative block aspect-square"><Image src={g.image} alt="" fill priority sizes="(min-width: 768px) 30vw, 90vw" className="rounded-lg object-cover" /></span>
       </header>
       <div className="mx-auto mt-12 max-w-2xl space-y-10">
         {g.sections.map((s) => (
@@ -53,7 +53,7 @@ export default async function GuidePage({ params }: Props) {
             {s.body.map((t) => <p key={t} className="mt-2 text-lg leading-relaxed text-muted">{t}</p>)}
             {s.links && (
               <p className="mt-4 flex flex-wrap gap-2">
-                {s.links.map((l) => <Link key={l.href} href={l.href} className="rounded-full bg-mist px-4 py-2 text-sm font-semibold hover:bg-mint">{l.label}</Link>)}
+                {s.links.map((l) => <Link key={l.href} href={l.href} className="rounded-full bg-ice px-4 py-2 text-sm font-semibold hover:bg-ice">{l.label}</Link>)}
               </p>
             )}
           </section>

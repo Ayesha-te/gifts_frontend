@@ -19,7 +19,7 @@ export default async function GiftsPage() {
     <div className="container-x py-8 md:py-12">
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ItemList", name: "Personalised gifts", itemListElement: readyGifts.map((g, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/gifts/${g.slug}`), name: g.title })) }} />
       <Breadcrumbs items={[{ name: "All gifts", href: "/gifts" }]} />
-      <h1 className="display mt-5 mb-6 text-4xl sm:text-5xl">All gifts</h1>
+      <h1 className="display mt-4 mb-6 text-5xl sm:text-6xl">All gifts</h1>
       <GiftFinder />
       <section className="pt-20">
         <h2 className="display text-3xl sm:text-4xl">Start with a blank one</h2>

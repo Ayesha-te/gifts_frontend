@@ -63,7 +63,6 @@ export const occasions: {
   name: string;
   title: string;
   intro: string;
-  tint: string;
   image: string;
 }[] = [
   {
@@ -71,28 +70,24 @@ export const occasions: {
     name: "New Year",
     title: "Personalised New Year Gifts in Pakistan",
     intro: "Naya saal, new diary. Pick a 2027 print, add their name and start January with something they will actually use.",
-    tint: "#C9DEFB",
     image: "/shop/naya-saal-mug.webp",
   },  {
     slug: "birthday",
     name: "Birthday",
     title: "Personalised Birthday Gifts in Pakistan",
     intro: "Skip the perfume set. Give them something with their name, their joke or their favourite food on it.",
-    tint: "#FFC9DA",
     image: "/shop/happy-birthday-name-mug.webp",
   },  {
     slug: "love-wedding",
     name: "Weddings & Anniversaries",
     title: "Wedding, Nikah & Anniversary Gifts in Pakistan",
     intro: "Mugs with both their names, a name plate for the new home, and matching shirts for the whole shaadi squad.",
-    tint: "#C3EADB",
     image: "/shop/nikah-mubarak-mug.webp",
   },  {
     slug: "eid-ramadan",
     name: "Eid & Ramzan",
     title: "Personalised Eid Gifts in Pakistan",
     intro: "Eid Mubarak mugs for the table, a name plate for the family home, and a tote big enough for all the Eidi.",
-    tint: "#FFDD8F",
     image: "/shop/eid-mubarak-mug.webp",
   },
 ];

@@ -33,15 +33,15 @@ export default function AboutPage() {
           <Link href="/gifts" className="btn btn-primary mt-10">See all gifts</Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/scene-on-hai-tshirt.webp" alt="Custom T-shirt" sizes="25vw" /></div>
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/pehle-chai-mug.webp" alt="Custom mug" sizes="25vw" /></div>
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/bhai-number-1-cap.webp" alt="Custom cap" sizes="25vw" /></div>
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/truck-art-name-plate.webp" alt="Name plate" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-lg"><Photo id="/shop/scene-on-hai-tshirt.webp" alt="Custom T-shirt" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-lg"><Photo id="/shop/pehle-chai-mug.webp" alt="Custom mug" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-lg"><Photo id="/shop/bhai-number-1-cap.webp" alt="Custom cap" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-lg"><Photo id="/shop/truck-art-name-plate.webp" alt="Name plate" sizes="25vw" /></div>
         </div>
       </div>
       <section className="mt-28 grid gap-6 md:grid-cols-3">
         {values.map(([t, d]) => (
-          <div key={t} className="rounded-[1.75rem] border border-ink/10 bg-white/60 p-8">
+          <div key={t} className="rounded-lg border border-ink/10 bg-white/60 p-8">
             <h2 className="heading text-2xl text-ink">{t}</h2>
             <p className="mt-3 leading-relaxed text-muted">{d}</p>
           </div>

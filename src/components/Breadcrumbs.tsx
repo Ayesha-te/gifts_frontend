@@ -21,7 +21,7 @@ export default function Breadcrumbs({ items }: { items: { name: string; href: st
       <ol className="flex flex-wrap items-center gap-2">
         {all.map((b, i) => (
           <li key={b.href} className="flex items-center gap-2">
-            {i > 0 && <span className="text-rani">/</span>}
+            {i > 0 && <span className="text-cobalt">/</span>}
             {i === all.length - 1 ? (
               <span aria-current="page" className="text-ink">{b.name}</span>
             ) : (

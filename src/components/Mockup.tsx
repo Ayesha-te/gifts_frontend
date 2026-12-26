@@ -13,7 +13,7 @@ export default function Mockup({ gift, name, priority = false, sizes = "50vw" }:
           <Image src={`/prints/${gift.print}.webp`} alt="" fill priority={priority} sizes={sizes} className="object-contain" />
         </span>
         {text && (
-          <span dir="auto" className={`display whitespace-nowrap ${gift.print.endsWith("-dark") ? "!text-white" : "!text-rani"}`} style={{ fontSize: `min(21cqh, ${170 / text.length}cqw)`, lineHeight: 1.15, marginTop: "2cqh" }}>{text}</span>
+          <span dir="auto" className={`font-print font-extrabold tracking-tight whitespace-nowrap ${gift.print.endsWith("-dark") ? "text-white" : "text-[#d11561]"}`} style={{ fontSize: `min(21cqh, ${170 / text.length}cqw)`, lineHeight: 1.15, marginTop: "2cqh" }}>{text}</span>
         )}
       </div>
     </div>

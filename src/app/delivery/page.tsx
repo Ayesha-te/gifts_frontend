@@ -24,10 +24,10 @@ export default function DeliveryPage() {
         </p>
       </header>
 
-      <div className="mt-12 overflow-x-auto rounded-[1.75rem] border border-ink/10 bg-white/70">
+      <div className="mt-12 overflow-x-auto rounded-lg border border-ink/10 bg-white/70">
         <table className="w-full min-w-[640px] text-left text-sm">
           <caption className="sr-only">Delivery times by city</caption>
-          <thead className="bg-mist/70 text-xs text-rani ">
+          <thead className="bg-ice/70 text-xs text-cobalt ">
             <tr>
               <th scope="col" className="px-6 py-4 font-medium">City</th>
               <th scope="col" className="px-6 py-4 font-medium">Delivery</th>
@@ -36,7 +36,7 @@ export default function DeliveryPage() {
           </thead>
           <tbody className="divide-y divide-ink/5">
             {cities.map((c) => (
-              <tr key={c.slug} className="transition hover:bg-mist/40">
+              <tr key={c.slug} className="transition hover:bg-ice/40">
                 <th scope="row" className="px-6 py-4 heading text-lg font-normal text-ink">
                   <Link href={`/delivery/${c.slug}`} className="hover:underline">{c.name}</Link>
                 </th>
