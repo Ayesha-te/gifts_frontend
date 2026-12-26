@@ -17,9 +17,9 @@ export async function getGifts(): Promise<Gift[]> {
       const known = gifts.find((g) => g.slug === p.id);
       const gift = known
         ? { ...known, name: p.name, price: p.price }
-        : { ...product(p.id, p.name, "accessories" as CategorySlug, "Personalise it with your name and design.", p.price), images: undefined };
+        : { ...product(p.id, p.name, "bags-keychains" as CategorySlug, "Personalise it with your name and design.", p.price), images: undefined };
       // A photo uploaded in the admin panel replaces the drawn picture.
-      return p.photo ? { ...gift, image: `${API}/files/${p.photo}`, image2: `${API}/files/${p.photo}`, card: undefined, images: [`${API}/files/${p.photo}`, ...(gift.images ?? [])] } : gift;
+      return p.photo ? { ...gift, image: `${API}/files/${p.photo}`, image2: `${API}/files/${p.photo}`, images: [`${API}/files/${p.photo}`, ...(gift.images ?? [])] } : gift;
     });
     // Products added in code show even before the backend has them.
     return [...live, ...gifts.filter((g) => !products.some((p) => p.id === g.slug))];

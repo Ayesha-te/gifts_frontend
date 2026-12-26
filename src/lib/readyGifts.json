@@ -1,0 +1,733 @@
+{
+ "products": {
+  "tshirts_v_neck": {
+   "ratio": 0.904,
+   "box": [
+    27,
+    25,
+    46,
+    46
+   ]
+  },
+  "tshirts_polo": {
+   "ratio": 0.893,
+   "box": [
+    57,
+    27,
+    22,
+    21
+   ]
+  },
+  "mugs": {
+   "ratio": 1.145,
+   "box": [
+    6,
+    13,
+    57,
+    74
+   ]
+  },
+  "keychains": {
+   "ratio": 0.628,
+   "box": [
+    17,
+    48,
+    66,
+    42
+   ]
+  },
+  "name_plates": {
+   "ratio": 1.713,
+   "box": [
+    11,
+    18,
+    78,
+    64
+   ]
+  },
+  "caps": {
+   "ratio": 1.137,
+   "box": [
+    26,
+    19,
+    48,
+    41
+   ]
+  },
+  "tea_coasters": {
+   "ratio": 1.0,
+   "box": [
+    18,
+    15,
+    64,
+    70
+   ]
+  },
+  "hoodies": {
+   "ratio": 0.836,
+   "box": [
+    23,
+    27,
+    50,
+    42
+   ]
+  },
+  "tote_bags": {
+   "ratio": 0.621,
+   "box": [
+    15,
+    45,
+    58,
+    44
+   ]
+  },
+  "diaries": {
+   "ratio": 0.71,
+   "box": [
+    14,
+    15,
+    72,
+    66
+   ]
+  }
+ },
+ "gifts": [
+  {
+   "slug": "pehle-chai-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "pehle_chai",
+   "name": "Hamza",
+   "title": "Pehle Chai Name Mug",
+   "blurb": "For the person nobody talks to before the first cup.",
+   "who": [
+    "him",
+    "her",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "scene-on-hai-tshirt",
+   "product": "tshirts_v_neck",
+   "blank": "tshirts_v_neck-black",
+   "print": "scene_on-dark",
+   "name": "",
+   "title": "Scene On Hai T-shirt",
+   "blurb": "For the friend who is always ready for a plan.",
+   "who": [
+    "him",
+    "her",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "pyari-ammi-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "pyari_ammi",
+   "name": "",
+   "title": "Pyari Ammi Mug",
+   "blurb": "Her chai, in a mug that says it for you.",
+   "who": [
+    "parents"
+   ],
+   "occasions": [
+    "birthday",
+    "eid"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "truck-art-name-plate",
+   "product": "name_plates",
+   "blank": "name_plates-blank",
+   "print": "truck_flowers",
+   "name": "Khan House",
+   "title": "Truck Art Name Plate",
+   "blurb": "Your family name with bright truck art flowers.",
+   "who": [
+    "parents",
+    "couples"
+   ],
+   "occasions": [
+    "wedding",
+    "eid"
+   ],
+   "tile": "#C9DEFB"
+  },
+  {
+   "slug": "bhai-number-1-cap",
+   "product": "caps",
+   "blank": "caps-navy",
+   "print": "bhai_no1-dark",
+   "name": "",
+   "title": "Bhai Number 1 Cap",
+   "blurb": "He already believes it. Now it is official.",
+   "who": [
+    "him"
+   ],
+   "occasions": [
+    "birthday",
+    "eid"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "truck-art-dil-tote",
+   "product": "tote_bags",
+   "blank": "tote_bags-blank",
+   "print": "truck_heart",
+   "name": "Sana",
+   "title": "Truck Art Dil Tote",
+   "blurb": "A bright truck art heart with her name underneath.",
+   "who": [
+    "her",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#D9D3F7"
+  },
+  {
+   "slug": "best-abbu-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "best_abbu",
+   "name": "",
+   "title": "Best Abbu Mug",
+   "blurb": "Moustache, glasses and full credit to Abbu.",
+   "who": [
+    "parents"
+   ],
+   "occasions": [
+    "birthday",
+    "eid"
+   ],
+   "tile": "#C9DEFB"
+  },
+  {
+   "slug": "eid-mubarak-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "eid_mubarak",
+   "name": "Ayesha",
+   "title": "Eid Mubarak Name Mug",
+   "blurb": "Crescent, lanterns and one for everyone at the table.",
+   "who": [
+    "parents",
+    "her",
+    "him",
+    "kids",
+    "friends"
+   ],
+   "occasions": [
+    "eid"
+   ],
+   "tile": "#D9D3F7"
+  },
+  {
+   "slug": "nikah-mubarak-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "nikah_mubarak",
+   "name": "Sara & Omar",
+   "title": "Nikah Mubarak Mug",
+   "blurb": "A flower arch with both their names.",
+   "who": [
+    "couples"
+   ],
+   "occasions": [
+    "wedding"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "dil-se-keychain",
+   "product": "keychains",
+   "blank": "keychains-blank",
+   "print": "dil_se",
+   "name": "",
+   "title": "Dil Se Keychain",
+   "blurb": "A small heart they carry every day.",
+   "who": [
+    "couples",
+    "her",
+    "him"
+   ],
+   "occasions": [
+    "wedding",
+    "birthday"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "happy-birthday-name-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "happy_birthday",
+   "name": "Zara",
+   "title": "Happy Birthday Name Mug",
+   "blurb": "Balloons, big letters and their name.",
+   "who": [
+    "her",
+    "him",
+    "kids",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "biryani-tshirt",
+   "product": "tshirts_v_neck",
+   "blank": "tshirts_v_neck-black",
+   "print": "biryani-dark",
+   "name": "",
+   "title": "Biryani Love T-shirt",
+   "blurb": "For the one who only comes for the biryani.",
+   "who": [
+    "him",
+    "her",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "pappu-yaar-hoodie",
+   "product": "hoodies",
+   "blank": "hoodies-black",
+   "print": "pappu_yaar-dark",
+   "name": "",
+   "title": "Pappu Yaar Tang Na Kar Hoodie",
+   "blurb": "The classic rickshaw line, on the back where it belongs.",
+   "who": [
+    "him",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#C9DEFB"
+  },
+  {
+   "slug": "shaadi-squad-tshirt",
+   "product": "tshirts_v_neck",
+   "blank": "tshirts_v_neck-blank",
+   "print": "shaadi_squad",
+   "name": "",
+   "title": "Shaadi Squad T-shirt",
+   "blurb": "Matching shirts for the mehndi, dholki and dance practice.",
+   "who": [
+    "friends",
+    "couples"
+   ],
+   "occasions": [
+    "wedding"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "ladli-diary",
+   "product": "diaries",
+   "blank": "diaries-blank",
+   "print": "ladli",
+   "name": "Hania",
+   "title": "Ghar ki Ladli Diary",
+   "blurb": "For the favourite child, with her name on the cover.",
+   "who": [
+    "kids",
+    "her"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "ladla-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "ladla",
+   "name": "Ali",
+   "title": "Ghar ka Ladla Mug",
+   "blurb": "For the one who never gets told off.",
+   "who": [
+    "kids",
+    "him"
+   ],
+   "occasions": [
+    "birthday",
+    "eid"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "howzat-cap",
+   "product": "caps",
+   "blank": "caps-navy",
+   "print": "howzat-dark",
+   "name": "",
+   "title": "Howzat Cricket Cap",
+   "blurb": "For street matches, club matches and shouting at the TV.",
+   "who": [
+    "him",
+    "kids",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "naya-saal-diary",
+   "product": "diaries",
+   "blank": "diaries-blank",
+   "print": "naya_saal",
+   "name": "Bilal",
+   "title": "Naya Saal 2027 Diary",
+   "blurb": "A fresh diary with their name, ready for January.",
+   "who": [
+    "him",
+    "her",
+    "friends"
+   ],
+   "occasions": [
+    "new-year"
+   ],
+   "tile": "#D9D3F7"
+  },
+  {
+   "slug": "naya-saal-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "naya_saal",
+   "name": "Maryam",
+   "title": "Naya Saal 2027 Mug",
+   "blurb": "Fireworks and good wishes for the first chai of 2027.",
+   "who": [
+    "her",
+    "him",
+    "parents",
+    "friends"
+   ],
+   "occasions": [
+    "new-year"
+   ],
+   "tile": "#C9DEFB"
+  },
+  {
+   "slug": "khush-aamdeed-name-plate",
+   "product": "name_plates",
+   "blank": "name_plates-blank",
+   "print": "khush_aamdeed",
+   "name": "",
+   "title": "Khush Aamdeed Name Plate",
+   "blurb": "A warm welcome in Urdu for the front door.",
+   "who": [
+    "parents",
+    "couples"
+   ],
+   "occasions": [
+    "wedding",
+    "eid"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "future-doctor-tote",
+   "product": "tote_bags",
+   "blank": "tote_bags-blank",
+   "print": "future_doctor",
+   "name": "Dr. Fatima",
+   "title": "Future Doctor Tote",
+   "blurb": "For the medical student carrying half a library.",
+   "who": [
+    "her",
+    "kids"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "best-teacher-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "best_teacher",
+   "name": "Miss Saima",
+   "title": "Best Teacher Mug",
+   "blurb": "A thank-you for the teacher they still talk about.",
+   "who": [
+    "her",
+    "him"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "chai-gupshup-coaster",
+   "product": "tea_coasters",
+   "blank": "tea_coasters-blank",
+   "print": "chai_gupshup",
+   "name": "",
+   "title": "Chai & Gupshup Coaster",
+   "blurb": "For long evenings and longer stories.",
+   "who": [
+    "friends",
+    "parents"
+   ],
+   "occasions": [
+    "birthday",
+    "eid"
+   ],
+   "tile": "#D9D3F7"
+  },
+  {
+   "slug": "maa-ki-dua-tote",
+   "product": "tote_bags",
+   "blank": "tote_bags-blank",
+   "print": "maa_ki_dua",
+   "name": "",
+   "title": "Maa ki Dua Tote",
+   "blurb": "The line on the back of every truck, for a very good reason.",
+   "who": [
+    "parents",
+    "her"
+   ],
+   "occasions": [
+    "eid",
+    "birthday"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "eidi-please-tote",
+   "product": "tote_bags",
+   "blank": "tote_bags-blank",
+   "print": "eidi_time",
+   "name": "",
+   "title": "Eidi Please Tote",
+   "blurb": "Big enough for all of it. Cash bhi chalega.",
+   "who": [
+    "kids",
+    "friends"
+   ],
+   "occasions": [
+    "eid"
+   ],
+   "tile": "#C9DEFB"
+  },
+  {
+   "slug": "pakistan-polo",
+   "product": "tshirts_polo",
+   "blank": "tshirts_polo-green",
+   "print": "pakistan-dark",
+   "name": "",
+   "title": "Pakistan Zindabad Polo",
+   "blurb": "A small green and white badge on the chest.",
+   "who": [
+    "him"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#D9D3F7"
+  },
+  {
+   "slug": "truck-art-name-diary",
+   "product": "diaries",
+   "blank": "diaries-blank",
+   "print": "truck_flowers",
+   "name": "Zainab",
+   "title": "Truck Art Name Diary",
+   "blurb": "Bright flowers on top, their name below.",
+   "who": [
+    "her",
+    "kids",
+    "friends"
+   ],
+   "occasions": [
+    "birthday",
+    "new-year"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "truck-art-name-mug",
+   "product": "mugs",
+   "blank": "mugs-blank",
+   "print": "truck_flowers",
+   "name": "Mahnoor",
+   "title": "Truck Art Name Mug",
+   "blurb": "Their name, dressed up like a proper truck.",
+   "who": [
+    "her",
+    "him",
+    "parents",
+    "friends"
+   ],
+   "occasions": [
+    "birthday",
+    "wedding"
+   ],
+   "tile": "#D9D3F7"
+  },
+  {
+   "slug": "saalgirah-mubarak-coaster",
+   "product": "tea_coasters",
+   "blank": "tea_coasters-blank",
+   "print": "saalgirah",
+   "name": "",
+   "title": "Saalgirah Mubarak Coaster",
+   "blurb": "Cake and bunting that stay after the party.",
+   "who": [
+    "parents",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "shaadi-squad-tote",
+   "product": "tote_bags",
+   "blank": "tote_bags-blank",
+   "print": "shaadi_squad",
+   "name": "",
+   "title": "Shaadi Squad Tote",
+   "blurb": "Carries the bangles, the snacks and the safety pins.",
+   "who": [
+    "friends",
+    "couples",
+    "her"
+   ],
+   "occasions": [
+    "wedding"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "nikah-mubarak-coaster",
+   "product": "tea_coasters",
+   "blank": "tea_coasters-blank",
+   "print": "nikah_mubarak",
+   "name": "",
+   "title": "Nikah Mubarak Coaster",
+   "blurb": "A neat favour for every guest.",
+   "who": [
+    "couples"
+   ],
+   "occasions": [
+    "wedding"
+   ],
+   "tile": "#C9DEFB"
+  },
+  {
+   "slug": "ladla-keychain",
+   "product": "keychains",
+   "blank": "keychains-blank",
+   "print": "ladla",
+   "name": "",
+   "title": "Ghar ka Ladla Keychain",
+   "blurb": "For his school bag or his first bike.",
+   "who": [
+    "kids",
+    "him"
+   ],
+   "occasions": [
+    "birthday",
+    "eid"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "scene-on-hai-hoodie",
+   "product": "hoodies",
+   "blank": "hoodies-black",
+   "print": "scene_on-dark",
+   "name": "",
+   "title": "Scene On Hai Hoodie",
+   "blurb": "Big print, warm hoodie, late-night plans.",
+   "who": [
+    "him",
+    "her",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFDD8F"
+  },
+  {
+   "slug": "pehle-chai-coaster",
+   "product": "tea_coasters",
+   "blank": "tea_coasters-blank",
+   "print": "pehle_chai",
+   "name": "",
+   "title": "Pehle Chai Coaster",
+   "blurb": "A proper place for the first cup of the day.",
+   "who": [
+    "parents",
+    "him",
+    "her"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#FFC9DA"
+  },
+  {
+   "slug": "cat-lover-tote",
+   "product": "tote_bags",
+   "blank": "tote_bags-blank",
+   "print": "cat",
+   "name": "Billi Lover",
+   "title": "Billi Lover Tote",
+   "blurb": "For the friend with more cat photos than selfies.",
+   "who": [
+    "her",
+    "kids",
+    "friends"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#C3EADB"
+  },
+  {
+   "slug": "bear-name-keychain",
+   "product": "keychains",
+   "blank": "keychains-blank",
+   "print": "bear",
+   "name": "Rayan",
+   "title": "Little Bear Name Keychain",
+   "blurb": "A friendly bear and their name for the school bag.",
+   "who": [
+    "kids"
+   ],
+   "occasions": [
+    "birthday"
+   ],
+   "tile": "#C9DEFB"
+  }
+ ]
+}

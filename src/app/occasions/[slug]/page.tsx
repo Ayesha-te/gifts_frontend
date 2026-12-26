@@ -3,11 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Faq from "@/components/Faq";
-import GiftCard from "@/components/GiftCard";
+import ShopCard, { shopGrid } from "@/components/ShopCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { occasions, type OccasionSlug } from "@/lib/data";
+import { occasions } from "@/lib/data";
 import { occasionTips } from "@/lib/content";
-import { getGifts } from "@/lib/catalog";
+import { forOccasion } from "@/lib/shop";
 import { whatsappLink, ogImages } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -32,7 +32,7 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const o = occasions.find((x) => x.slug === slug);
   if (!o) notFound();
-  const list = (await getGifts()).filter((g) => g.occasions.includes(o.slug as OccasionSlug));
+  const list = forOccasion(o.slug);
 
   return (
     <>
@@ -42,28 +42,26 @@ export default async function OccasionPage({ params }: { params: Promise<{ slug:
             <Breadcrumbs items={[{ name: "Occasions", href: "/occasions" }, { name: o.name, href: `/occasions/${o.slug}` }]} />
             <h1 className="display mt-8 text-4xl sm:text-5xl">{o.title}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">{o.intro}</p>
-            <Link href={`/customise?theme=${o.slug.replaceAll("-", "_")}`} className="btn btn-primary mt-8 mr-3">
-              Design {o.name} gifts
-            </Link>
+            <Link href="/customise" className="btn btn-primary mt-8 mr-3">Design your own</Link>
             <a
-              href={whatsappLink(`Hello! I'm looking for a ${o.name.toLowerCase()} gift.`)}
+              href={whatsappLink(`Assalam o Alaikum! I'm looking for a ${o.name.toLowerCase()} gift.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost mt-8"
             >
-              Get a personal recommendation
+              Ask us on WhatsApp
             </a>
           </div>
-          <div className="relative mx-auto h-72 w-full max-w-md md:h-96">
-            <Image src={o.image} alt={`${o.name} gift`} fill priority sizes="(min-width: 768px) 35vw, 90vw" className="object-contain drop-shadow-xl" />
+          <div className="relative mx-auto aspect-square w-full max-w-sm">
+            <Image src={o.image} alt={`${o.name} gift`} fill priority sizes="(min-width: 768px) 30vw, 90vw" className="object-contain rounded-3xl" />
           </div>
         </div>
       </section>
       <section className="container-x py-16">
         <h2 className="display text-3xl">{o.name} gift ideas</h2>
-        <div className="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className={`mt-6 ${shopGrid}`}>
           {list.map((g) => (
-            <GiftCard key={g.slug} gift={g} />
+            <ShopCard key={g.slug} gift={g} />
           ))}
         </div>
         <div className="mt-20 grid gap-8 lg:grid-cols-[1fr_1.3fr]">

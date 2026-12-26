@@ -15,11 +15,10 @@ export const productSeo: Record<string, { title: string; heading: string; text: 
 };
 
 export const categorySeo: Record<CategorySlug, { title: string; heading: string; text: string }> = {
-  apparel: { title: "Custom T-Shirts, Hoodies, Polos & Caps in Pakistan", heading: "Custom T-shirts, hoodies and caps", text: "Clothes printed with a name, a design or your own artwork. Order one for a birthday or a set for the whole group. Tell us each size and name on WhatsApp and we will check the list with you before printing." },
-  drinkware: { title: "Custom Mugs & Coasters with Name in Pakistan", heading: "Custom mugs and coasters", text: "Mugs and coasters with a name, a message or your own picture. Useful every day, easy to post, and right for almost anyone on your list." },
-  accessories: { title: "Custom Name Keychains Online in Pakistan", heading: "Custom keychains", text: "Small gifts with a name on them. Order a single keychain, or one for every guest at a birthday or wedding." },
-  home: { title: "Custom Name Plates for Home & Office in Pakistan", heading: "Custom name plates", text: "Name plates for front doors, bedrooms and desks. A good gift for a new home, a new baby or a new job." },
-  "bags-diaries": { title: "Custom Tote Bags & Diaries with Name in Pakistan", heading: "Custom tote bags and diaries", text: "Totes and diaries printed with a name and a cute design, for students, teachers and anyone who is always carrying something." },
+  "mugs-coasters": { title: "Custom Name Mugs & Coasters in Pakistan", heading: "Name mugs and tea coasters", text: "For chai people, which is everyone. Choose a design, add a name in English or Urdu, and see it before you order." },
+  clothing: { title: "Custom T-Shirts, Hoodies, Polos & Caps in Pakistan", heading: "Custom T-shirts, hoodies and caps", text: "Desi prints, matching shirts for the shaadi squad, or your own artwork. Ordering for a group? Send us every name and size on WhatsApp and we will check the list with you." },
+  "home-desk": { title: "Custom Name Plates & Diaries in Pakistan", heading: "Name plates and diaries", text: "Truck art name plates for the front door and diaries with their name on the cover." },
+  "bags-keychains": { title: "Custom Tote Bags & Name Keychains in Pakistan", heading: "Tote bags and keychains", text: "Easy gifts that need no size. Good for friends, students, and guests at a wedding or birthday." },
 };
 
 export const occasionTips: Record<OccasionSlug, { q: string; a: string }[]> = {
@@ -36,12 +35,8 @@ export const occasionTips: Record<OccasionSlug, { q: string; a: string }[]> = {
     { q: "Can I order small gifts for wedding guests?", a: "Yes. Keychains and coasters are easy to hand out. Send us the quantity and names on WhatsApp for a price." },
   ],
   "eid-ramadan": [
-    { q: "What are good personalised Eid gifts?", a: "Mugs with a moon or lantern design, name plates for the family home, and small keychains for children to go with their Eidi." },
+    { q: "What are good personalised Eid gifts?", a: "An Eid Mubarak mug with each person\u2019s name, a name plate for the family home, or our Eidi Please tote for the younger ones." },
     { q: "How early should I order for Eid?", a: "Couriers get busy in the last week of Ramadan and close over the holiday. Try to approve your design at least two weeks before Eid." },
-  ],
-  family: [
-    { q: "What can I give parents who say they need nothing?", a: "Something they already use, with a name on it: a chai mug, a coaster or a name plate for the front door." },
-    { q: "Can we order matching family T-shirts?", a: "Yes. Send us each person's name and size, and we will confirm the full list with you before printing." },
   ],
 };
 
@@ -53,7 +48,7 @@ export const guides: Guide[] = [
     title: "Personalised birthday gift ideas for everyone on your list",
     description: "Birthday gift ideas for him, her, parents, friends and children in Pakistan, with what to print on each one.",
     published: "2026-12-24",
-    image: "/cut/tshirts_v_neck-2.webp",
+    image: "/shop/happy-birthday-name-mug.webp",
     tile: "#FFC9DA",
     sections: [
       { heading: "For a best friend", body: ["Friends are the easiest people to print for, because you share jokes nobody else understands. Put one on a hoodie or a mug. If you can't think of a line, use the nickname only your group uses."], links: [{ href: "/gifts/hoodies", label: "Custom hoodie" }, { href: "/gifts/mugs", label: "Custom mug" }] },
@@ -68,7 +63,7 @@ export const guides: Guide[] = [
     title: "How to design a custom gift that prints well",
     description: "Simple tips for choosing the text, font, colours and picture for a custom mug, T-shirt or cap.",
     published: "2026-12-24",
-    image: "/cut/mugs-5.webp",
+    image: "/shop/truck-art-name-mug.webp",
     tile: "#C9DEFB",
     sections: [
       { heading: "Use fewer words", body: ["The print area on a mug or keychain is small, so every extra word makes the letters smaller. One name, or a line of up to four words, usually reads best. Hoodies and T-shirts can hold a little more."] },
@@ -83,11 +78,11 @@ export const guides: Guide[] = [
     title: "Personalised wedding gifts for couples and guests",
     description: "Wedding gift ideas for a couple's new home, the wedding party and guests, plus how early to order in Pakistan.",
     published: "2026-12-24",
-    image: "/cut/keychains-3.webp",
+    image: "/shop/nikah-mubarak-mug.webp",
     tile: "#C3EADB",
     sections: [
       { heading: "For the couple's new home", body: ["A name plate with their shared family name is something they are unlikely to buy for themselves. Two mugs, one for each name, are a lighter choice when you want to spend less."], links: [{ href: "/gifts/name_plates", label: "Name plate" }, { href: "/gifts/mugs", label: "Name mugs" }] },
-      { heading: "For the mehndi and dholki", body: ["Matching T-shirts or totes make the group photos and are useful afterwards. Print the couple's names or a line from the family joke of the year. Collect everyone's size in one message before you order."], links: [{ href: "/category/apparel", label: "T-shirts and hoodies" }, { href: "/gifts/tote_bags", label: "Tote bags" }] },
+      { heading: "For the mehndi and dholki", body: ["Matching T-shirts or totes make the group photos and are useful afterwards. Print the couple's names or a line from the family joke of the year. Collect everyone's size in one message before you order."], links: [{ href: "/category/clothing", label: "T-shirts and hoodies" }, { href: "/gifts/tote_bags", label: "Tote bags" }] },
       { heading: "For guests", body: ["Choose something small that fits in a pocket. Keychains and coasters with the names and date are easy to hand out at the door."], links: [{ href: "/gifts/keychains", label: "Keychains" }, { href: "/gifts/tea_coasters", label: "Coasters" }] },
       { heading: "When to order", body: ["Wedding season is busy for printers and couriers. For a single gift, allow two weeks. For guest gifts, start about a month ahead so there is time to agree the design and check every name."], links: [{ href: "/delivery", label: "Delivery times by city" }] },
     ],

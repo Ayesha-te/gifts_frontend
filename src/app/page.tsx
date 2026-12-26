@@ -2,115 +2,108 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Faq from "@/components/Faq";
-import GiftCard from "@/components/GiftCard";
 import NameHero from "@/components/NameHero";
+import ShopCard, { shopGrid } from "@/components/ShopCard";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
-import { categories, cities, occasions } from "@/lib/data";
-import { getGifts } from "@/lib/catalog";
+import { categories, cities, faqs, occasions } from "@/lib/data";
+import { forOccasion, people, readyGifts } from "@/lib/shop";
 import { site, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
+const pick = (slugs: string[]) => slugs.map((s) => readyGifts.find((g) => g.slug === s)!);
+const desi = pick(["pehle-chai-mug", "scene-on-hai-tshirt", "truck-art-dil-tote", "pappu-yaar-hoodie", "truck-art-name-plate", "best-abbu-mug", "bhai-number-1-cap", "ladli-diary"]);
+const wedding = forOccasion("love-wedding").filter((g) => g.product !== "name_plates").slice(0, 4);
+
 const steps = [
-  ["Design it", "Pick a product, add a name, choose a ready design or upload your own print. The preview updates as you go."],
-  ["Confirm on WhatsApp", "We check the spelling, size, price and delivery with you. Nothing is printed until you say yes."],
-  ["Get it delivered", "We print your gift and send it by courier. Most cities take 3 to 7 working days."],
+  ["Pick a gift", "Choose a ready design, or start from scratch and upload your own."],
+  ["Add their name", "Type it in English or Urdu and see it on the gift."],
+  ["Order on WhatsApp", "We confirm the price, delivery and final design. Then we print."],
 ];
 
-export default async function Home() {
-  const products = (await getGifts()).slice(0, 12);
+function Tiles({ items, base }: { items: { slug: string; name: string; image: string }[]; base: string }) {
+  return items.map((p) => (
+    <li key={p.slug}>
+      <Link href={`${base}/${p.slug}`} className="group block text-center">
+        <span className="relative block aspect-square overflow-hidden rounded-2xl">
+          <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 20vw, 45vw" className="object-cover transition duration-300 group-hover:scale-105" />
+        </span>
+        <span className="heading mt-2.5 block text-lg leading-tight group-hover:text-rani">{p.name}</span>
+      </Link>
+    </li>
+  ));
+}
+
+export default function Home() {
+  const h2 = "display text-3xl sm:text-4xl";
+  const more = "font-semibold text-rani underline-offset-4 hover:underline";
   return (
     <>
       <NameHero />
 
+      <section className="container-x pt-14">
+        <h2 className={h2}>Who is the gift for?</h2>
+        <ul className="mt-6 grid grid-cols-3 gap-3 sm:gap-5 lg:grid-cols-6"><Tiles items={people} base="/for" /></ul>
+      </section>
+
       <section className="container-x pt-20">
-        <h2 className="display text-4xl sm:text-5xl">What will you put a name on?</h2>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {categories.map((c, i) => (
-            <li key={c.slug} className={i === 0 ? "col-span-2 lg:row-span-2" : ""}>
-              <Link href={`/category/${c.slug}`} className="group flex h-full flex-col overflow-hidden rounded-3xl p-5 sm:p-6" style={{ backgroundColor: c.tile }}>
-                <h3 className={`heading ${i === 0 ? "text-3xl sm:text-4xl" : "text-xl sm:text-2xl"}`}>{c.name}</h3>
-                <p className="text-sm">{c.blurb}</p>
-                <span className={`relative mt-4 block flex-1 ${i === 0 ? "min-h-64 lg:min-h-80" : "min-h-36 sm:min-h-44"}`}>
-                  <Image src={c.image} alt={`Personalised ${c.name.toLowerCase()}`} fill sizes={i === 0 ? "(min-width: 1024px) 45vw, 90vw" : "(min-width: 1024px) 22vw, 45vw"} className="object-contain transition duration-300 group-hover:scale-105" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className={h2}>Desi designs</h2>
+          <Link href="/gifts" className={more}>See all {readyGifts.length} gifts</Link>
+        </div>
+        <div className={`mt-6 ${shopGrid}`}>{desi.map((g) => <ShopCard key={g.slug} gift={g} />)}</div>
       </section>
 
-      <section className="container-x pt-24">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="display text-4xl sm:text-5xl">All made to order</h2>
-          <Link href="/gifts" className="font-semibold text-rani underline-offset-4 hover:underline">See every product</Link>
-        </div>
-        <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-5">
-          {products.map((g) => <GiftCard key={g.slug} gift={g} />)}
-        </div>
+      <section className="container-x pt-20">
+        <h2 className={h2}>What’s the occasion?</h2>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"><Tiles items={occasions} base="/occasions" /></ul>
       </section>
 
-      <section className="mt-24 bg-ink py-20 text-white">
+      <section className="mt-20 bg-ink py-14 text-white">
         <div className="container-x">
-          <h2 className="display text-4xl !text-white sm:text-5xl">You approve it before we print it</h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3">
+          <h2 className="display text-3xl !text-white sm:text-4xl">How it works</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map(([t, d], i) => (
-              <li key={t}>
-                <span className="display text-6xl !text-marigold" aria-hidden="true">{i + 1}</span>
-                <h3 className="heading mt-3 text-2xl">{t}</h3>
-                <p className="mt-2 max-w-sm text-white/80">{d}</p>
+              <li key={t} className="flex gap-4">
+                <span className="display grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-marigold pt-1 text-2xl" aria-hidden="true">{i + 1}</span>
+                <div><h3 className="heading text-xl">{t}</h3><p className="mt-1 text-white/80">{d}</p></div>
               </li>
             ))}
           </ol>
-          <Link href="/customise" className="btn btn-primary mt-12">Start designing</Link>
         </div>
       </section>
 
-      <section className="container-x pt-24">
-        <h2 className="display text-4xl sm:text-5xl">Who are we celebrating?</h2>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-          {occasions.map((o, i) => (
-            <li key={o.slug} className={i === 0 ? "col-span-2 lg:col-span-1" : ""}>
-              <Link href={`/occasions/${o.slug}`} className="group flex h-full flex-col rounded-3xl p-5" style={{ backgroundColor: o.tint }}>
-                <span className="relative block h-40 sm:h-44">
-                  <Image src={o.image} alt={`${o.name} gift`} fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-contain transition duration-300 group-hover:scale-105" />
-                </span>
-                <h3 className="heading mt-5 text-xl">{o.name}</h3>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <section className="container-x pt-20">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className={h2}>Shaadi season sorted</h2>
+          <Link href="/occasions/love-wedding" className={more}>All wedding gifts</Link>
+        </div>
+        <div className={`mt-6 ${shopGrid}`}>{wedding.map((g) => <ShopCard key={g.slug} gift={g} />)}</div>
       </section>
 
-      <section className="container-x grid gap-10 pt-24 lg:grid-cols-[1fr_1.3fr]">
+      <section className="container-x pt-20">
+        <h2 className={h2}>Shop by product</h2>
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4"><Tiles items={categories} base="/category" /></ul>
+      </section>
+
+      <section className="container-x grid gap-8 pt-20 lg:grid-cols-[1fr_1.5fr]">
         <div>
-          <h2 className="display text-4xl sm:text-5xl">Delivered across Pakistan</h2>
-          <p className="mt-4 max-w-md text-lg text-muted">Sending to family in another city? We post it straight to them. Times are working days after you approve the design.</p>
+          <h2 className={h2}>Good questions</h2>
+          <p className="mt-3 max-w-sm text-muted">
+            We deliver to {cities.slice(0, 5).map((c) => <span key={c.slug}><Link href={`/delivery/${c.slug}`} className="text-ink underline underline-offset-4">{c.name}</Link>, </span>)}
+            and <Link href="/delivery" className="text-ink underline underline-offset-4">cities all over Pakistan</Link>.
+          </p>
         </div>
-        <ul className="grid grid-cols-2 gap-3">
-          {cities.map((c) => (
-            <li key={c.slug}>
-              <Link href={`/delivery/${c.slug}`} className="flex h-full flex-wrap items-baseline justify-between gap-x-3 rounded-2xl bg-mist px-5 py-4 transition hover:bg-mint">
-                <span className="heading text-lg">{c.name}</span>
-                <span className="text-sm text-muted">{c.days} days</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Faq items={faqs.slice(0, 5)} />
       </section>
 
-      <section className="container-x grid gap-10 pt-24 lg:grid-cols-[1fr_1.3fr]">
-        <h2 className="display text-4xl sm:text-5xl">Before you order</h2>
-        <Faq />
-      </section>
-
-      <section className="container-x pt-24">
-        <div className="rounded-[2rem] bg-pink px-6 py-14 sm:px-14 sm:py-16">
-          <h2 className="display max-w-2xl text-4xl sm:text-5xl">Not sure what to get? Tell us about them.</h2>
-          <p className="mt-4 max-w-lg text-lg">Send us the name, the occasion and your budget. We’ll suggest a product and a design.</p>
-          <a href={whatsappLink("Hello! Can you help me choose a gift? It's for…")} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
-            <WhatsAppIcon /> WhatsApp {site.phoneDisplay}
-          </a>
+      <section className="container-x pt-20">
+        <div className="grid items-center gap-6 rounded-3xl bg-pink px-6 py-10 sm:px-12 md:grid-cols-[1fr_auto]">
+          <div>
+            <h2 className={h2}>Samajh nahi aa raha?</h2>
+            <p className="mt-2 max-w-lg text-lg">Tell us who it’s for and your budget. We’ll suggest a gift on WhatsApp.</p>
+          </div>
+          <a href={whatsappLink("Assalam o Alaikum! Please help me choose a gift. It's for: ")} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><WhatsAppIcon /> {site.phoneDisplay}</a>
         </div>
       </section>
     </>

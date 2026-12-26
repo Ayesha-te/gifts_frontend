@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import GiftCard from "@/components/GiftCard";
+import ShopCard from "@/components/ShopCard";
 import JsonLd from "@/components/JsonLd";
 import Faq from "@/components/Faq";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { cities, occasions } from "@/lib/data";
-import { getGifts } from "@/lib/catalog";
+import { readyGifts } from "@/lib/shop";
 import { absoluteUrl, site, whatsappLink, ogImages } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -32,7 +32,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const { city } = await params;
   const c = cities.find((x) => x.slug === city);
   if (!c) notFound();
-  const picks = (await getGifts()).slice(0, 4);
+  const picks = readyGifts.slice(0, 4);
 
   const cityFaqs = [
     {
@@ -71,7 +71,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{c.intro}</p>
           <a
-            href={whatsappLink(`Hello! I'd like to send a gift in ${c.name}.`)}
+            href={whatsappLink(`Assalam o Alaikum! I'd like to send a gift in ${c.name}.`)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary mt-8"
@@ -107,7 +107,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <h2 className="display text-4xl">Popular gifts in {c.name}</h2>
         <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {picks.map((g) => (
-            <GiftCard key={g.slug} gift={g} />
+            <ShopCard key={g.slug} gift={g} />
           ))}
         </div>
         <div className="mt-10 flex flex-wrap gap-3">

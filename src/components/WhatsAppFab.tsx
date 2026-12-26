@@ -11,7 +11,7 @@ export function WhatsAppIcon({ className = "h-5 w-5" }: { className?: string }) 
 export default function WhatsAppFab() {
   return (
     <a
-      href={whatsappLink("Hello! I'd like to order a gift.")}
+      href={whatsappLink("Assalam o Alaikum! I'd like to order a gift.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

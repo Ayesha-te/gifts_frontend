@@ -1,21 +1,23 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import { categories, cities, occasions } from "@/lib/data";
+import { people } from "@/lib/shop";
 import { policies } from "@/lib/policies";
 import { site, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="bg-ink text-white/75">
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr_1fr]">
         <div className="col-span-2 lg:col-span-1">
           <Logo light />
-          <p className="mt-5 max-w-xs">Gifts printed with a name, made to order and delivered across Pakistan.</p>
-          <a className="heading mt-6 block text-2xl text-marigold hover:text-white" href={whatsappLink("Hello!")} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>
+          <p className="mt-5 max-w-xs">Naam wale gifts, printed to order and delivered all over Pakistan.</p>
+          <a className="heading mt-6 block text-2xl text-marigold hover:text-white" href={whatsappLink("Assalam o Alaikum!")} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>
           {site.email && <a className="mt-1 block hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>}
           <p className="mt-1 text-sm">{site.hours}</p>
         </div>
-        <FooterCol title="Shop" links={[...categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name })), { href: "/customise", label: "Design your own" }]} />
+        <FooterCol title="Who it’s for" links={people.map((p) => ({ href: `/for/${p.slug}`, label: p.name }))} />
+        <FooterCol title="Products" links={[...categories.map((c) => ({ href: `/category/${c.slug}`, label: c.name })), { href: "/customise", label: "Design your own" }]} />
         <FooterCol title="Occasions" links={occasions.map((o) => ({ href: `/occasions/${o.slug}`, label: o.name }))} />
         <FooterCol title="Delivery" links={cities.map((c) => ({ href: `/delivery/${c.slug}`, label: c.name }))} />
         <FooterCol

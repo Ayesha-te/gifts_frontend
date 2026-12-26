@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const cards = [
-    { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink("Hello!"), note: "The quickest way to reach us" },
+    { label: "WhatsApp", value: site.phoneDisplay, href: whatsappLink("Assalam o Alaikum!"), note: "The quickest way to reach us" },
     { label: "Call", value: site.phoneDisplay, href: `tel:+${site.whatsapp}`, note: site.hours },
     { label: "Email", value: site.email, href: `mailto:${site.email}`, note: "Corporate & bulk gifting" },
   ].filter((c) => c.value);
@@ -20,13 +20,11 @@ export default function ContactPage() {
     <div className="container-x py-12 md:py-16">
       <Breadcrumbs items={[{ name: "Contact", href: "/contact" }]} />
       <header className="mx-auto mt-10 max-w-2xl text-center">
-        <p className="eyebrow">Say hello</p>
-        <h1 className="display mt-4 text-4xl sm:text-5xl">We’d love to help you give</h1>
+        <h1 className="display mt-4 text-4xl sm:text-5xl">Talk to us</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
-          Tell us who the gift is for, your budget and the delivery date. We’ll suggest a few ideas and take care of
-          everything else.
+          Need an idea, a price or a rush order? Send a WhatsApp message with who the gift is for, your city and the date you need it.
         </p>
-        <a href={whatsappLink("Hello! I need help with a gift.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
+        <a href={whatsappLink("Assalam o Alaikum! I need help with a gift.")} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
           <WhatsAppIcon /> Start a WhatsApp chat
         </a>
       </header>

@@ -44,7 +44,7 @@ export default async function GuidePage({ params }: Props) {
           <h1 className="display text-4xl sm:text-5xl">{g.title}</h1>
           <p className="mt-4 max-w-xl text-lg">{g.description}</p>
         </div>
-        <span className="relative block h-56 md:h-72"><Image src={g.image} alt="" fill priority sizes="(min-width: 768px) 30vw, 90vw" className="object-contain" /></span>
+        <span className="relative block aspect-square"><Image src={g.image} alt="" fill priority sizes="(min-width: 768px) 30vw, 90vw" className="rounded-3xl object-cover" /></span>
       </header>
       <div className="mx-auto mt-12 max-w-2xl space-y-10">
         {g.sections.map((s) => (

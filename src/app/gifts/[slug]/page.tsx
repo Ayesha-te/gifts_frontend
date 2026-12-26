@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import ReadyOrder from "@/components/ReadyOrder";
+import ShopCard, { shopGrid } from "@/components/ShopCard";
+import { readyGifts, shopImage } from "@/lib/shop";
 import ProductGallery from "@/components/ProductGallery";
-import GiftCard from "@/components/GiftCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { WhatsAppIcon } from "@/components/WhatsAppFab";
 import { categories, cities, formatPrice, gifts, occasions, photo } from "@/lib/data";
-import { getDesigns, getGifts } from "@/lib/catalog";
+import { getGifts } from "@/lib/catalog";
 import { productSeo } from "@/lib/content";
 import { absoluteUrl, site, whatsappLink } from "@/lib/site";
 
 export function generateStaticParams() {
-  return gifts.map((g) => ({ slug: g.slug }));
+  return [...gifts, ...readyGifts].map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
+  const ready = readyGifts.find((g) => g.slug === slug);
+  if (ready) {
+    const description = `${ready.blurb} Add a name in English or Urdu, see it first, and order on WhatsApp. Delivered across Pakistan.`;
+    return { title: `${ready.title} | Personalised Gift in Pakistan`, description, alternates: { canonical: `/gifts/${slug}` }, openGraph: { title: ready.title, description, url: `/gifts/${slug}`, images: [{ url: shopImage(ready), width: 800, height: 800 }] } };
+  }
   const gift = (await getGifts()).find((g) => g.slug === slug);
   if (!gift) return {};
   return {
@@ -30,14 +37,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function GiftPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const all = await getGifts();
+  const ready = readyGifts.find((g) => g.slug === slug);
+  if (ready) {
+    const base = all.find((g) => g.slug === ready.product);
+    const price = base?.price ?? 0;
+    const more = readyGifts.filter((g) => g !== ready).map((g) => ({ g, score: g.who.filter((w) => ready.who.includes(w)).length + (g.print.replace("-dark", "") === ready.print.replace("-dark", "") ? 5 : 0) + (g.product === ready.product ? 1 : 0) })).sort((a, b) => b.score - a.score).slice(0, 4);
+    return (
+      <div className="container-x py-8 md:py-10">
+        {price > 0 && <JsonLd data={{ "@context": "https://schema.org", "@type": "Product", name: ready.title, description: ready.blurb, sku: ready.slug, image: absoluteUrl(shopImage(ready)), brand: { "@type": "Brand", name: site.name }, offers: { "@type": "Offer", url: absoluteUrl(`/gifts/${slug}`), priceCurrency: "PKR", price, availability: "https://schema.org/InStock", seller: { "@id": absoluteUrl("/#store") } } }} />}
+        <Breadcrumbs items={[{ name: "All gifts", href: "/gifts" }, { name: ready.title, href: `/gifts/${slug}` }]} />
+        <ReadyOrder gift={ready} price={formatPrice(price)} />
+        <section className="pt-20">
+          <h2 className="display text-3xl">You might also like</h2>
+          <div className={`mt-6 ${shopGrid}`}>{more.map(({ g }) => <ShopCard key={g.slug} gift={g} />)}</div>
+        </section>
+      </div>
+    );
+  }
   const gift = all.find((g) => g.slug === slug);
   if (!gift) notFound();
-  const designs = await getDesigns(gift.slug);
-  const themes = [...new Set(designs.map((d) => d.theme))];
 
   const category = categories.find((c) => c.slug === gift.category)!;
-  const related = all.filter((g) => g.slug !== gift.slug && g.occasions.some((o) => gift.occasions.includes(o))).slice(0, 4);
-  const message = `Hello! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).\n\nRecipient name:\nArea / city:\nDelivery date:\nCard message:`;
+  const related = readyGifts.filter((g) => g.product === gift.slug);
+  const message = `Assalam o Alaikum! I'd like to order the "${gift.name}" (${formatPrice(gift.price)}).\n\nRecipient name:\nArea / city:\nDelivery date:\nCard message:`;
 
   return (
     <div className="container-x py-12 md:py-16">
@@ -76,7 +98,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
           </Link>
           <h1 className="display mt-4 text-5xl">{productSeo[gift.slug]?.heading ?? gift.name}</h1>
           <p className="mt-5 heading text-3xl text-ink">{formatPrice(gift.price)}</p>
-          <p className="mt-1 text-xs text-muted">We confirm the final price and delivery date before printing.</p>
+          <p className="mt-1 text-xs text-muted">You approve the price and design before we print.</p>
           <p className="mt-8 text-lg leading-relaxed text-muted">{productSeo[gift.slug]?.text ?? gift.description}</p>
 
           <div className="mt-8 rounded-[1.5rem] border border-ink/10 bg-white/60 p-6">
@@ -93,7 +115,7 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href={`/customise?product=${gift.slug}`} className="btn btn-primary flex-1">
-              Customise it
+              Start designing
             </Link>
             <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost flex-1">
               <WhatsAppIcon /> Order on WhatsApp
@@ -144,31 +166,12 @@ export default async function GiftPage({ params }: { params: Promise<{ slug: str
         </div>
       </div>
 
-      {themes.length > 0 && (
-        <section className="mt-28">
-          <h2 className="display text-4xl">Ready designs</h2>
-          {themes.map((theme) => (
-            <div key={theme} className="mt-10">
-              <h3 className="eyebrow">{theme.replaceAll("_", " ")}</h3>
-              <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-                {designs.filter((d) => d.theme === theme).map((d) => (
-                  <Link key={d.id} href={`/customise?product=${gift.slug}&theme=${theme}`} className="overflow-hidden rounded-2xl bg-mist">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={d.image} alt={`${gift.name}, ${theme.replaceAll("_", " ")} design ${d.number}`} loading="lazy" className="aspect-square w-full object-cover" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
-        </section>
-      )}
-
       {related.length > 0 && (
         <section className="mt-28">
-          <h2 className="display text-4xl">You may also love</h2>
+          <h2 className="display text-4xl">Ready designs</h2>
           <div className="mt-10 grid gap-x-6 gap-y-12 grid-cols-2 lg:grid-cols-4">
             {related.map((g) => (
-              <GiftCard key={g.slug} gift={g} />
+              <ShopCard key={g.slug} gift={g} />
             ))}
           </div>
         </section>

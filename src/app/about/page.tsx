@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  ["Made for you", "Every item is printed with the name, font and design you choose."],
-  ["Preview first", "See your design on the product before you order."],
-  ["Your artwork", "Upload your own print and leave us a note with what you would like."],
+  ["Printed for one person", "We don’t keep a shelf of finished gifts. Yours is made after you approve it."],
+  ["You see it first", "Check the spelling, colour and design before we print anything."],
+  ["Bring your own idea", "Upload a photo, a logo or a joke only your family understands."],
 ];
 
 export default function AboutPage() {
@@ -22,34 +22,27 @@ export default function AboutPage() {
       <Breadcrumbs items={[{ name: "Our Story", href: "/about" }]} />
       <div className="mt-10 grid items-center gap-14 lg:grid-cols-2">
         <div>
-          <p className="eyebrow">Our story</p>
-          <h1 className="display mt-4 text-4xl sm:text-5xl">
-            The joy is in the <em className="text-rani">giving.</em>
+          <h1 className="display text-4xl sm:text-5xl">
+            Naam ka asar
           </h1>
           <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted">
-            <p>
-              Naam means name, and that is where every NaamCraft gift begins. A mug, a T-shirt or a diary becomes
-              something to keep when it carries the name of the person you love.
-            </p>
-            <p>
-              You choose the product, the design, the font and the words, and see a preview before you order. We check
-              the details with you on WhatsApp, print your gift to order and send it anywhere in Pakistan.
-            </p>
+            <p>Anyone can buy a mug. A mug that says “Pehle Chai” with your brother’s name under it is a different thing. He will not let anyone else touch it.</p>
+            <p>That is what NaamCraft does. We design prints that feel like home, from truck art and chai to Eid and shaadi season, then add the name you choose in English or Urdu.</p>
+            <p>You see the design before we print it, and we send it anywhere in Pakistan.</p>
           </div>
-          <Link href="/customise" className="btn btn-primary mt-10">Design your gift</Link>
+          <Link href="/gifts" className="btn btn-primary mt-10">See all gifts</Link>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/tshirts_v_neck-1.jpg" alt="Custom T-shirt" sizes="25vw" /></div>
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/mugs-1.jpg" alt="Custom mug" sizes="25vw" /></div>
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/caps-1.jpg" alt="Custom cap" sizes="25vw" /></div>
-          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/products/name_plates-1.jpg" alt="Name plate" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/scene-on-hai-tshirt.webp" alt="Custom T-shirt" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/pehle-chai-mug.webp" alt="Custom mug" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/bhai-number-1-cap.webp" alt="Custom cap" sizes="25vw" /></div>
+          <div className="relative aspect-square overflow-hidden rounded-[2rem]"><Photo id="/shop/truck-art-name-plate.webp" alt="Name plate" sizes="25vw" /></div>
         </div>
       </div>
       <section className="mt-28 grid gap-6 md:grid-cols-3">
         {values.map(([t, d]) => (
           <div key={t} className="rounded-[1.75rem] border border-ink/10 bg-white/60 p-8">
-            <span className="text-2xl text-rani">✦</span>
-            <h2 className="mt-4 heading text-2xl text-ink">{t}</h2>
+            <h2 className="heading text-2xl text-ink">{t}</h2>
             <p className="mt-3 leading-relaxed text-muted">{d}</p>
           </div>
         ))}
